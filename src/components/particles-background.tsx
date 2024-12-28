@@ -2,7 +2,7 @@
 
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import type * as THREE from "three";
 
 function Particles({ count = 1000 }) {
 	const mesh = useRef<THREE.Points>(null);
@@ -59,7 +59,7 @@ function Particles({ count = 1000 }) {
 
 export default function ParticlesBackground() {
 	return (
-		<div className="fixed inset-0 z-0">
+		<div className="absolute inset-0">
 			<Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
 				<Particles />
 			</Canvas>
