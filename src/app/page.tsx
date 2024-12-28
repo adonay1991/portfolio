@@ -15,7 +15,7 @@ const fadeIn = {
 
 export default function Home() {
 	return (
-		<main className="min-h-screen">
+		<main>
 			<section id="hero" className="relative h-[75vh] flex items-center">
 				<div className="absolute inset-0">
 					<ParticlesBackground />
@@ -95,9 +95,17 @@ export default function Home() {
 				</motion.div>
 			</section>
 
-			<ExpertiseSection />
-			<ProjectsSection />
-			<ContactSection />
+			<section id="expertise" className="bg-primary">
+				<ExpertiseSection />
+			</section>
+
+			<section id="projects" className="bg-primary">
+				<ProjectsSection />
+			</section>
+
+			<section id="contact" className="bg-primary">
+				<ContactSection />
+			</section>
 		</main>
 	);
 }
