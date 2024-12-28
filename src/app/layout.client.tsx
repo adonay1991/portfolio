@@ -46,10 +46,10 @@ export default function RootLayout({
 			lang="en"
 			className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${outfit.variable}`}
 		>
-			<body className="bg-primary font-sans">
+			<body className="bg-[#0A0A0A] font-sans">
 				<SmoothScroll />
 				<Navigation />
-				<div className="min-h-screen bg-[#0A0A0A]">
+				<div className="min-h-screen">
 					<main className="pt-48">{children}</main>
 				</div>
 				<Footer />

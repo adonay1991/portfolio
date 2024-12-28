@@ -17,7 +17,7 @@ export default function Home() {
 
 	return (
 		<main ref={containerRef}>
-			<section className="relative h-[65vh] flex items-center">
+			<section className="relative h-[65vh] flex items-start pt-32">
 				<div className="absolute inset-0">
 					<ParticlesBackground />
 				</div>
@@ -25,14 +25,14 @@ export default function Home() {
 					className="relative container"
 					style={{ y: titleY, opacity: opacityHero, scale: scaleHero }}
 				>
-					<div className="max-w-3xl">
+					<div className="max-w-3xl space-y-6">
 						<motion.div
 							initial={{ opacity: 0, x: -20 }}
 							animate={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-							className="inline-block text-accent font-mono text-sm tracking-widest uppercase mb-2 relative"
+							className="inline-block text-accent font-mono text-sm tracking-widest uppercase relative"
 						>
-							<span className="relative z-10">
+							<span className="relative z-10 px-2 py-1">
 								AI Consultant & Software Engineer
 							</span>
 							<motion.div
@@ -50,7 +50,7 @@ export default function Home() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-							className="font-display text-3xl md:text-4xl lg:text-6xl font-light tracking-tight text-white mb-6"
+							className="font-display text-4xl md:text-5xl lg:text-7xl font-light tracking-tight text-white"
 						>
 							Building{" "}
 							<motion.span
@@ -66,7 +66,7 @@ export default function Home() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-							className="text-base md:text-lg text-gray-400 mb-8 font-light leading-relaxed max-w-2xl"
+							className="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-2xl"
 						>
 							Helping businesses leverage AI and ML to build scalable,
 							innovative solutions. Specialized in LLMs, computer vision, and
@@ -76,7 +76,7 @@ export default function Home() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-							className="flex flex-wrap gap-4"
+							className="flex flex-wrap gap-4 pt-4"
 						>
 							<motion.div
 								whileHover={{ scale: 1.02 }}
@@ -84,7 +84,7 @@ export default function Home() {
 							>
 								<Link
 									href="/contact"
-									className="group inline-flex items-center px-6 py-3 rounded-full bg-accent text-white hover:bg-accent-dark transition-all duration-500 hover:shadow-lg hover:shadow-accent/20 hover:translate-y-[-2px]"
+									className="group inline-flex items-center px-6 py-3 rounded-full bg-[#212427] text-white hover:bg-[#2A2F33] transition-all duration-500 hover:shadow-lg hover:shadow-black/20 hover:translate-y-[-2px]"
 								>
 									<span>Schedule a consultation</span>
 									<motion.svg
@@ -185,7 +185,7 @@ export default function Home() {
 				</motion.div>
 			</section>
 
-			<section className="bg-primary py-24">
+			<section className="bg-[#0A0A0A] py-24">
 				<div className="container">
 					<h2 className="text-3xl md:text-4xl font-display text-white mb-12">
 						Latest Insights
@@ -194,7 +194,7 @@ export default function Home() {
 				</div>
 			</section>
 
-			<section className="bg-secondary py-24">
+			<section className="bg-[#0A0A0A] py-24">
 				<div className="container">
 					<h2 className="text-3xl md:text-4xl font-display text-white mb-12">
 						Client Success Stories
