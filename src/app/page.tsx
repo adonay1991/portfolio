@@ -17,7 +17,7 @@ export default function Home() {
 
 	return (
 		<main ref={containerRef}>
-			<section className="relative h-[65vh] flex items-start pt-32">
+			<section className="relative h-[90vh] flex items-start pt-32">
 				<div className="absolute inset-0">
 					<ParticlesBackground />
 				</div>
@@ -25,7 +25,7 @@ export default function Home() {
 					className="relative container"
 					style={{ y: titleY, opacity: opacityHero, scale: scaleHero }}
 				>
-					<div className="max-w-3xl space-y-6">
+					<div className="max-w-3xl space-y-10">
 						<motion.div
 							initial={{ opacity: 0, x: -20 }}
 							animate={{ opacity: 1, x: 0 }}
@@ -36,7 +36,7 @@ export default function Home() {
 								AI Consultant & Software Engineer
 							</span>
 							<motion.div
-								className="absolute inset-0 bg-accent/10 -z-10"
+								className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
 								initial={{ scaleX: 0 }}
 								animate={{ scaleX: 1 }}
 								transition={{
@@ -76,7 +76,7 @@ export default function Home() {
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-							className="flex flex-wrap gap-4 pt-4"
+							className="flex flex-wrap gap-4 pt-6"
 						>
 							<motion.div
 								whileHover={{ scale: 1.02 }}
@@ -146,7 +146,7 @@ export default function Home() {
 					animate={{ opacity: 1 }}
 					transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 1.2 }}
 					style={{ opacity: opacityHero }}
-					className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
+					className="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3"
 				>
 					<motion.span
 						className="text-gray-400 text-sm"
@@ -185,20 +185,44 @@ export default function Home() {
 				</motion.div>
 			</section>
 
-			<section className="bg-[#0A0A0A] py-24">
-				<div className="container">
-					<h2 className="text-3xl md:text-4xl font-display text-white mb-12">
-						Latest Insights
-					</h2>
+			<section className="bg-[#0A0A0A] py-32 relative">
+				<div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0A0A]/50" />
+				<div className="container relative">
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+						className="flex flex-col items-start space-y-4 mb-16"
+					>
+						<span className="text-accent font-mono text-sm tracking-widest uppercase px-2 py-1 rounded-md bg-accent/10">
+							Knowledge Sharing
+						</span>
+						<h2 className="text-4xl md:text-5xl font-display text-white font-light">
+							Latest Insights
+						</h2>
+					</motion.div>
 					<FeaturedPosts />
 				</div>
 			</section>
 
-			<section className="bg-[#0A0A0A] py-24">
-				<div className="container">
-					<h2 className="text-3xl md:text-4xl font-display text-white mb-12">
-						Client Success Stories
-					</h2>
+			<section className="bg-[#0A0A0A] py-32 relative">
+				<div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/50 to-transparent" />
+				<div className="container relative">
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+						className="flex flex-col items-start space-y-4 mb-16"
+					>
+						<span className="text-accent font-mono text-sm tracking-widest uppercase px-2 py-1 rounded-md bg-accent/10">
+							Impact Stories
+						</span>
+						<h2 className="text-4xl md:text-5xl font-display text-white font-light">
+							Client Success Stories
+						</h2>
+					</motion.div>
 					<Testimonials />
 				</div>
 			</section>
