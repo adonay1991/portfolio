@@ -4,7 +4,7 @@ import { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-function Particles({ count = 4000 }) {
+function Particles({ count = 5000 }) {
 	const mesh = useRef<THREE.Points>(null);
 	const light = useRef<THREE.PointLight>(null);
 	const [isPaused, setIsPaused] = useState(false);
@@ -12,6 +12,9 @@ function Particles({ count = 4000 }) {
 
 	const particles = useMemo(() => {
 		const temp = new Float32Array(count * 3);
+		const colors = new Float32Array(count * 3);
+		const sizes = new Float32Array(count);
+
 		for (let i = 0; i < count; i++) {
 			const i3 = i * 3;
 			const radius = Math.random() * 15;
@@ -19,12 +22,21 @@ function Particles({ count = 4000 }) {
 			const phi = Math.random() * Math.PI;
 
 			// Distribución esférica con más densidad en el centro
-			const density = Math.random() ** 2.5; // Más concentración en el centro
+			const density = Math.random() ** 3; // Más concentración en el centro
 			temp[i3] = radius * Math.sin(phi) * Math.cos(theta) * density;
 			temp[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * density;
 			temp[i3 + 2] = radius * Math.cos(phi) * density;
+
+			// Color variation
+			const mixAmount = Math.random() * 0.2;
+			colors[i3] = 0; // R
+			colors[i3 + 1] = 1 - mixAmount; // G
+			colors[i3 + 2] = 0.58 + mixAmount * 0.42; // B
+
+			// Size variation
+			sizes[i] = Math.random() * 0.015 + 0.005;
 		}
-		return temp;
+		return { positions: temp, colors, sizes };
 	}, [count]);
 
 	// Seguimiento del mouse con efecto de inercia
@@ -55,6 +67,18 @@ function Particles({ count = 4000 }) {
 			// Efecto de "respiración" sutil
 			const breathe = Math.sin(time * 0.5) * 0.02 + 1;
 			mesh.current.scale.set(breathe, breathe, breathe);
+
+			// Ondulación de partículas
+			const positions = mesh.current.geometry.attributes.position.array;
+			for (let i = 0; i < positions.length; i += 3) {
+				const x = positions[i];
+				const y = positions[i + 1];
+				const z = positions[i + 2];
+				const distance = Math.sqrt(x * x + y * y + z * z);
+
+				positions[i + 1] += Math.sin(time * 0.5 + distance * 0.5) * 0.02;
+			}
+			mesh.current.geometry.attributes.position.needsUpdate = true;
 		}
 
 		if (light.current) {
@@ -70,7 +94,7 @@ function Particles({ count = 4000 }) {
 		}
 	});
 
-	const handlePointerMove = (event: any) => {
+	const handlePointerMove = (event: PointerEvent) => {
 		const x = (event.clientX / window.innerWidth) * 2 - 1;
 		const y = -(event.clientY / window.innerHeight) * 2 + 1;
 		target.current = { x, y };
@@ -81,7 +105,7 @@ function Particles({ count = 4000 }) {
 	};
 
 	// Efecto de "desvanecimiento" al pausar
-	const opacity = isPaused ? 0.3 : 0.65;
+	const opacity = isPaused ? 0.3 : 0.75;
 
 	return (
 		<>
@@ -94,16 +118,22 @@ function Particles({ count = 4000 }) {
 				<bufferGeometry>
 					<bufferAttribute
 						attach="attributes-position"
-						count={particles.length / 3}
-						array={particles}
+						count={particles.positions.length / 3}
+						array={particles.positions}
+						itemSize={3}
+					/>
+					<bufferAttribute
+						attach="attributes-color"
+						count={particles.colors.length / 3}
+						array={particles.colors}
 						itemSize={3}
 					/>
 				</bufferGeometry>
 				<pointsMaterial
+					vertexColors
 					size={0.02}
 					sizeAttenuation
 					transparent
-					color="#00FF94"
 					opacity={opacity}
 					blending={THREE.AdditiveBlending}
 				/>
