@@ -4,36 +4,36 @@ import { motion } from "framer-motion";
 
 const projects = [
 	{
-		title: "AI-Powered Analytics Platform",
+		title: "Enterprise Multi-Agent Platform",
 		description:
-			"Built a scalable analytics platform using machine learning to process and analyze large datasets in real-time.",
-		tags: ["Python", "TensorFlow", "AWS", "React"],
+			"Developed a scalable multi-agent system for automated data processing and security analysis, integrating advanced AI capabilities.",
+		tags: ["Python", "LangChain", "AWS", "React"],
 		highlights: [
-			"Reduced processing time by 60%",
-			"Implemented advanced ML models",
-			"Handled 1M+ daily requests",
+			"Automated 80% of data processing tasks",
+			"Reduced security incident response time by 70%",
+			"Handles 2M+ daily transactions",
 		],
 	},
 	{
-		title: "Enterprise Search Engine",
+		title: "Advanced RAG Architecture",
 		description:
-			"Developed a cognitive search solution using advanced RAG techniques and vector databases for improved accuracy.",
-		tags: ["LangChain", "OpenAI", "FastAPI", "PostgreSQL"],
+			"Built a sophisticated retrieval system combining vector search, knowledge graphs, and semantic analysis for enhanced information retrieval.",
+		tags: ["LlamaIndex", "Neo4j", "FastAPI", "OpenAI"],
 		highlights: [
-			"Enhanced search accuracy by 40%",
-			"Integrated multiple data sources",
-			"Real-time indexing system",
+			"95% retrieval accuracy",
+			"Sub-second query response",
+			"Hybrid search implementation",
 		],
 	},
 	{
-		title: "Cloud Migration Framework",
+		title: "Event-Driven AI Platform",
 		description:
-			"Created a framework for seamless migration of legacy systems to cloud infrastructure with zero downtime.",
-		tags: ["Azure", "Terraform", "Docker", "Kubernetes"],
+			"Created an enterprise platform for real-time AI processing using event-driven architecture and distributed computing.",
+		tags: ["Kafka", "Kubernetes", "TensorFlow", "Azure"],
 		highlights: [
-			"Zero downtime migration",
-			"Automated deployment pipeline",
-			"Cost reduction of 35%",
+			"Real-time processing at scale",
+			"99.99% system availability",
+			"50% reduction in processing costs",
 		],
 	},
 ];

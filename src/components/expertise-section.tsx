@@ -6,28 +6,28 @@ const expertiseData = [
 	{
 		title: "AI & Machine Learning",
 		items: [
-			"Large Language Models",
-			"Neural Networks",
-			"Computer Vision",
-			"Natural Language Processing",
+			"Multi-agent Systems",
+			"RAG Architectures",
+			"LLM Integration",
+			"Cognitive Systems",
 		],
 	},
 	{
-		title: "Cloud Architecture",
+		title: "Cloud & Architecture",
 		items: [
-			"AWS Solutions",
-			"Azure Services",
-			"Serverless Computing",
-			"Microservices",
+			"Event-driven Systems",
+			"Distributed Computing",
+			"AWS & Azure Solutions",
+			"Infrastructure as Code",
 		],
 	},
 	{
 		title: "Software Engineering",
 		items: [
+			"Enterprise Platforms",
+			"Full-stack Development",
 			"System Design",
-			"Distributed Systems",
-			"API Development",
-			"Performance Optimization",
+			"Security Architecture",
 		],
 	},
 ];
