@@ -25,7 +25,7 @@ export default function Home() {
 						<motion.span
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6, ease: "easeOut" }}
+							transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
 							className="inline-block text-accent font-mono text-sm tracking-widest uppercase mb-2"
 						>
 							Senior Software Engineer
@@ -33,7 +33,7 @@ export default function Home() {
 						<motion.h1
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
 							className="font-display text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-white mb-3"
 						>
 							Building <span className="text-accent">intelligent systems</span>{" "}
@@ -42,8 +42,8 @@ export default function Home() {
 						<motion.p
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-							className="text-base md:text-lg text-gray-400 mb-6 font-light leading-relaxed max-w-2xl"
+							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+							className="text-base md:text-lg text-gray-400 mb-8 font-light leading-relaxed max-w-2xl"
 						>
 							Specializing in AI/ML, distributed systems, and cloud
 							architecture. Passionate about building scalable solutions that
@@ -52,30 +52,35 @@ export default function Home() {
 						<motion.div
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
-							className="flex flex-wrap gap-3"
+							transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
+							className="flex flex-wrap gap-4"
 						>
-							<a
+							<motion.a
 								href="#contact"
-								className="inline-flex items-center px-5 py-2.5 rounded-full bg-accent text-white hover:bg-accent-dark transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
+								className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-white hover:bg-accent-dark transition-all duration-500 hover:shadow-lg hover:shadow-accent/20 hover:translate-y-[-2px]"
+								whileHover={{ scale: 1.02 }}
+								whileTap={{ scale: 0.98 }}
 							>
 								Get in touch
-							</a>
-							<a
+							</motion.a>
+							<motion.a
 								href="#projects"
-								className="inline-flex items-center px-5 py-2.5 rounded-full border border-gray-700 text-white hover:border-accent hover:text-accent transition-all duration-300"
+								className="inline-flex items-center px-6 py-3 rounded-full border border-gray-700 text-white hover:border-accent hover:text-accent transition-all duration-500 hover:translate-y-[-2px]"
+								whileHover={{ scale: 1.02 }}
+								whileTap={{ scale: 0.98 }}
 							>
 								View projects
-							</a>
+							</motion.a>
 						</motion.div>
 					</div>
 				</div>
 				<motion.div
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}
-					transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
-					className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
+					transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 1.2 }}
+					className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
 				>
+					<span className="text-gray-400 text-sm">Scroll to explore</span>
 					<div className="animate-bounce">
 						<svg
 							className="w-5 h-5 text-accent"
