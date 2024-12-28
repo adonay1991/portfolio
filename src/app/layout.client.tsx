@@ -49,7 +49,9 @@ export default function RootLayout({
 			<body className="bg-primary font-sans">
 				<SmoothScroll />
 				<Navigation />
-				<main className="pt-48">{children}</main>
+				<div className="min-h-screen bg-[#0A0A0A]">
+					<main className="pt-48">{children}</main>
+				</div>
 				<Footer />
 			</body>
 		</html>

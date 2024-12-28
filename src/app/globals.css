@@ -4,17 +4,17 @@
 
 :root {
   --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
+  --background-start-rgb: 10, 10, 10;
   --background-end-rgb: 10, 10, 10;
+  --color-primary: 33, 36, 55;  /* Oxford Blue */
+  --color-secondary: 27, 27, 27;
+  --color-accent: 42, 84, 74;   /* Un verde más suave y elegante */
+  --color-accent-dark: 35, 70, 62;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
-  );
+  background: rgb(var(--background-start-rgb));
 }
 
 .gradient-text {
