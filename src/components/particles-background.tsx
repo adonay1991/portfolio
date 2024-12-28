@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useRef, useMemo, useState } from "react";
+import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 
-function Particles({ count = 5000 }) {
+function Particles({
+	count = 5000,
+	isPaused,
+}: { count?: number; isPaused: boolean }) {
 	const mesh = useRef<THREE.Points>(null);
 	const light = useRef<THREE.PointLight>(null);
-	const [isPaused, setIsPaused] = useState(false);
-	const { viewport } = useThree();
 
 	const particles = useMemo(() => {
 		const temp = new Float32Array(count * 3);
@@ -94,27 +95,16 @@ function Particles({ count = 5000 }) {
 		}
 	});
 
-	const handlePointerMove = (event: PointerEvent) => {
-		const x = (event.clientX / window.innerWidth) * 2 - 1;
-		const y = -(event.clientY / window.innerHeight) * 2 + 1;
+	const handlePointerMove = (event: ThreeEvent<PointerEvent>) => {
+		const x = event.pointer.x * 2 - 1;
+		const y = -(event.pointer.y * 2) + 1;
 		target.current = { x, y };
 	};
-
-	const handleClick = () => {
-		setIsPaused(!isPaused);
-	};
-
-	// Efecto de "desvanecimiento" al pausar
-	const opacity = isPaused ? 0.3 : 0.75;
 
 	return (
 		<>
 			<pointLight ref={light} distance={50} intensity={8} color="#00FF94" />
-			<points
-				ref={mesh}
-				onClick={handleClick}
-				onPointerMove={handlePointerMove}
-			>
+			<points ref={mesh} onPointerMove={handlePointerMove}>
 				<bufferGeometry>
 					<bufferAttribute
 						attach="attributes-position"
@@ -134,7 +124,7 @@ function Particles({ count = 5000 }) {
 					size={0.02}
 					sizeAttenuation
 					transparent
-					opacity={opacity}
+					opacity={0.75}
 					blending={THREE.AdditiveBlending}
 				/>
 			</points>
@@ -144,11 +134,30 @@ function Particles({ count = 5000 }) {
 }
 
 export default function ParticlesBackground() {
+	const [isPaused, setIsPaused] = useState(false);
+
+	const handleKeyDown = (event: React.KeyboardEvent) => {
+		if (event.key === " " || event.key === "Enter") {
+			setIsPaused(!isPaused);
+		}
+	};
+
+	const handleClick = () => {
+		setIsPaused(!isPaused);
+	};
+
 	return (
-		<div className="absolute inset-0">
+		<button
+			type="button"
+			className="absolute inset-0 w-full h-full border-none bg-transparent p-0 m-0"
+			onClick={handleClick}
+			onKeyDown={handleKeyDown}
+			aria-label="Interactive particle field"
+			aria-pressed={isPaused}
+		>
 			<Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
-				<Particles />
+				<Particles isPaused={isPaused} />
 			</Canvas>
-		</div>
+		</button>
 	);
 }
