@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI & Software Engineering Portfolio - Petru Arakiss
 
-## Getting Started
+A modern, interactive portfolio website showcasing 18+ years of experience at the intersection of web development, cloud computing, and AI systems. Specializing in building intelligent multi-agent systems and advanced RAG architectures.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Interactive 3D particle system background
+- Dynamic project showcases
+- Technical blog/insights section
+- Client success stories
+- Modern UI with dark theme
+- Performance optimized animations
+- Responsive design across devices
+
+## 🎯 Expertise Showcase
+
+- **AI & Machine Learning**
+  - Multi-agent architectures
+  - RAG Systems & LLMs
+  - Cognitive architectures
+  - MLOps & AI pipelines
+
+- **Cloud & Architecture**
+  - AWS & Azure platforms
+  - Event-driven systems
+  - Containerization
+  - Infrastructure as Code
+
+- **Web Technologies**
+  - Modern frontend frameworks
+  - Backend development
+  - Full-stack solutions
+  - API architectures
+
+## 🛠 Tech Stack
+
+- **Framework:** Next.js 14
+- **Runtime:** Bun
+- **Language:** TypeScript
+- **3D Graphics:** Three.js with React Three Fiber
+- **Animations:** Framer Motion
+- **Styling:** Tailwind CSS
+- **UI Components:** Custom components with Heroicons
+
+## 🏗 Project Structure
+
+```
+src/
+├── app/                # Next.js app router pages
+├── components/         # Reusable components
+├── contexts/          # React contexts
+└── mocks/             # Mock data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚦 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Prerequisites**
+   - Bun (latest version)
+   - Node.js 18+
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Installation**
+   ```bash
+   # Clone the repository
+   git clone https://github.com/petruarakiss/portfolio.git
 
-## Learn More
+   # Install dependencies
+   bun install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Development**
+   ```bash
+   # Start development server
+   bun dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Build**
+   ```bash
+   # Create production build
+   bun build
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Key Components
 
-## Deploy on Vercel
+- **ParticlesBackground**: Interactive 3D particle system with mouse tracking
+- **ExpertiseSection**: Comprehensive showcase of technical expertise
+- **ProjectsGallery**: Portfolio of key projects and implementations
+- **BlogSection**: Technical insights and industry analysis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📱 Responsive Design
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The website is fully responsive and optimized for:
+- Desktop workstations
+- Tablets
+- Mobile devices
+
+## ⚡ Performance
+
+- Optimized asset loading
+- Efficient 3D rendering
+- Smooth animations
+- Server-side rendering
+- Optimized for Core Web Vitals
+
+## 📫 Contact
+
+- **Email**: petruarakiss@gmail.com
+- **LinkedIn**: [linkedin.com/in/petruarakiss](https://www.linkedin.com/in/petruarakiss/)
+- **GitHub**: [github.com/Arakiss](https://github.com/Arakiss)

@@ -4,23 +4,23 @@ export const metadata: Metadata = {
 	metadataBase: new URL("https://petruarakiss.com"),
 	title: "Petru Arakiss | AI & Software Engineering Leader",
 	description:
-		"Expert in AI systems, multi-agent architectures, and advanced RAG implementations with 18+ years of experience in software engineering and cloud computing.",
+		"18+ years of expertise in AI systems, multi-agent architectures, and advanced RAG implementations. Building intelligent systems at the intersection of AI and enterprise software.",
 	keywords: [
 		"AI Engineering",
-		"Software Architecture",
 		"Multi-agent Systems",
 		"RAG Architecture",
+		"Software Architecture",
 		"Cloud Computing",
-		"Enterprise Solutions",
-		"AI Development",
+		"Enterprise AI",
 		"System Design",
 		"Technical Leadership",
-		"Full Stack Development",
+		"Event-driven Architecture",
+		"Distributed Systems",
 	].join(", "),
 	openGraph: {
 		title: "Petru Arakiss | AI & Software Engineering Leader",
 		description:
-			"Building next-generation intelligent systems at the intersection of AI, cloud computing, and enterprise architecture.",
+			"Building next-generation intelligent systems with multi-agent architectures and advanced RAG implementations.",
 		type: "website",
 		locale: "en_US",
 		url: "https://petruarakiss.com",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: "Petru Arakiss | AI & Software Engineering Leader",
 		description:
-			"Building next-generation intelligent systems at the intersection of AI, cloud computing, and enterprise architecture.",
+			"Building next-generation intelligent systems with multi-agent architectures and advanced RAG implementations.",
 		images: ["/og-image.png"],
 	},
 };

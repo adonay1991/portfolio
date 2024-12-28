@@ -33,7 +33,7 @@ export default function Home() {
 							className="inline-block text-accent font-mono text-sm tracking-widest uppercase relative"
 						>
 							<span className="relative z-10 px-2 py-1">
-								AI Consultant & Software Engineer
+								AI & Software Engineering Leader
 							</span>
 							<motion.div
 								className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
@@ -69,8 +69,8 @@ export default function Home() {
 							className="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-2xl"
 						>
 							Helping businesses leverage AI and ML to build scalable,
-							innovative solutions. Specialized in LLMs, computer vision, and
-							cloud-native architectures.
+							innovative solutions. Specialized in multi-agent systems, RAG
+							architectures, and enterprise AI solutions.
 						</motion.p>
 						<motion.div
 							initial={{ opacity: 0, y: 20 }}
