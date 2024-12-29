@@ -90,11 +90,11 @@ export default function ProjectsSection() {
 									</p>
 								</div>
 								<div>
-									<div className="flex flex-wrap gap-2 mb-4">
+									<div className="flex flex-wrap gap-1.5 mb-4">
 										{project.tags.map((tag) => (
 											<span
 												key={tag}
-												className="px-3 py-1 text-sm font-light text-accent bg-accent/10 rounded-full"
+												className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 hover:bg-accent/15 hover:border-accent/30 transition-all duration-300 whitespace-nowrap"
 											>
 												{tag}
 											</span>
