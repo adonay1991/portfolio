@@ -9,28 +9,29 @@ export default function HeroSection() {
 	const titleY = useTransform(scrollY, [0, 200], [0, 50]);
 	const opacityHero = useTransform(scrollY, [0, 200], [1, 0]);
 	const scaleHero = useTransform(scrollY, [0, 200], [1, 0.98]);
-	const blurHero = useTransform(scrollY, [0, 200], [0, 10]);
 
 	return (
-		<section className="relative h-[90vh] flex items-start pt-32 overflow-hidden">
+		<section className="relative min-h-[100dvh] bg-[#0A0A0A] flex flex-col justify-between">
+			{/* Background Elements */}
 			<div className="absolute inset-0">
 				<ParticlesBackground />
 			</div>
+
+			{/* Main Content */}
 			<motion.div
-				className="relative container"
+				className="container flex flex-col pt-12 sm:pt-20"
 				style={{
 					y: titleY,
 					opacity: opacityHero,
 					scale: scaleHero,
-					filter: blurHero.get() > 0 ? `blur(${blurHero.get()}px)` : undefined,
 				}}
 			>
-				<div className="max-w-3xl space-y-10">
+				<div className="max-w-3xl space-y-5 sm:space-y-6 px-4">
 					<motion.div
 						initial={{ opacity: 0, x: -20 }}
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-						className="inline-block text-accent font-mono text-sm tracking-widest uppercase relative"
+						className="inline-block text-accent font-mono text-xs md:text-sm tracking-widest uppercase relative"
 					>
 						<span className="relative z-10 px-2 py-1">
 							AI & Software Engineering Leader
@@ -50,7 +51,7 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-						className="font-display text-4xl md:text-5xl lg:text-7xl font-light tracking-tight text-white"
+						className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl font-light tracking-tight text-white"
 					>
 						Building{" "}
 						<motion.span
@@ -66,17 +67,18 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-						className="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-2xl"
+						className="text-sm sm:text-base md:text-lg text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
 						Helping businesses leverage AI and ML to build scalable, innovative
 						solutions. Specialized in multi-agent systems, RAG architectures,
 						and enterprise AI solutions.
 					</motion.p>
+
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-						className="flex flex-wrap gap-4 pt-6"
+						className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4"
 					>
 						<HeroButton
 							href="/contact"
@@ -91,7 +93,16 @@ export default function HeroSection() {
 					</motion.div>
 				</div>
 			</motion.div>
-			<ScrollIndicator opacityHero={opacityHero} />
+
+			{/* Scroll Indicator */}
+			<motion.div
+				className="fixed left-1/2 bottom-8 -translate-x-1/2 z-50"
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{ delay: 2.5 }}
+			>
+				<ScrollIndicator opacityHero={opacityHero} />
+			</motion.div>
 		</section>
 	);
 }
