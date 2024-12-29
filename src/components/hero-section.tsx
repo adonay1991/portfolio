@@ -9,17 +9,19 @@ export default function HeroSection() {
 	const titleY = useTransform(scrollY, [0, 200], [0, 50]);
 	const opacityHero = useTransform(scrollY, [0, 200], [1, 0]);
 	const scaleHero = useTransform(scrollY, [0, 200], [1, 0.98]);
+	const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
+	const parallaxY = useTransform(scrollY, [0, 500], [0, 150]);
 
 	return (
-		<section className="relative min-h-[100dvh] bg-[#0A0A0A] flex flex-col justify-between">
-			{/* Background Elements */}
-			<div className="absolute inset-0">
+		<section className="relative min-h-[100dvh] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
+			{/* Background Elements with Parallax */}
+			<motion.div className="absolute inset-0" style={{ y: parallaxY }}>
 				<ParticlesBackground />
-			</div>
+			</motion.div>
 
 			{/* Main Content */}
 			<motion.div
-				className="container flex flex-col pt-12 sm:pt-20"
+				className="container flex flex-col pt-12 sm:pt-20 relative z-10"
 				style={{
 					y: titleY,
 					opacity: opacityHero,
@@ -100,6 +102,7 @@ export default function HeroSection() {
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ delay: 2.5 }}
+				style={{ opacity: scrollIndicatorOpacity }}
 			>
 				<ScrollIndicator opacityHero={opacityHero} />
 			</motion.div>

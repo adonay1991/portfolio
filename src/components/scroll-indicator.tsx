@@ -9,38 +9,49 @@ export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 	return (
 		<motion.div
 			className="flex flex-col items-center gap-2"
-			animate={{ opacity: [0.7, 1, 0.7] }}
+			initial={{ opacity: 0 }}
+			animate={{ opacity: 1 }}
 			transition={{
-				duration: 3,
-				repeat: Number.POSITIVE_INFINITY,
-				ease: "easeInOut",
+				duration: 0.8,
+				ease: "easeOut",
 			}}
 		>
-			<motion.span className="text-gray-200 text-xs tracking-wide font-light">
-				Scroll to explore my work
-			</motion.span>
-
-			{/* Mouse Icon */}
-			<motion.div
-				className="relative w-5 h-8 rounded-full border-2 border-gray-200 p-1"
-				initial={{ y: 0 }}
-				animate={{ y: [0, 4, 0] }}
+			<motion.span
+				className="text-gray-200 text-xs tracking-wide font-light"
+				animate={{ opacity: [0.7, 1, 0.7] }}
 				transition={{
 					duration: 2,
 					repeat: Number.POSITIVE_INFINITY,
 					ease: "easeInOut",
+					times: [0, 0.5, 1],
+				}}
+			>
+				Discover my expertise
+			</motion.span>
+
+			{/* Mouse Icon */}
+			<motion.div
+				className="relative w-4 h-7 rounded-full border-2 border-gray-200/80 p-1"
+				initial={{ y: 0 }}
+				animate={{ y: [0, 2, 0] }}
+				transition={{
+					duration: 1.5,
+					repeat: Number.POSITIVE_INFINITY,
+					ease: "easeInOut",
+					times: [0, 0.5, 1],
 				}}
 			>
 				<motion.div
-					className="w-1 h-1.5 bg-accent rounded-full mx-auto"
+					className="w-1 h-1.5 bg-accent/80 rounded-full mx-auto"
 					animate={{
-						y: [0, 8, 0],
-						opacity: [1, 0.3, 1],
+						y: [0, 6, 0],
+						opacity: [0.8, 0.4, 0.8],
 					}}
 					transition={{
-						duration: 2,
+						duration: 1.5,
 						repeat: Number.POSITIVE_INFINITY,
 						ease: "easeInOut",
+						times: [0, 0.5, 1],
 					}}
 				/>
 			</motion.div>
