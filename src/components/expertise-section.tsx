@@ -35,7 +35,7 @@ const expertiseData = [
 export default function ExpertiseSection() {
 	return (
 		<section id="expertise" className="py-24 bg-secondary">
-			<div className="w-full max-w-screen-xl mx-auto px-8 md:px-12 lg:px-24">
+			<div className="container">
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}

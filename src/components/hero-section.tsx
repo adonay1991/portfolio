@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import ParticlesBackground from "./particles-background";
 import HeroButton from "./hero-button";
 import ScrollIndicator from "./scroll-indicator";
+import { useState, useEffect } from "react";
 
 export default function HeroSection() {
 	const { scrollY } = useScroll();
@@ -11,6 +12,20 @@ export default function HeroSection() {
 	const scaleHero = useTransform(scrollY, [0, 200], [1, 0.98]);
 	const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
 	const parallaxY = useTransform(scrollY, [0, 500], [0, 150]);
+
+	// Add state to track if we're at the top
+	const [isAtTop, setIsAtTop] = useState(true);
+
+	useEffect(() => {
+		const unsubscribe = scrollY.on("change", (latest) => {
+			setIsAtTop(latest < 100);
+		});
+
+		// Check initial position
+		setIsAtTop(window.scrollY < 100);
+
+		return () => unsubscribe();
+	}, [scrollY]);
 
 	return (
 		<section className="relative min-h-[100dvh] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
@@ -28,7 +43,7 @@ export default function HeroSection() {
 					scale: scaleHero,
 				}}
 			>
-				<div className="max-w-3xl space-y-5 sm:space-y-6 px-4">
+				<div className="max-w-3xl space-y-5 sm:space-y-6">
 					<motion.div
 						initial={{ opacity: 0, x: -20 }}
 						animate={{ opacity: 1, x: 0 }}
@@ -97,15 +112,22 @@ export default function HeroSection() {
 			</motion.div>
 
 			{/* Scroll Indicator */}
-			<motion.div
-				className="fixed left-1/2 bottom-8 -translate-x-1/2 z-50"
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
-				transition={{ delay: 2.5 }}
-				style={{ opacity: scrollIndicatorOpacity }}
-			>
-				<ScrollIndicator opacityHero={opacityHero} />
-			</motion.div>
+			{isAtTop && (
+				<motion.div
+					className="fixed left-1/2 bottom-8 -translate-x-1/2 z-50"
+					initial={{ opacity: 0, y: 10 }}
+					animate={{ opacity: 1, y: 0 }}
+					exit={{ opacity: 0, y: 10 }}
+					transition={{
+						duration: 0.6,
+						delay: 1,
+						ease: [0.16, 1, 0.3, 1],
+					}}
+					style={{ opacity: scrollIndicatorOpacity }}
+				>
+					<ScrollIndicator opacityHero={opacityHero} />
+				</motion.div>
+			)}
 		</section>
 	);
 }
