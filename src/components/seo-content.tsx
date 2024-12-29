@@ -8,124 +8,101 @@ const fadeInUp = {
 
 export default function SeoContent() {
 	return (
-		<section className="w-full py-20 bg-[#0A0A0A]">
+		<section className="py-24 bg-[#0A0A0A]">
 			<div className="container">
 				<motion.div
 					initial="initial"
 					whileInView="animate"
 					viewport={{ once: true, margin: "-50px" }}
-					className="max-w-4xl mx-auto px-4 space-y-24"
+					className="space-y-32"
 				>
-					<motion.div variants={fadeInUp} className="space-y-8">
-						<h2 className="text-3xl md:text-4xl font-display text-white/90">
-							AI & ML Solutions for Enterprise Innovation
+					<motion.div variants={fadeInUp}>
+						<h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-8">
+							AI Architecture & Engineering Excellence
 						</h2>
-						<div className="prose prose-invert prose-gray max-w-none prose-p:text-gray-400 prose-li:text-gray-400 prose-p:leading-relaxed">
-							<p className="text-[0.95rem]">
-								As an AI and Software Engineering Leader, I specialize in
-								developing cutting-edge artificial intelligence and machine
-								learning solutions that transform business operations. With
-								extensive experience in multi-agent systems, RAG architectures,
-								and enterprise AI implementations, I help organizations leverage
-								advanced technology to achieve their strategic objectives.
+						<div className="max-w-3xl space-y-6 text-gray-400 font-light">
+							<p className="text-lg leading-relaxed">
+								Since 2015, I've evolved from traditional machine learning
+								frameworks to advanced language models and autonomous systems.
+								My journey in AI combines deep technical expertise with a focus
+								on building secure, scalable, and cost-efficient production
+								systems.
 							</p>
-							<p className="text-[0.95rem]">
-								My expertise spans across various domains including:
+							<p className="text-lg leading-relaxed">
+								Core areas of expertise:
 							</p>
-							<ul className="grid sm:grid-cols-2 gap-3 text-[0.85rem] mt-4">
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Large Language Model (LLM) Implementation & Fine-tuning
-								</li>
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Multi-agent AI Systems Architecture
-								</li>
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Retrieval-Augmented Generation (RAG) Solutions
-								</li>
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Enterprise AI Integration & Scaling
-								</li>
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Cloud-native AI Infrastructure
-								</li>
-								<li className="flex items-center gap-2">
-									<span className="w-1 h-1 rounded-full bg-accent/50" />
-									Machine Learning Operations (MLOps)
-								</li>
-							</ul>
-							<p className="text-[0.95rem]">
-								Working with industry leaders across banking, retail, and
-								technology sectors, I've delivered innovative solutions that
-								drive real business value. My approach combines technical
-								excellence with strategic thinking, ensuring that AI
-								implementations not only meet current needs but are also
-								future-proof and scalable.
+						</div>
+
+						<div className="mt-12 grid sm:grid-cols-2 gap-6">
+							{[
+								"LLM Framework Integration & Fine-tuning",
+								"Autonomous Agent Systems & Workflow Automation",
+								"RAG Architectures for Enterprise Scale",
+								"Production-Grade MLOps Implementation",
+								"AI-Enhanced Data Processing Systems",
+								"Custom Model Development & Optimization",
+							].map((item) => (
+								<div
+									key={item}
+									className="flex items-center gap-4 text-gray-400 group"
+								>
+									<div className="w-2 h-2 rounded-full bg-accent/30 group-hover:bg-accent/60 transition-colors duration-300" />
+									<span className="text-lg font-light">{item}</span>
+								</div>
+							))}
+						</div>
+
+						<div className="max-w-3xl mt-12">
+							<p className="text-lg leading-relaxed text-gray-400 font-light">
+								My expertise extends to designing architectures where autonomous
+								agents process workflows, analyze security events, and make
+								intelligent decisions. I integrate RAG pipelines and advanced
+								LLM capabilities to create robust solutions for enterprise
+								environments.
 							</p>
 						</div>
 					</motion.div>
 
-					<motion.div variants={fadeInUp} className="space-y-10">
-						<h2 className="text-3xl md:text-4xl font-display text-white/90">
-							Why Partner With Me?
+					<motion.div variants={fadeInUp} className="mt-32">
+						<h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-12">
+							Why Work With Me?
 						</h2>
-						<div className="grid sm:grid-cols-2 gap-6">
-							<motion.div
-								variants={fadeInUp}
-								className="group space-y-3 p-6 rounded-sm bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300"
-							>
-								<h3 className="text-lg text-accent/80 font-light">
-									Technical Excellence
-								</h3>
-								<p className="text-gray-400 text-[0.9rem] leading-relaxed">
-									Deep expertise in AI/ML technologies, software architecture,
-									and enterprise systems integration, backed by years of
-									hands-on experience with industry leaders.
-								</p>
-							</motion.div>
-							<motion.div
-								variants={fadeInUp}
-								className="group space-y-3 p-6 rounded-sm bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300"
-							>
-								<h3 className="text-lg text-accent/80 font-light">
-									Strategic Approach
-								</h3>
-								<p className="text-gray-400 text-[0.9rem] leading-relaxed">
-									Focus on delivering business value through innovative
-									solutions that align with your organizational goals and scale
-									with your needs.
-								</p>
-							</motion.div>
-							<motion.div
-								variants={fadeInUp}
-								className="group space-y-3 p-6 rounded-sm bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300"
-							>
-								<h3 className="text-lg text-accent/80 font-light">
-									Enterprise Experience
-								</h3>
-								<p className="text-gray-400 text-[0.9rem] leading-relaxed">
-									Proven track record of successful implementations with major
-									corporations across diverse industries and complex technical
-									environments.
-								</p>
-							</motion.div>
-							<motion.div
-								variants={fadeInUp}
-								className="group space-y-3 p-6 rounded-sm bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300"
-							>
-								<h3 className="text-lg text-accent/80 font-light">
-									Future-Ready Solutions
-								</h3>
-								<p className="text-gray-400 text-[0.9rem] leading-relaxed">
-									Development of scalable, maintainable systems that leverage
-									cutting-edge technology while ensuring long-term
-									sustainability.
-								</p>
-							</motion.div>
+						<div className="grid sm:grid-cols-2 gap-8">
+							{[
+								{
+									title: "Deep Technical Expertise",
+									description:
+										"With experience since 2015 in AI systems, I bring comprehensive knowledge of both traditional ML frameworks and cutting-edge AI technologies.",
+								},
+								{
+									title: "Architecture & Integration",
+									description:
+										"Specialized in designing secure, scalable architectures that integrate seamlessly with existing enterprise systems and workflows.",
+								},
+								{
+									title: "Production-First Approach",
+									description:
+										"Focus on building systems that excel in production environments, with emphasis on monitoring, scalability, and continuous optimization.",
+								},
+								{
+									title: "Innovation with Purpose",
+									description:
+										"Committed to implementing AI solutions that deliver real business value, combining technical innovation with practical application.",
+								},
+							].map((item) => (
+								<motion.div
+									key={item.title}
+									variants={fadeInUp}
+									className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300"
+								>
+									<h3 className="text-2xl font-display font-light text-white mb-4">
+										{item.title}
+									</h3>
+									<p className="text-gray-400 font-light leading-relaxed">
+										{item.description}
+									</p>
+								</motion.div>
+							))}
 						</div>
 					</motion.div>
 				</motion.div>
