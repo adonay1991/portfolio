@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import HeroSection from "@/components/hero-section";
 import BrandsCarousel from "@/components/brands-carousel";
-import SeoContent from "@/components/seo-content";
+import MainContent from "@/components/main-content";
 import FeaturedPosts from "@/components/featured-posts";
 import ProjectsSection from "@/components/projects-section";
 import CTASection from "@/components/cta-section";
@@ -20,7 +20,7 @@ export default function Home() {
 			<BrandsCarousel />
 
 			{/* SEO Content */}
-			<SeoContent />
+			<MainContent />
 
 			{/* Blog Section */}
 			<section className="bg-[#0A0A0A] py-32 relative">

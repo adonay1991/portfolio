@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import BankinterLogo from "./bankinter";
 import BBVALogo from "./bbva";
 import GoogleLogo from "./google";
@@ -22,8 +23,33 @@ const brands: Brand[] = [
 ];
 
 export default function BrandsCarousel() {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const { scrollYProgress } = useScroll({
+		target: containerRef,
+		offset: ["start end", "end start"],
+	});
+
+	const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+	const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
+	const scale = useTransform(
+		scrollYProgress,
+		[0, 0.2, 0.8, 1],
+		[0.8, 1, 1, 0.8],
+	);
+
 	return (
-		<div className="w-full py-16 overflow-hidden bg-[#0A0A0A]">
+		<motion.div
+			ref={containerRef}
+			style={{
+				opacity,
+				y,
+				scale,
+			}}
+			className="w-full py-16 overflow-hidden bg-[#0A0A0A] relative"
+		>
+			<div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#0A0A0A] to-transparent z-10" />
+			<div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#0A0A0A] to-transparent z-10" />
+
 			<motion.div
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1 }}
@@ -48,7 +74,7 @@ export default function BrandsCarousel() {
 							x: [0, -1920],
 						}}
 						transition={{
-							duration: 45,
+							duration: 60,
 							repeat: Number.POSITIVE_INFINITY,
 							ease: "linear",
 						}}
@@ -57,21 +83,32 @@ export default function BrandsCarousel() {
 							<motion.div
 								key={`${brand.name}-${index}`}
 								className="flex-shrink-0 group relative"
-								whileHover={{ scale: 1.05 }}
-								transition={{ duration: 0.2 }}
+								whileHover={{
+									scale: 1.05,
+									filter: "brightness(1.2)",
+								}}
+								transition={{
+									duration: 0.3,
+									ease: [0.43, 0.13, 0.23, 0.96],
+								}}
 							>
 								<div className="h-12 w-40 relative flex items-center justify-center">
-									<div className="absolute inset-0 bg-white/[0.02] rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300" />
+									<motion.div
+										className="absolute inset-0 bg-white/[0.02] rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300"
+										whileHover={{
+											backgroundColor: "rgba(255, 255, 255, 0.05)",
+										}}
+									/>
 									<div className="relative flex flex-col items-center">
 										{typeof brand.logo === "string" ? (
 											<img
 												src={brand.logo}
 												alt={brand.name}
-												className="h-5 w-auto opacity-50 group-hover:opacity-100 transition-opacity duration-300"
+												className="h-5 w-auto opacity-50 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105"
 											/>
 										) : (
 											<brand.logo
-												className={`opacity-50 group-hover:opacity-100 transition-opacity duration-300 text-white ${
+												className={`opacity-50 group-hover:opacity-100 transition-all duration-300 text-white transform group-hover:scale-105 ${
 													brand.name === "El Corte Inglés"
 														? "h-6 w-[180px]"
 														: "h-5 w-auto max-w-[120px]"
@@ -85,6 +122,6 @@ export default function BrandsCarousel() {
 					</motion.div>
 				</div>
 			</motion.div>
-		</div>
+		</motion.div>
 	);
 }
