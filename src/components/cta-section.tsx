@@ -47,9 +47,8 @@ export default function CTASection() {
 						className="max-w-2xl mx-auto space-y-6 text-gray-400"
 					>
 						<p className="text-lg sm:text-xl font-light leading-relaxed">
-							Start with a free technical consultation. We'll discuss your needs
-							and create a clear roadmap to get your AI system to production
-							fast.
+							Book a technical strategy call. We'll discuss your needs and
+							create a clear roadmap to get your AI system to production fast.
 						</p>
 						<div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
 							<div className="flex items-center gap-2">
@@ -58,6 +57,7 @@ export default function CTASection() {
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
+									aria-hidden="true"
 								>
 									<path
 										strokeLinecap="round"
@@ -74,6 +74,7 @@ export default function CTASection() {
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
+									aria-hidden="true"
 								>
 									<path
 										strokeLinecap="round"
@@ -90,6 +91,7 @@ export default function CTASection() {
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
+									aria-hidden="true"
 								>
 									<path
 										strokeLinecap="round"
@@ -111,13 +113,13 @@ export default function CTASection() {
 							href="/contact"
 							className="px-8 py-4 bg-accent text-black font-medium rounded-full hover:bg-accent/90 transition-colors duration-300"
 						>
-							Schedule Your Free Consultation
+							Book Strategy Call
 						</Link>
 						<Link
-							href="/projects"
+							href="/approach"
 							className="px-8 py-4 border border-gray-700 text-white rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
 						>
-							See Success Stories
+							See How We'll Work Together
 						</Link>
 					</motion.div>
 				</motion.div>
