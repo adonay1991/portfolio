@@ -25,68 +25,101 @@ export default function CTASection() {
 					viewport={{ once: true, margin: "-50px" }}
 					className="max-w-4xl mx-auto text-center space-y-8"
 				>
-					<motion.h2
-						variants={fadeInUp}
-						className="text-4xl lg:text-6xl font-display font-light tracking-tight text-white"
-					>
-						Ready to Build Something{" "}
-						<motion.span
-							className="text-accent relative inline-block"
-							initial={{ opacity: 1 }}
-							whileHover={{ scale: 1.05 }}
-							transition={{ duration: 0.3 }}
-						>
+					<motion.div variants={fadeInUp} className="space-y-4">
+						<span className="text-accent text-sm sm:text-base uppercase tracking-wider font-medium">
+							Let's Build Something Impactful
+						</span>
+						<h2 className="text-4xl lg:text-6xl font-display font-light tracking-tight text-white">
+							Transform Your AI Vision into{" "}
 							<motion.span
-								initial={{ width: "0%" }}
-								animate={{ width: "100%" }}
-								transition={{
-									duration: 0.8,
-									delay: 0.2,
-									ease: "easeInOut",
-								}}
-								className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
-							/>
-							Extraordinary
-							<motion.span
-								className="absolute bottom-0 left-0 w-full h-[2px] bg-accent"
-								initial={{ scaleX: 0 }}
-								whileInView={{ scaleX: 1 }}
-								viewport={{ once: true }}
-								transition={{
-									duration: 0.8,
-									delay: 0.4,
-									ease: [0.16, 1, 0.3, 1],
-								}}
-							/>
-						</motion.span>
-						?
-					</motion.h2>
-
-					<motion.p
-						variants={fadeInUp}
-						className="text-lg text-gray-400 font-light max-w-2xl mx-auto"
-					>
-						Let's collaborate to create intelligent systems that push the
-						boundaries of what's possible with AI and modern technology.
-					</motion.p>
+								className="text-accent relative inline-block"
+								initial={{ opacity: 1 }}
+								whileHover={{ scale: 1.05 }}
+								transition={{ duration: 0.3 }}
+							>
+								Production Reality
+							</motion.span>
+						</h2>
+					</motion.div>
 
 					<motion.div
 						variants={fadeInUp}
-						className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
+						className="max-w-2xl mx-auto space-y-6 text-gray-400"
 					>
-						<Link href="/contact" className="group relative overflow-hidden">
-							<div className="px-8 py-4 bg-accent text-black font-medium rounded-lg transition-all duration-300 relative overflow-hidden">
-								<span className="relative z-10">Start a Project</span>
-								<div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/40 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-out" />
-								<div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+						<p className="text-lg sm:text-xl font-light leading-relaxed">
+							From concept to deployment, I help tech leaders build scalable AI
+							systems that deliver measurable business impact.
+						</p>
+						<div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+							<div className="flex items-center gap-2">
+								<svg
+									className="w-4 h-4 text-accent"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M5 13l4 4L19 7"
+									/>
+								</svg>
+								<span>Production-ready systems</span>
 							</div>
+							<div className="flex items-center gap-2">
+								<svg
+									className="w-4 h-4 text-accent"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M5 13l4 4L19 7"
+									/>
+								</svg>
+								<span>Enterprise scalability</span>
+							</div>
+							<div className="flex items-center gap-2">
+								<svg
+									className="w-4 h-4 text-accent"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									aria-hidden="true"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M5 13l4 4L19 7"
+									/>
+								</svg>
+								<span>Measurable results</span>
+							</div>
+						</div>
+					</motion.div>
+
+					<motion.div
+						variants={fadeInUp}
+						className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+					>
+						<Link
+							href="/contact"
+							className="px-8 py-4 bg-accent text-black font-medium rounded-full hover:bg-accent/90 transition-colors duration-300"
+						>
+							Schedule a Technical Consultation
 						</Link>
-						<Link href="/expertise" className="group relative overflow-hidden">
-							<div className="px-8 py-4 border border-accent/20 text-accent rounded-lg transition-all duration-300 relative overflow-hidden">
-								<span className="relative z-10">Explore Services</span>
-								<div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-accent/10 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-out" />
-								<div className="absolute inset-0 bg-accent/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-							</div>
+						<Link
+							href="/projects"
+							className="px-8 py-4 border border-gray-700 text-white rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
+						>
+							View Case Studies
 						</Link>
 					</motion.div>
 				</motion.div>

@@ -3,23 +3,22 @@ import { motion } from "framer-motion";
 
 const posts = [
 	{
-		title: "Implementing LLMs in Production: Best Practices",
+		title:
+			"Building Production-Grade LLM Systems: Architecture & Best Practices",
 		excerpt:
-			"A comprehensive guide to deploying and scaling large language models in production environments.",
+			"A comprehensive guide to architecting robust LLM systems that scale, from RAG implementation to performance optimization and cost management.",
 		date: "2024-01-15",
-		readTime: "8 min read",
-		slug: "implementing-llms-in-production",
-		tags: ["LLM", "MLOps", "Production"],
+		readTime: "12 min read",
+		slug: "production-llm-systems",
+		tags: ["LLM", "Architecture", "RAG", "Production"],
 		icon: (
 			<svg
 				className="w-6 h-6 text-accent"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
-				aria-label="Server icon"
-				role="img"
+				aria-hidden="true"
 			>
-				<title>Server</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -30,55 +29,51 @@ const posts = [
 		),
 	},
 	{
-		title: "Computer Vision for Real-time Analytics",
+		title: "Scaling AI Infrastructure: From PoC to Enterprise",
 		excerpt:
-			"How to build scalable computer vision systems for real-time data processing and analytics.",
+			"Learn how to build scalable AI infrastructure that supports rapid experimentation while maintaining production-grade reliability and security.",
 		date: "2024-01-10",
-		readTime: "6 min read",
-		slug: "computer-vision-realtime-analytics",
-		tags: ["Computer Vision", "Real-time", "Analytics"],
+		readTime: "10 min read",
+		slug: "scaling-ai-infrastructure",
+		tags: ["MLOps", "Infrastructure", "Cloud"],
 		icon: (
 			<svg
 				className="w-6 h-6 text-accent"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
-				aria-label="Camera icon"
-				role="img"
+				aria-hidden="true"
 			>
-				<title>Camera</title>
-				<path
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					strokeWidth={1.5}
-					d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-				/>
-			</svg>
-		),
-	},
-	{
-		title: "Optimizing Cloud Costs for AI Workloads",
-		excerpt:
-			"Strategies and best practices for managing and optimizing cloud costs in AI-intensive applications.",
-		date: "2024-01-05",
-		readTime: "7 min read",
-		slug: "optimizing-cloud-costs-ai",
-		tags: ["Cloud", "Cost Optimization", "AI"],
-		icon: (
-			<svg
-				className="w-6 h-6 text-accent"
-				fill="none"
-				stroke="currentColor"
-				viewBox="0 0 24 24"
-				aria-label="Cloud icon"
-				role="img"
-			>
-				<title>Cloud</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
 					d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+				/>
+			</svg>
+		),
+	},
+	{
+		title: "Advanced RAG Patterns for Enterprise Knowledge Systems",
+		excerpt:
+			"Deep dive into advanced RAG architectures, hybrid retrieval strategies, and optimization techniques for building enterprise knowledge systems.",
+		date: "2024-01-05",
+		readTime: "15 min read",
+		slug: "advanced-rag-patterns",
+		tags: ["RAG", "Knowledge Systems", "Vector DBs"],
+		icon: (
+			<svg
+				className="w-6 h-6 text-accent"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+			>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					strokeWidth={1.5}
+					d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
 				/>
 			</svg>
 		),
@@ -144,63 +139,25 @@ export default function FeaturedPosts() {
 										{post.icon}
 									</motion.div>
 									<div className="flex flex-wrap gap-1.5 justify-end flex-1 ml-4">
-										{post.tags.map((tag, tagIndex) => (
-											<motion.span
+										{post.tags.map((tag) => (
+											<span
 												key={tag}
-												initial={{ opacity: 0, scale: 0.8 }}
-												whileInView={{ opacity: 1, scale: 1 }}
-												viewport={{ once: true }}
-												transition={{
-													duration: 0.3,
-													delay: index * 0.2 + 0.4 + tagIndex * 0.1,
-													ease: [0.16, 1, 0.3, 1],
-												}}
 												className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-300 whitespace-nowrap"
 											>
 												{tag}
-											</motion.span>
+											</span>
 										))}
 									</div>
 								</motion.div>
 
 								<div className="flex-grow flex flex-col">
-									<motion.h3
-										initial={{ opacity: 0, y: 10 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{
-											duration: 0.5,
-											delay: index * 0.2 + 0.5,
-											ease: [0.16, 1, 0.3, 1],
-										}}
-										className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300"
-									>
+									<h3 className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300">
 										{post.title}
-									</motion.h3>
-									<motion.p
-										initial={{ opacity: 0, y: 10 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{
-											duration: 0.5,
-											delay: index * 0.2 + 0.6,
-											ease: [0.16, 1, 0.3, 1],
-										}}
-										className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300 flex-grow"
-									>
+									</h3>
+									<p className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300 flex-grow">
 										{post.excerpt}
-									</motion.p>
-									<motion.div
-										initial={{ opacity: 0, y: 10 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{
-											duration: 0.5,
-											delay: index * 0.2 + 0.7,
-											ease: [0.16, 1, 0.3, 1],
-										}}
-										className="flex items-center justify-between text-sm text-gray-500 mt-auto"
-									>
+									</p>
+									<div className="flex items-center justify-between text-sm text-gray-500 mt-auto">
 										<time className="font-mono">{post.date}</time>
 										<span className="flex items-center gap-2">
 											<svg
@@ -208,10 +165,8 @@ export default function FeaturedPosts() {
 												fill="none"
 												stroke="currentColor"
 												viewBox="0 0 24 24"
-												aria-label="Clock icon"
-												role="img"
+												aria-hidden="true"
 											>
-												<title>Clock</title>
 												<path
 													strokeLinecap="round"
 													strokeLinejoin="round"
@@ -221,7 +176,7 @@ export default function FeaturedPosts() {
 											</svg>
 											{post.readTime}
 										</span>
-									</motion.div>
+									</div>
 								</div>
 							</div>
 						</motion.div>
