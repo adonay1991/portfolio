@@ -5,6 +5,10 @@ import BBVALogo from "./bbva";
 import GoogleLogo from "./google";
 import DecathlonLogo from "./decathlon";
 import ElCorteInglesLogo from "./elcorteingles";
+import TelePizzaLogo from "./telepizza";
+import SanytolLogo from "./sanytol";
+import SantanderLogo from "./santander";
+import SanitasLogo from "./sanitas";
 
 interface Brand {
 	name: string;
@@ -12,14 +16,15 @@ interface Brand {
 }
 
 const brands: Brand[] = [
-	{ name: "Bankinter", logo: BankinterLogo },
-	{ name: "BBVA", logo: BBVALogo },
-	{ name: "Decathlon", logo: DecathlonLogo },
-	{ name: "El Corte Inglés", logo: ElCorteInglesLogo },
 	{ name: "Google", logo: GoogleLogo },
-	{ name: "Pullmantur", logo: "/brands/pullmantur.svg" },
-	{ name: "Telepizza", logo: "/brands/telepizza.svg" },
-	{ name: "Sanitol", logo: "/brands/sanitol.svg" },
+	{ name: "BBVA", logo: BBVALogo },
+	{ name: "Santander", logo: SantanderLogo },
+	{ name: "Bankinter", logo: BankinterLogo },
+	{ name: "Sanitas", logo: SanitasLogo },
+	{ name: "El Corte Inglés", logo: ElCorteInglesLogo },
+	{ name: "Decathlon", logo: DecathlonLogo },
+	{ name: "Telepizza", logo: TelePizzaLogo },
+	{ name: "Sanytol", logo: SanytolLogo },
 ];
 
 export default function BrandsCarousel() {
@@ -92,7 +97,7 @@ export default function BrandsCarousel() {
 									ease: [0.43, 0.13, 0.23, 0.96],
 								}}
 							>
-								<div className="h-12 w-40 relative flex items-center justify-center">
+								<div className="h-16 w-48 relative flex items-center justify-center">
 									<motion.div
 										className="absolute inset-0 bg-white/[0.02] rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300"
 										whileHover={{
@@ -104,16 +109,10 @@ export default function BrandsCarousel() {
 											<img
 												src={brand.logo}
 												alt={brand.name}
-												className="h-5 w-auto opacity-50 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105"
+												className="h-10 w-auto max-w-[160px] opacity-50 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105"
 											/>
 										) : (
-											<brand.logo
-												className={`opacity-50 group-hover:opacity-100 transition-all duration-300 text-white transform group-hover:scale-105 ${
-													brand.name === "El Corte Inglés"
-														? "h-6 w-[180px]"
-														: "h-5 w-auto max-w-[120px]"
-												}`}
-											/>
+											<brand.logo className="opacity-50 group-hover:opacity-100 transition-all duration-300 text-white transform group-hover:scale-105 h-10 w-auto max-w-[160px]" />
 										)}
 									</div>
 								</div>

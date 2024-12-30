@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 interface ElCorteInglesLogoProps {
 	className?: string;
 }
@@ -9,6 +11,8 @@ export default function ElCorteInglesLogo({
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			version="1.0"
+			width="180"
+			height="60"
 			viewBox="0 0 1180 665"
 			className={className}
 			role="img"
