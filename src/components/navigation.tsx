@@ -12,7 +12,7 @@ export default function Navigation() {
 						</span>
 						<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
 					</Link>
-					<div className="hidden md:flex items-center space-x-12">
+					<div className="hidden md:flex items-center space-x-14">
 						{[
 							{ name: "Blog", href: "/blog" },
 							{ name: "Expertise", href: "/expertise" },
@@ -23,12 +23,13 @@ export default function Navigation() {
 							<Link
 								key={item.name}
 								href={item.href}
-								className="group relative py-2"
+								className="group relative py-2 px-1"
 							>
-								<span className="relative z-10 text-sm text-white transition-colors duration-300 ease-out group-hover:text-accent">
+								<span className="relative z-10 text-sm font-medium text-white/90 transition-all duration-300 ease-out group-hover:text-accent">
 									{item.name}
 								</span>
-								<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
+								<span className="absolute bottom-0 left-1/2 h-px w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full group-hover:left-0" />
+								<span className="absolute -inset-1 rounded-lg bg-white/5 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100" />
 							</Link>
 						))}
 					</div>
