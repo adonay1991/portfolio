@@ -10,7 +10,7 @@ const valueProps = [
 	{
 		title: "Deep Technical Expertise",
 		description:
-			"With experience since 2015 in AI systems, I bring comprehensive knowledge of both traditional ML frameworks and cutting-edge AI technologies.",
+			"With 18+ years of experience in AI and software engineering, I bring comprehensive knowledge from working with industry leaders like Google, BBVA, and Santander.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
@@ -30,9 +30,9 @@ const valueProps = [
 		),
 	},
 	{
-		title: "Architecture & Integration",
+		title: "Enterprise Solutions",
 		description:
-			"Specialized in designing secure, scalable architectures that integrate seamlessly with existing enterprise systems and workflows.",
+			"Proven track record of designing and implementing secure, scalable AI architectures for major enterprises across financial and retail sectors.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
@@ -54,7 +54,7 @@ const valueProps = [
 	{
 		title: "Production-First Approach",
 		description:
-			"Focus on building systems that excel in production environments, with emphasis on monitoring, scalability, and continuous optimization.",
+			"Focus on building systems that excel in production environments, with proven success in processing over 100k daily requests with 99.99% uptime.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
@@ -74,9 +74,9 @@ const valueProps = [
 		),
 	},
 	{
-		title: "Innovation with Purpose",
+		title: "Innovation with Impact",
 		description:
-			"Committed to implementing AI solutions that deliver real business value, combining technical innovation with practical application.",
+			"Delivering measurable results through AI innovation, including 65% cost reduction in inference and 40% improvement in RAG accuracy.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
