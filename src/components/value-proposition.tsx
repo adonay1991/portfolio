@@ -18,6 +18,7 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Technical expertise icon"
+				title="Technical expertise"
 			>
 				<path
 					strokeLinecap="round"
@@ -39,6 +40,7 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Architecture integration icon"
+				title="Architecture integration"
 			>
 				<path
 					strokeLinecap="round"
@@ -60,6 +62,7 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Production approach icon"
+				title="Production approach"
 			>
 				<path
 					strokeLinecap="round"
@@ -81,6 +84,7 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Innovation icon"
+				title="Innovation"
 			>
 				<path
 					strokeLinecap="round"
@@ -100,10 +104,18 @@ export default function ValueProposition() {
 				Why Work With Me?
 			</h2>
 			<div className="grid sm:grid-cols-2 gap-8">
-				{valueProps.map((item) => (
+				{valueProps.map((item, index) => (
 					<motion.div
 						key={item.title}
 						variants={fadeInUp}
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{
+							duration: 0.6,
+							delay: index * 0.2,
+							ease: [0.16, 1, 0.3, 1],
+						}}
 						whileHover={{
 							scale: 1.02,
 							transition: {
@@ -114,22 +126,66 @@ export default function ValueProposition() {
 						className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden"
 					>
 						{/* Animated gradient background */}
-						<div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+						<motion.div
+							className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent"
+							initial={{ opacity: 0 }}
+							whileHover={{ opacity: 1 }}
+							transition={{ duration: 0.5 }}
+						/>
 
 						{/* Content */}
 						<div className="relative z-10">
-							{item.icon}
-							<h3 className="text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300">
+							<motion.div
+								initial={{ scale: 0.8, opacity: 0 }}
+								whileInView={{ scale: 1, opacity: 1 }}
+								viewport={{ once: true }}
+								transition={{
+									duration: 0.5,
+									delay: index * 0.2 + 0.2,
+									ease: [0.16, 1, 0.3, 1],
+								}}
+							>
+								{item.icon}
+							</motion.div>
+							<motion.h3
+								initial={{ opacity: 0, y: 10 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true }}
+								transition={{
+									duration: 0.5,
+									delay: index * 0.2 + 0.3,
+									ease: [0.16, 1, 0.3, 1],
+								}}
+								className="text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300"
+							>
 								{item.title}
-							</h3>
-							<p className="text-gray-400 font-light leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
+							</motion.h3>
+							<motion.p
+								initial={{ opacity: 0, y: 10 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true }}
+								transition={{
+									duration: 0.5,
+									delay: index * 0.2 + 0.4,
+									ease: [0.16, 1, 0.3, 1],
+								}}
+								className="text-gray-400 font-light leading-relaxed group-hover:text-gray-300 transition-colors duration-300"
+							>
 								{item.description}
-							</p>
+							</motion.p>
 						</div>
 
 						{/* Decorative corner accent */}
 						<div className="absolute top-0 right-0 w-16 h-16 transform translate-x-8 -translate-y-8">
-							<div className="absolute inset-0 bg-accent/10 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-500 origin-bottom-left" />
+							<motion.div
+								className="absolute inset-0 bg-accent/10 rotate-45"
+								initial={{ scale: 0 }}
+								whileHover={{ scale: 1 }}
+								transition={{
+									duration: 0.5,
+									ease: [0.16, 1, 0.3, 1],
+								}}
+							/>
 						</div>
 					</motion.div>
 				))}
