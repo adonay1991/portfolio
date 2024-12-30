@@ -17,8 +17,9 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Server icon"
-				title="Server"
+				role="img"
 			>
+				<title>Server</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -43,8 +44,9 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Camera icon"
-				title="Camera"
+				role="img"
 			>
+				<title>Camera</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -69,8 +71,9 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Cloud icon"
-				title="Cloud"
+				role="img"
 			>
+				<title>Cloud</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -206,8 +209,9 @@ export default function FeaturedPosts() {
 												stroke="currentColor"
 												viewBox="0 0 24 24"
 												aria-label="Clock icon"
-												title="Clock"
+												role="img"
 											>
+												<title>Clock</title>
 												<path
 													strokeLinecap="round"
 													strokeLinejoin="round"

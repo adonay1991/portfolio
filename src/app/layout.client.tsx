@@ -47,8 +47,22 @@ export default function RootLayout({
 	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
-		document.documentElement.classList.add("dark");
+		// Handle initial theme
+		try {
+			const isDark =
+				localStorage.theme === "dark" ||
+				(!("theme" in localStorage) &&
+					window.matchMedia("(prefers-color-scheme: dark)").matches);
 
+			if (isDark) {
+				document.documentElement.classList.add("dark");
+			}
+		} catch (e) {
+			// Fallback to dark theme if localStorage is not available
+			document.documentElement.classList.add("dark");
+		}
+
+		// Handle loading state
 		const timer = setTimeout(() => {
 			setIsLoading(false);
 		}, 500);
@@ -62,19 +76,6 @@ export default function RootLayout({
 			className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${outfit.variable} dark`}
 			suppressHydrationWarning
 		>
-			<head>
-				<script
-					dangerouslySetInnerHTML={{
-						__html: `
-						try {
-							if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-								document.documentElement.classList.add('dark')
-							}
-						} catch (_) {}
-					`,
-					}}
-				/>
-			</head>
 			<body className="font-sans min-h-screen" suppressHydrationWarning>
 				<ThemeProvider
 					attribute="class"

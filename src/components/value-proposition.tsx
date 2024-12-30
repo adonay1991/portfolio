@@ -18,8 +18,8 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Technical expertise icon"
-				title="Technical expertise"
 			>
+				<title>Technical expertise</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -40,8 +40,8 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Architecture integration icon"
-				title="Architecture integration"
 			>
+				<title>Architecture integration</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -62,8 +62,8 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Production approach icon"
-				title="Production approach"
 			>
+				<title>Production approach</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -84,8 +84,8 @@ const valueProps = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Innovation icon"
-				title="Innovation"
 			>
+				<title>Innovation</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
