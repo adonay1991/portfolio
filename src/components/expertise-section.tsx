@@ -5,36 +5,36 @@ import { motion } from "framer-motion";
 const expertiseData = [
 	{
 		title: "AI Architecture & Engineering",
-		description: "Building production-grade AI systems that scale",
+		description: "Delivering production-ready AI systems in weeks, not months",
 		items: [
-			"LLM Integration & Fine-tuning",
+			"LLM Orchestration & Fine-tuning",
 			"RAG System Architecture",
-			"Multi-agent Systems",
-			"MLOps & Model Deployment",
+			"Multi-agent Systems Design",
+			"MLOps & Production Deployment",
 		],
-		metrics: "40% cost reduction in AI operations",
+		metrics: "40% reduction in AI operational costs",
 	},
 	{
 		title: "Enterprise Solutions",
-		description: "Solving complex business challenges with AI",
+		description: "Fast-tracking your AI initiatives with proven frameworks",
 		items: [
-			"Cognitive Search Systems",
-			"Process Automation",
-			"Knowledge Management",
-			"Decision Support Systems",
+			"Cognitive Search Platforms",
+			"Intelligent Process Automation",
+			"Enterprise Knowledge Systems",
+			"AI-Powered Decision Support",
 		],
-		metrics: "3x faster development cycles",
+		metrics: "85% automation in core processes",
 	},
 	{
 		title: "Cloud & Infrastructure",
-		description: "Building reliable, scalable foundations",
+		description: "Building reliable foundations that scale with your needs",
 		items: [
-			"Event-driven Architecture",
-			"Distributed Systems",
-			"Cloud-native Solutions",
-			"Infrastructure as Code",
+			"High-Performance Architecture",
+			"Distributed AI Systems",
+			"Cloud-native AI Solutions",
+			"Production Infrastructure",
 		],
-		metrics: "99.9% system reliability",
+		metrics: "99.9% system availability",
 	},
 ];
 
@@ -50,12 +50,12 @@ export default function ExpertiseSection() {
 					className="text-center max-w-3xl mx-auto mb-16"
 				>
 					<h2 className="font-display text-4xl lg:text-5xl font-light tracking-tight text-white mb-6">
-						Technical <span className="text-accent">Expertise</span>
+						Proven <span className="text-accent">Results</span>
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
-						Specialized in architecting and implementing AI systems that deliver
-						measurable business impact. Working with tech leaders at FAANG-level
-						companies and innovative startups.
+						Fast-tracking your AI initiatives with battle-tested architectures
+						and frameworks. Get your AI systems to production in weeks, not
+						months, with measurable ROI from day one.
 					</p>
 				</motion.div>
 

@@ -26,18 +26,18 @@ export default function CTASection() {
 					className="max-w-4xl mx-auto text-center space-y-8"
 				>
 					<motion.div variants={fadeInUp} className="space-y-4">
-						<span className="text-accent text-sm sm:text-base uppercase tracking-wider font-medium">
-							Let's Build Something Impactful
+						<span className="inline-block text-accent text-sm sm:text-base tracking-wider font-medium px-4 py-1.5 rounded-full border border-accent/20 bg-accent/5 backdrop-blur-sm">
+							Ready to move fast?
 						</span>
 						<h2 className="text-4xl lg:text-6xl font-display font-light tracking-tight text-white">
-							Transform Your AI Vision into{" "}
+							Get Your AI System to{" "}
 							<motion.span
 								className="text-accent relative inline-block"
 								initial={{ opacity: 1 }}
 								whileHover={{ scale: 1.05 }}
 								transition={{ duration: 0.3 }}
 							>
-								Production Reality
+								Production in Weeks
 							</motion.span>
 						</h2>
 					</motion.div>
@@ -47,8 +47,9 @@ export default function CTASection() {
 						className="max-w-2xl mx-auto space-y-6 text-gray-400"
 					>
 						<p className="text-lg sm:text-xl font-light leading-relaxed">
-							From concept to deployment, I help tech leaders build scalable AI
-							systems that deliver measurable business impact.
+							Start with a free technical consultation. We'll discuss your needs
+							and create a clear roadmap to get your AI system to production
+							fast.
 						</p>
 						<div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
 							<div className="flex items-center gap-2">
@@ -57,7 +58,22 @@ export default function CTASection() {
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
-									aria-hidden="true"
+								>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M5 13l4 4L19 7"
+									/>
+								</svg>
+								<span>Clear timeline & deliverables</span>
+							</div>
+							<div className="flex items-center gap-2">
+								<svg
+									className="w-4 h-4 text-accent"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
 								>
 									<path
 										strokeLinecap="round"
@@ -74,7 +90,6 @@ export default function CTASection() {
 									fill="none"
 									viewBox="0 0 24 24"
 									stroke="currentColor"
-									aria-hidden="true"
 								>
 									<path
 										strokeLinecap="round"
@@ -83,24 +98,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Enterprise scalability</span>
-							</div>
-							<div className="flex items-center gap-2">
-								<svg
-									className="w-4 h-4 text-accent"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-									aria-hidden="true"
-								>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										strokeWidth={2}
-										d="M5 13l4 4L19 7"
-									/>
-								</svg>
-								<span>Measurable results</span>
+								<span>Measurable ROI</span>
 							</div>
 						</div>
 					</motion.div>
@@ -113,13 +111,13 @@ export default function CTASection() {
 							href="/contact"
 							className="px-8 py-4 bg-accent text-black font-medium rounded-full hover:bg-accent/90 transition-colors duration-300"
 						>
-							Schedule a Technical Consultation
+							Schedule Your Free Consultation
 						</Link>
 						<Link
 							href="/projects"
 							className="px-8 py-4 border border-gray-700 text-white rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
 						>
-							View Case Studies
+							See Success Stories
 						</Link>
 					</motion.div>
 				</motion.div>
