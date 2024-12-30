@@ -326,7 +326,7 @@ export default function HeroSection() {
 			{/* Scroll Indicator */}
 			{isAtTop && (
 				<motion.div
-					className="fixed left-1/2 bottom-8 -translate-x-1/2 z-50"
+					className="fixed left-0 right-0 bottom-8 mx-auto w-full max-w-screen-xl z-50"
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: 10 }}

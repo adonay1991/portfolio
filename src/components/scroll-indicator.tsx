@@ -8,16 +8,17 @@ interface ScrollIndicatorProps {
 export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 	return (
 		<motion.div
-			className="flex flex-col items-center gap-2"
+			className="flex flex-col items-center justify-center w-full gap-2"
 			initial={{ opacity: 0 }}
 			animate={{ opacity: 1 }}
 			transition={{
 				duration: 0.8,
 				ease: "easeOut",
+				times: [0, 0.5, 1],
 			}}
 		>
 			<motion.span
-				className="text-gray-200 text-xs tracking-wide font-light"
+				className="text-gray-200 text-xs tracking-wide font-light text-center"
 				animate={{ opacity: [0.7, 1, 0.7] }}
 				transition={{
 					duration: 2,
@@ -31,7 +32,7 @@ export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 
 			{/* Mouse Icon */}
 			<motion.div
-				className="relative w-4 h-7 rounded-full border-2 border-gray-200/80 p-1"
+				className="relative w-4 h-7 rounded-full border-2 border-gray-200/80 p-1 mx-auto"
 				initial={{ y: 0 }}
 				animate={{ y: [0, 2, 0] }}
 				transition={{
