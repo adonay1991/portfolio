@@ -133,6 +133,17 @@ export default function ValueProposition() {
 							transition={{ duration: 0.5 }}
 						/>
 
+						{/* Shine effect */}
+						<motion.div
+							className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+							initial={{ x: "-100%" }}
+							whileHover={{ x: "100%" }}
+							transition={{
+								duration: 1,
+								ease: "easeInOut",
+							}}
+						/>
+
 						{/* Content */}
 						<div className="relative z-10">
 							<motion.div

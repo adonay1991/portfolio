@@ -100,7 +100,7 @@ export default function FeaturedPosts() {
 				>
 					<Link href={`/blog/${post.slug}`} className="block h-full">
 						<motion.div
-							className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden h-full flex flex-col"
+							className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 group relative h-full flex flex-col"
 							whileHover={{
 								scale: 1.02,
 								transition: {
@@ -110,12 +110,10 @@ export default function FeaturedPosts() {
 							}}
 						>
 							{/* Animated gradient background */}
-							<motion.div
-								className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent"
-								initial={{ opacity: 0 }}
-								whileHover={{ opacity: 1 }}
-								transition={{ duration: 0.5 }}
-							/>
+							<motion.div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-accent/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
+
+							{/* Subtle corner glow */}
+							<div className="absolute -top-[1px] -right-[1px] w-8 h-8 bg-gradient-to-br from-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-tr-2xl" />
 
 							{/* Content */}
 							<div className="relative z-10 flex flex-col flex-grow">
@@ -221,19 +219,6 @@ export default function FeaturedPosts() {
 										</span>
 									</motion.div>
 								</div>
-							</div>
-
-							{/* Decorative corner accent */}
-							<div className="absolute top-0 right-0 w-16 h-16 transform translate-x-8 -translate-y-8">
-								<motion.div
-									className="absolute inset-0 bg-accent/10 rotate-45"
-									initial={{ scale: 0 }}
-									whileHover={{ scale: 1 }}
-									transition={{
-										duration: 0.5,
-										ease: [0.16, 1, 0.3, 1],
-									}}
-								/>
 							</div>
 						</motion.div>
 					</Link>
