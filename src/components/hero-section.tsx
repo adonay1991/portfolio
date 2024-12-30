@@ -72,11 +72,223 @@ export default function HeroSection() {
 					>
 						Building{" "}
 						<motion.span
-							className="text-accent relative inline-block"
-							whileHover={{ scale: 1.05 }}
-							transition={{ duration: 0.3 }}
+							className="text-accent relative inline-block group"
+							initial={{ opacity: 1 }}
+							animate={{ opacity: 1 }}
 						>
-							intelligent systems
+							<motion.span
+								initial={{ width: "0%" }}
+								animate={{ width: "100%" }}
+								transition={{
+									duration: 0.4,
+									delay: 0.4,
+									ease: "easeInOut",
+								}}
+								className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
+							/>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 0.8,
+								}}
+							>
+								i
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 0.9,
+								}}
+							>
+								n
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.0,
+								}}
+							>
+								t
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.1,
+								}}
+							>
+								e
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.2,
+								}}
+							>
+								l
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.3,
+								}}
+							>
+								l
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.4,
+								}}
+							>
+								i
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.5,
+								}}
+							>
+								g
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.6,
+								}}
+							>
+								e
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.7,
+								}}
+							>
+								n
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.8,
+								}}
+							>
+								t
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.9,
+								}}
+							>
+								{" "}
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.0,
+								}}
+							>
+								s
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.1,
+								}}
+							>
+								y
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.2,
+								}}
+							>
+								s
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.3,
+								}}
+							>
+								t
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.4,
+								}}
+							>
+								e
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.5,
+								}}
+							>
+								m
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.6,
+								}}
+							>
+								s
+							</motion.span>
+							<motion.span
+								className="inline-block w-[3px] h-[1.2em] bg-accent ml-1 relative top-[1px]"
+								initial={{ opacity: 0 }}
+								animate={{
+									opacity: [1, 0],
+								}}
+								transition={{
+									duration: 0.5,
+									repeat: Number.POSITIVE_INFINITY,
+									ease: "linear",
+									delay: 0.8,
+								}}
+							/>
 						</motion.span>{" "}
 						for the next generation
 					</motion.h1>

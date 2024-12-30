@@ -17,6 +17,7 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Server icon"
+				title="Server"
 			>
 				<path
 					strokeLinecap="round"
@@ -42,6 +43,7 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Camera icon"
+				title="Camera"
 			>
 				<path
 					strokeLinecap="round"
@@ -67,6 +69,7 @@ const posts = [
 				stroke="currentColor"
 				viewBox="0 0 24 24"
 				aria-label="Cloud icon"
+				title="Cloud"
 			>
 				<path
 					strokeLinecap="round"
@@ -84,49 +87,117 @@ export default function FeaturedPosts() {
 		<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 			{posts.map((post, index) => (
 				<motion.div
-					key={post.slug}
+					key={post.title}
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true }}
 					transition={{
 						duration: 0.6,
 						delay: index * 0.2,
-						ease: [0.43, 0.13, 0.23, 0.96],
+						ease: [0.16, 1, 0.3, 1],
 					}}
-					className="group"
 				>
-					<Link href={`/blog/${post.slug}`} className="block h-full">
+					<Link href={`/blog/${post.slug}`} className="block">
 						<motion.div
-							className="glass p-8 rounded-2xl h-full relative overflow-hidden"
-							whileHover={{ scale: 1.02 }}
-							transition={{ duration: 0.3 }}
+							className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden h-full"
+							whileHover={{
+								scale: 1.02,
+								transition: {
+									duration: 0.3,
+									ease: [0.43, 0.13, 0.23, 0.96],
+								},
+							}}
 						>
 							{/* Animated gradient background */}
-							<div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+							<motion.div
+								className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent"
+								initial={{ opacity: 0 }}
+								whileHover={{ opacity: 1 }}
+								transition={{ duration: 0.5 }}
+							/>
 
 							{/* Content */}
 							<div className="relative z-10">
-								<div className="flex items-start justify-between mb-6">
-									{post.icon}
+								<motion.div
+									className="flex items-start justify-between mb-6"
+									initial={{ opacity: 0, y: 10 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{
+										duration: 0.5,
+										delay: index * 0.2 + 0.2,
+										ease: [0.16, 1, 0.3, 1],
+									}}
+								>
+									<motion.div
+										initial={{ scale: 0.8, opacity: 0 }}
+										whileInView={{ scale: 1, opacity: 1 }}
+										viewport={{ once: true }}
+										transition={{
+											duration: 0.5,
+											delay: index * 0.2 + 0.3,
+											ease: [0.16, 1, 0.3, 1],
+										}}
+									>
+										{post.icon}
+									</motion.div>
 									<div className="flex flex-wrap gap-1.5 justify-end flex-1 ml-4">
-										{post.tags.map((tag) => (
-											<span
+										{post.tags.map((tag, tagIndex) => (
+											<motion.span
 												key={tag}
+												initial={{ opacity: 0, scale: 0.8 }}
+												whileInView={{ opacity: 1, scale: 1 }}
+												viewport={{ once: true }}
+												transition={{
+													duration: 0.3,
+													delay: index * 0.2 + 0.4 + tagIndex * 0.1,
+													ease: [0.16, 1, 0.3, 1],
+												}}
 												className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-300 whitespace-nowrap"
 											>
 												{tag}
-											</span>
+											</motion.span>
 										))}
 									</div>
-								</div>
+								</motion.div>
 
-								<h3 className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300">
+								<motion.h3
+									initial={{ opacity: 0, y: 10 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{
+										duration: 0.5,
+										delay: index * 0.2 + 0.5,
+										ease: [0.16, 1, 0.3, 1],
+									}}
+									className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300"
+								>
 									{post.title}
-								</h3>
-								<p className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300">
+								</motion.h3>
+								<motion.p
+									initial={{ opacity: 0, y: 10 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{
+										duration: 0.5,
+										delay: index * 0.2 + 0.6,
+										ease: [0.16, 1, 0.3, 1],
+									}}
+									className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300"
+								>
 									{post.excerpt}
-								</p>
-								<div className="flex items-center justify-between text-sm text-gray-500">
+								</motion.p>
+								<motion.div
+									initial={{ opacity: 0, y: 10 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{
+										duration: 0.5,
+										delay: index * 0.2 + 0.7,
+										ease: [0.16, 1, 0.3, 1],
+									}}
+									className="flex items-center justify-between text-sm text-gray-500"
+								>
 									<time className="font-mono">{post.date}</time>
 									<span className="flex items-center gap-2">
 										<svg
@@ -135,6 +206,7 @@ export default function FeaturedPosts() {
 											stroke="currentColor"
 											viewBox="0 0 24 24"
 											aria-label="Clock icon"
+											title="Clock"
 										>
 											<path
 												strokeLinecap="round"
@@ -145,12 +217,20 @@ export default function FeaturedPosts() {
 										</svg>
 										{post.readTime}
 									</span>
-								</div>
+								</motion.div>
 							</div>
 
 							{/* Decorative corner accent */}
 							<div className="absolute top-0 right-0 w-16 h-16 transform translate-x-8 -translate-y-8">
-								<div className="absolute inset-0 bg-accent/10 rotate-45 scale-0 group-hover:scale-100 transition-transform duration-500 origin-bottom-left" />
+								<motion.div
+									className="absolute inset-0 bg-accent/10 rotate-45"
+									initial={{ scale: 0 }}
+									whileHover={{ scale: 1 }}
+									transition={{
+										duration: 0.5,
+										ease: [0.16, 1, 0.3, 1],
+									}}
+								/>
 							</div>
 						</motion.div>
 					</Link>
