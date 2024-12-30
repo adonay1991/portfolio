@@ -75,34 +75,18 @@ export default function CTASection() {
 						className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
 					>
 						<Link href="/contact" className="group relative overflow-hidden">
-							<motion.div
-								className="px-8 py-4 bg-accent text-black font-medium rounded-lg relative z-10 group-hover:text-white transition-colors duration-300"
-								whileHover={{ y: -2 }}
-								transition={{ duration: 0.3 }}
-							>
-								Start a Project
-								<motion.div
-									className="absolute inset-0 bg-black transform origin-left"
-									initial={{ scaleX: 0 }}
-									whileHover={{ scaleX: 1 }}
-									transition={{ duration: 0.3 }}
-								/>
-							</motion.div>
+							<div className="px-8 py-4 bg-accent text-black font-medium rounded-lg transition-all duration-300 relative overflow-hidden">
+								<span className="relative z-10">Start a Project</span>
+								<div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/40 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-out" />
+								<div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+							</div>
 						</Link>
 						<Link href="/expertise" className="group relative overflow-hidden">
-							<motion.div
-								className="px-8 py-4 border border-accent/20 text-accent rounded-lg relative z-10"
-								whileHover={{ y: -2 }}
-								transition={{ duration: 0.3 }}
-							>
-								Explore Services
-								<motion.div
-									className="absolute inset-0 bg-accent/10 transform origin-right"
-									initial={{ scaleX: 0 }}
-									whileHover={{ scaleX: 1 }}
-									transition={{ duration: 0.3 }}
-								/>
-							</motion.div>
+							<div className="px-8 py-4 border border-accent/20 text-accent rounded-lg transition-all duration-300 relative overflow-hidden">
+								<span className="relative z-10">Explore Services</span>
+								<div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-accent/10 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-out" />
+								<div className="absolute inset-0 bg-accent/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+							</div>
 						</Link>
 					</motion.div>
 				</motion.div>

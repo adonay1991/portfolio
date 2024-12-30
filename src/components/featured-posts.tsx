@@ -96,10 +96,11 @@ export default function FeaturedPosts() {
 						delay: index * 0.2,
 						ease: [0.16, 1, 0.3, 1],
 					}}
+					className="h-full"
 				>
-					<Link href={`/blog/${post.slug}`} className="block">
+					<Link href={`/blog/${post.slug}`} className="block h-full">
 						<motion.div
-							className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden h-full"
+							className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden h-full flex flex-col"
 							whileHover={{
 								scale: 1.02,
 								transition: {
@@ -117,7 +118,7 @@ export default function FeaturedPosts() {
 							/>
 
 							{/* Content */}
-							<div className="relative z-10">
+							<div className="relative z-10 flex flex-col flex-grow">
 								<motion.div
 									className="flex items-start justify-between mb-6"
 									initial={{ opacity: 0, y: 10 }}
@@ -161,63 +162,65 @@ export default function FeaturedPosts() {
 									</div>
 								</motion.div>
 
-								<motion.h3
-									initial={{ opacity: 0, y: 10 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.5,
-										delay: index * 0.2 + 0.5,
-										ease: [0.16, 1, 0.3, 1],
-									}}
-									className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300"
-								>
-									{post.title}
-								</motion.h3>
-								<motion.p
-									initial={{ opacity: 0, y: 10 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.5,
-										delay: index * 0.2 + 0.6,
-										ease: [0.16, 1, 0.3, 1],
-									}}
-									className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300"
-								>
-									{post.excerpt}
-								</motion.p>
-								<motion.div
-									initial={{ opacity: 0, y: 10 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.5,
-										delay: index * 0.2 + 0.7,
-										ease: [0.16, 1, 0.3, 1],
-									}}
-									className="flex items-center justify-between text-sm text-gray-500"
-								>
-									<time className="font-mono">{post.date}</time>
-									<span className="flex items-center gap-2">
-										<svg
-											className="w-4 h-4"
-											fill="none"
-											stroke="currentColor"
-											viewBox="0 0 24 24"
-											aria-label="Clock icon"
-											title="Clock"
-										>
-											<path
-												strokeLinecap="round"
-												strokeLinejoin="round"
-												strokeWidth={1.5}
-												d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-											/>
-										</svg>
-										{post.readTime}
-									</span>
-								</motion.div>
+								<div className="flex-grow flex flex-col">
+									<motion.h3
+										initial={{ opacity: 0, y: 10 }}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true }}
+										transition={{
+											duration: 0.5,
+											delay: index * 0.2 + 0.5,
+											ease: [0.16, 1, 0.3, 1],
+										}}
+										className="text-xl text-white font-display mb-4 group-hover:text-accent transition-colors duration-300"
+									>
+										{post.title}
+									</motion.h3>
+									<motion.p
+										initial={{ opacity: 0, y: 10 }}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true }}
+										transition={{
+											duration: 0.5,
+											delay: index * 0.2 + 0.6,
+											ease: [0.16, 1, 0.3, 1],
+										}}
+										className="text-gray-400 text-sm mb-6 group-hover:text-gray-300 transition-colors duration-300 flex-grow"
+									>
+										{post.excerpt}
+									</motion.p>
+									<motion.div
+										initial={{ opacity: 0, y: 10 }}
+										whileInView={{ opacity: 1, y: 0 }}
+										viewport={{ once: true }}
+										transition={{
+											duration: 0.5,
+											delay: index * 0.2 + 0.7,
+											ease: [0.16, 1, 0.3, 1],
+										}}
+										className="flex items-center justify-between text-sm text-gray-500 mt-auto"
+									>
+										<time className="font-mono">{post.date}</time>
+										<span className="flex items-center gap-2">
+											<svg
+												className="w-4 h-4"
+												fill="none"
+												stroke="currentColor"
+												viewBox="0 0 24 24"
+												aria-label="Clock icon"
+												title="Clock"
+											>
+												<path
+													strokeLinecap="round"
+													strokeLinejoin="round"
+													strokeWidth={1.5}
+													d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+												/>
+											</svg>
+											{post.readTime}
+										</span>
+									</motion.div>
+								</div>
 							</div>
 
 							{/* Decorative corner accent */}
