@@ -87,7 +87,7 @@ export default function ProjectsSection() {
 									delay: index * 0.2,
 									ease: [0.16, 1, 0.3, 1],
 								}}
-								className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 flex flex-col group relative overflow-hidden"
+								className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 flex flex-col group relative overflow-hidden"
 								whileHover={{
 									scale: 1.02,
 									transition: {
@@ -97,23 +97,10 @@ export default function ProjectsSection() {
 								}}
 							>
 								{/* Animated gradient background */}
-								<motion.div
-									className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent"
-									initial={{ opacity: 0 }}
-									whileHover={{ opacity: 1 }}
-									transition={{ duration: 0.5 }}
-								/>
+								<motion.div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-accent/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
 
-								{/* Shine effect */}
-								<motion.div
-									className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-									initial={{ x: "-100%" }}
-									whileHover={{ x: "100%" }}
-									transition={{
-										duration: 1,
-										ease: "easeInOut",
-									}}
-								/>
+								{/* Subtle corner glow - bottom right for distinction */}
+								<div className="absolute -bottom-[1px] -right-[1px] w-16 h-16 bg-gradient-to-tl from-accent/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-br-2xl" />
 
 								{/* Content */}
 								<div className="relative z-10 flex flex-col flex-grow">
@@ -167,7 +154,7 @@ export default function ProjectsSection() {
 														delay: index * 0.2 + 0.6 + tagIndex * 0.1,
 														ease: [0.16, 1, 0.3, 1],
 													}}
-													className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 hover:bg-accent/15 hover:border-accent/30 transition-all duration-300 whitespace-nowrap"
+													className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 hover:bg-accent/15 hover:border-accent/30 transition-all duration-300 whitespace-nowrap group-hover:translate-y-[-2px] group-hover:shadow-[0_4px_12px_rgba(0,255,163,0.1)]"
 												>
 													{tag}
 												</motion.span>
@@ -187,19 +174,6 @@ export default function ProjectsSection() {
 											{project.date}
 										</motion.time>
 									</motion.div>
-								</div>
-
-								{/* Decorative corner accent */}
-								<div className="absolute top-0 right-0 w-16 h-16 transform translate-x-8 -translate-y-8">
-									<motion.div
-										className="absolute inset-0 bg-accent/10 rotate-45"
-										initial={{ scale: 0 }}
-										whileHover={{ scale: 1 }}
-										transition={{
-											duration: 0.5,
-											ease: [0.16, 1, 0.3, 1],
-										}}
-									/>
 								</div>
 							</motion.div>
 						))}

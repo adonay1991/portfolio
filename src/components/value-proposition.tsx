@@ -123,26 +123,13 @@ export default function ValueProposition() {
 								ease: [0.43, 0.13, 0.23, 0.96],
 							},
 						}}
-						className="glass p-8 rounded-2xl hover:border-accent transition-all duration-300 group relative overflow-hidden"
+						className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 group relative overflow-hidden"
 					>
 						{/* Animated gradient background */}
-						<motion.div
-							className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent"
-							initial={{ opacity: 0 }}
-							whileHover={{ opacity: 1 }}
-							transition={{ duration: 0.5 }}
-						/>
+						<motion.div className="absolute inset-0 bg-gradient-to-tl from-accent/15 via-accent/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
 
-						{/* Shine effect */}
-						<motion.div
-							className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-							initial={{ x: "-100%" }}
-							whileHover={{ x: "100%" }}
-							transition={{
-								duration: 1,
-								ease: "easeInOut",
-							}}
-						/>
+						{/* Subtle corner glow - top left for distinction */}
+						<div className="absolute -top-[1px] -left-[1px] w-8 h-8 bg-gradient-to-br from-accent/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-tl-2xl" />
 
 						{/* Content */}
 						<div className="relative z-10">
@@ -155,6 +142,7 @@ export default function ValueProposition() {
 									delay: index * 0.2 + 0.2,
 									ease: [0.16, 1, 0.3, 1],
 								}}
+								className="group-hover:scale-110 transition-transform duration-500"
 							>
 								{item.icon}
 							</motion.div>
@@ -184,19 +172,6 @@ export default function ValueProposition() {
 							>
 								{item.description}
 							</motion.p>
-						</div>
-
-						{/* Decorative corner accent */}
-						<div className="absolute top-0 right-0 w-16 h-16 transform translate-x-8 -translate-y-8">
-							<motion.div
-								className="absolute inset-0 bg-accent/10 rotate-45"
-								initial={{ scale: 0 }}
-								whileHover={{ scale: 1 }}
-								transition={{
-									duration: 0.5,
-									ease: [0.16, 1, 0.3, 1],
-								}}
-							/>
 						</div>
 					</motion.div>
 				))}
