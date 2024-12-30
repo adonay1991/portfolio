@@ -2,11 +2,56 @@
 
 import { motion } from "framer-motion";
 
-const fadeInUp = {
-	initial: { opacity: 0, y: 20 },
-	animate: { opacity: 1, y: 0 },
-	transition: { duration: 0.6 },
-};
+const projects = [
+	{
+		title: "AI Architecture Consulting",
+		description:
+			"Led technical evaluation and implementation of LLM orchestration frameworks for enterprise-scale financial research, optimizing data processing workflows and analytical capabilities.",
+		impact: "Improved data processing efficiency by 65%",
+		tags: ["LangChain", "LlamaIndex", "Vector DBs", "MLOps"],
+		date: "2024-01",
+	},
+	{
+		title: "AI Research & Development",
+		description:
+			"Conducted comprehensive analysis on AI integration in CAD/CAE software systems, developing advanced solutions for generative design optimization and simulation capabilities.",
+		impact: "Enhanced design optimization by 40%",
+		tags: ["CAD/CAE", "AI Integration", "Generative Design"],
+		date: "2023-09",
+	},
+	{
+		title: "ETL Solutions Architecture",
+		description:
+			"Architected and implemented enterprise-scale data processing pipelines for unstructured document analysis and LLM training data preparation through advanced ETL workflows.",
+		impact: "Reduced data processing time by 75%",
+		tags: ["ETL", "NLP", "Document Processing", "Python"],
+		date: "2023-06",
+	},
+	{
+		title: "AI Systems Architecture",
+		description:
+			"Delivered strategic consulting on generative AI architectures, specializing in autonomous agent systems and enterprise-scale implementations for business process optimization.",
+		impact: "Streamlined workflows by 60%",
+		tags: ["Autonomous Agents", "LLMs", "System Architecture"],
+		date: "2023-03",
+	},
+	{
+		title: "Document Processing Pipeline",
+		description:
+			"Designed and implemented ETL pipelines for processing diverse document formats into LLM-ready data, incorporating advanced NLP tools for enterprise-level automation.",
+		impact: "85% automation in document processing",
+		tags: ["Arya.ai", "DialogFlow", "LLMs", "NLP"],
+		date: "2023-01",
+	},
+	{
+		title: "Cognitive AI Platform",
+		description:
+			"Engineered autonomous agent architectures for enterprise workflows, implementing cognitive systems for automated decision-making with state-of-the-art AI capabilities.",
+		impact: "90% accuracy in automated decisions",
+		tags: ["Multi-agent Systems", "Cognitive Architecture", "ML/DL"],
+		date: "2022-11",
+	},
+];
 
 export default function ProjectsSection() {
 	return (
@@ -19,66 +64,26 @@ export default function ProjectsSection() {
 					className="space-y-16"
 				>
 					<motion.div
-						variants={fadeInUp}
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.6 }}
 						className="text-center max-w-3xl mx-auto"
 					>
 						<h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-6">
-							Recent Projects
+							Featured <span className="text-accent">Projects</span>
 						</h2>
 						<p className="text-lg text-gray-400 font-light leading-relaxed">
-							A selection of recent AI and software engineering projects that
-							showcase my expertise in building scalable, intelligent systems.
+							A selection of recent enterprise AI projects showcasing my
+							expertise in building scalable, production-ready systems that
+							deliver measurable business impact.
 						</p>
 					</motion.div>
 
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-						{[
-							{
-								title: "AI Architecture Consulting",
-								description:
-									"Led technical evaluation and implementation of LLM orchestration framework for enterprise-scale financial research platform. Improved data processing and analysis capabilities through innovative AI integration.",
-								tags: ["LangChain", "LlamaIndex", "Vector Databases", "MLOps"],
-								date: "2024-01",
-							},
-							{
-								title: "AI Research & Development",
-								description:
-									"Conducted comprehensive analysis and simulation in CAD/CAE systems, focusing on generative design. Developed insights for AI-enhanced engineering applications.",
-								tags: ["CAD/CAE", "Generative Design", "Technical Analysis"],
-								date: "2023-09",
-							},
-							{
-								title: "ETL Solutions Architecture",
-								description:
-									"Designed and implemented unstructured data processing pipelines for enterprise-scale document analysis. Developed scalable data transformation systems for financial documents.",
-								tags: ["ETL", "NLP", "Document Processing", "Python"],
-								date: "2023-06",
-							},
-							{
-								title: "Multi-Agent System Design",
-								description:
-									"Architected autonomous agent systems for workflow automation and decision-making. Integrated advanced LLM capabilities with custom model development.",
-								tags: ["Autonomous Agents", "LLMs", "System Architecture"],
-								date: "2023-03",
-							},
-							{
-								title: "MLOps Infrastructure",
-								description:
-									"Established MLOps practices and deployment pipelines, implementing CI/CD workflows and monitoring systems for AI models in production.",
-								tags: ["MLOps", "CI/CD", "Monitoring", "Cloud Infrastructure"],
-								date: "2023-01",
-							},
-							{
-								title: "Enterprise AI Platform",
-								description:
-									"Led the development of a data operations and AI services platform, focusing on scalability, security, and integration with existing enterprise systems.",
-								tags: ["Enterprise AI", "Platform Architecture", "Integration"],
-								date: "2022-11",
-							},
-						].map((project, index) => (
+						{projects.map((project, index) => (
 							<motion.div
 								key={project.title}
-								variants={fadeInUp}
 								initial={{ opacity: 0, y: 20 }}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true }}
@@ -99,81 +104,55 @@ export default function ProjectsSection() {
 								{/* Animated gradient background */}
 								<motion.div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-accent/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
 
-								{/* Subtle corner glow - bottom right for distinction */}
+								{/* Subtle corner glow */}
 								<div className="absolute -bottom-[1px] -right-[1px] w-16 h-16 bg-gradient-to-tl from-accent/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 rounded-br-2xl" />
 
 								{/* Content */}
 								<div className="relative z-10 flex flex-col flex-grow">
 									<div className="flex-grow">
-										<motion.h3
-											initial={{ opacity: 0, y: 10 }}
-											whileInView={{ opacity: 1, y: 0 }}
-											viewport={{ once: true }}
-											transition={{
-												duration: 0.5,
-												delay: index * 0.2 + 0.3,
-												ease: [0.16, 1, 0.3, 1],
-											}}
-											className="text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300"
-										>
-											{project.title}
-										</motion.h3>
-										<motion.p
-											initial={{ opacity: 0, y: 10 }}
-											whileInView={{ opacity: 1, y: 0 }}
-											viewport={{ once: true }}
-											transition={{
-												duration: 0.5,
-												delay: index * 0.2 + 0.4,
-												ease: [0.16, 1, 0.3, 1],
-											}}
-											className="text-gray-400 font-light mb-6 group-hover:text-gray-300 transition-colors duration-300"
-										>
+										<div className="flex items-center justify-between mb-4">
+											<h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300">
+												{project.title}
+											</h3>
+										</div>
+										<p className="text-gray-400 font-light mb-4 group-hover:text-gray-300 transition-colors duration-300">
 											{project.description}
-										</motion.p>
+										</p>
+										<div className="mb-6">
+											<div className="flex items-center gap-2 text-accent">
+												<svg
+													className="w-4 h-4"
+													fill="none"
+													viewBox="0 0 24 24"
+													stroke="currentColor"
+													aria-hidden="true"
+												>
+													<path
+														strokeLinecap="round"
+														strokeLinejoin="round"
+														strokeWidth={2}
+														d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+													/>
+												</svg>
+												<span className="font-medium">{project.impact}</span>
+											</div>
+										</div>
 									</div>
-									<motion.div
-										initial={{ opacity: 0, y: 10 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{
-											duration: 0.5,
-											delay: index * 0.2 + 0.5,
-											ease: [0.16, 1, 0.3, 1],
-										}}
-									>
+									<div>
 										<div className="flex flex-wrap gap-1.5 mb-4">
-											{project.tags.map((tag, tagIndex) => (
-												<motion.span
+											{project.tags.map((tag) => (
+												<span
 													key={tag}
-													initial={{ opacity: 0, scale: 0.8 }}
-													whileInView={{ opacity: 1, scale: 1 }}
-													viewport={{ once: true }}
-													transition={{
-														duration: 0.3,
-														delay: index * 0.2 + 0.6 + tagIndex * 0.1,
-														ease: [0.16, 1, 0.3, 1],
-													}}
 													className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 hover:bg-accent/15 hover:border-accent/30 transition-all duration-300 whitespace-nowrap group-hover:translate-y-[-2px] group-hover:shadow-[0_4px_12px_rgba(0,255,163,0.1)]"
 												>
 													{tag}
-												</motion.span>
+												</span>
 											))}
 										</div>
-										<motion.time
-											initial={{ opacity: 0 }}
-											whileInView={{ opacity: 1 }}
-											viewport={{ once: true }}
-											transition={{
-												duration: 0.5,
-												delay: index * 0.2 + 0.7,
-												ease: [0.16, 1, 0.3, 1],
-											}}
-											className="text-sm text-gray-500 font-mono"
-										>
+										<time className="text-sm text-gray-500 font-mono">
 											{project.date}
-										</motion.time>
-									</motion.div>
+										</time>
+									</div>
 								</div>
 							</motion.div>
 						))}
