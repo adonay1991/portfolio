@@ -10,6 +10,9 @@ import "./globals.css";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smooth-scroll";
+import { HeaderSkeleton, HeroSkeleton } from "@/components/ui/loading-skeleton";
+import { useEffect, useState } from "react";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const spaceGrotesk = Space_Grotesk({
 	subsets: ["latin"],
@@ -41,18 +44,54 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode;
 }) {
+	const [isLoading, setIsLoading] = useState(true);
+
+	useEffect(() => {
+		document.documentElement.classList.add("dark");
+
+		const timer = setTimeout(() => {
+			setIsLoading(false);
+		}, 500);
+
+		return () => clearTimeout(timer);
+	}, []);
+
 	return (
 		<html
 			lang="en"
-			className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${outfit.variable}`}
+			className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${outfit.variable} dark`}
+			suppressHydrationWarning
 		>
-			<body className="bg-[#0A0A0A] font-sans">
-				<SmoothScroll />
-				<Navigation />
-				<div className="min-h-screen">
-					<main className="pt-48">{children}</main>
-				</div>
-				<Footer />
+			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `
+						try {
+							if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+								document.documentElement.classList.add('dark')
+							}
+						} catch (_) {}
+					`,
+					}}
+				/>
+			</head>
+			<body className="font-sans min-h-screen" suppressHydrationWarning>
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="dark"
+					enableSystem
+					disableTransitionOnChange
+					forcedTheme="dark"
+				>
+					<SmoothScroll />
+					{isLoading ? <HeaderSkeleton /> : <Navigation />}
+					<div className="min-h-screen">
+						<main className="pt-48">
+							{isLoading ? <HeroSkeleton /> : children}
+						</main>
+					</div>
+					<Footer />
+				</ThemeProvider>
 			</body>
 		</html>
 	);

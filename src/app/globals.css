@@ -2,95 +2,144 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevenir flash blanco */
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 10, 10, 10;
-  --background-end-rgb: 10, 10, 10;
-  --color-primary: 33, 36, 55;  /* Oxford Blue */
-  --color-secondary: 27, 27, 27;
-  --color-accent: 42, 84, 74;   /* Un verde más suave y elegante */
-  --color-accent-dark: 35, 70, 62;
+	color-scheme: dark;
+}
+
+/* Estilos base críticos que se aplican inmediatamente */
+:root[class~="dark"],
+[data-theme="dark"] {
+	color-scheme: dark;
+	--background-color: #0a0a0a;
+}
+
+html {
+	background-color: var(--background-color, #0a0a0a);
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
+	background-color: var(--background-color, #0a0a0a);
+}
+
+/* Resto de variables del tema */
+:root {
+	--foreground-rgb: 255, 255, 255;
+	--background-start-rgb: 10, 10, 10;
+	--background-end-rgb: 10, 10, 10;
+	--color-primary: 33, 36, 55; /* Oxford Blue */
+	--color-secondary: 27, 27, 27;
+	--color-accent: 42, 84, 74; /* Un verde más suave y elegante */
+	--color-accent-dark: 35, 70, 62;
 }
 
 .gradient-text {
-  background: linear-gradient(45deg, #00FF94, #00CC78);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
+	background: linear-gradient(45deg, #00ff94, #00cc78);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	display: inline-block;
 }
 
-/* Smooth scrolling */
 html {
-  scroll-behavior: smooth;
+	scroll-behavior: smooth;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+	width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgb(var(--background-start-rgb));
+	background: rgb(var(--background-start-rgb));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00FF94;
-  border-radius: 5px;
+	background: #00ff94;
+	border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00CC78;
+	background: #00cc78;
 }
 
 /* Animation classes */
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+	animation: float 6s ease-in-out infinite;
 }
 
 @keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-20px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
 }
 
 /* Glass effect */
 .glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Text gradient animation */
 .animate-gradient-text {
-  background: linear-gradient(
-    to right,
-    #00FF94 20%,
-    #00CC78 40%,
-    #00CC78 60%,
-    #00FF94 80%
-  );
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: shine 4s linear infinite;
+	background: linear-gradient(
+		to right,
+		#00ff94 20%,
+		#00cc78 40%,
+		#00cc78 60%,
+		#00ff94 80%
+	);
+	background-size: 200% auto;
+	color: transparent;
+	-webkit-background-clip: text;
+	background-clip: text;
+	animation: shine 4s linear infinite;
 }
 
 @keyframes shine {
-  to {
-    background-position: 200% center;
-  }
+	to {
+		background-position: 200% center;
+	}
+}
+
+@layer base {
+	:root {
+		--background: 0 0% 4%;
+		--foreground: 0 0% 98%;
+		--card: 0 0% 4%;
+		--card-foreground: 0 0% 98%;
+		--popover: 0 0% 4%;
+		--popover-foreground: 0 0% 98%;
+		--primary: 156 100% 50%;
+		--primary-foreground: 0 0% 4%;
+		--secondary: 156 100% 40%;
+		--secondary-foreground: 0 0% 98%;
+		--muted: 0 0% 14.9%;
+		--muted-foreground: 0 0% 63.9%;
+		--accent: 156 100% 45%;
+		--accent-foreground: 0 0% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 0 0% 98%;
+		--border: 0 0% 14.9%;
+		--input: 0 0% 14.9%;
+		--ring: 156 100% 50%;
+		--radius: 0.5rem;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
 }
