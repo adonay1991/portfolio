@@ -32,14 +32,52 @@ export default function ExpertiseOverview() {
 			</div>
 
 			<div className="mt-12 grid sm:grid-cols-2 gap-6">
-				{expertiseItems.map((item) => (
-					<div
+				{expertiseItems.map((item, index) => (
+					<motion.div
 						key={item}
+						initial={{ opacity: 0, x: -20 }}
+						whileInView={{ opacity: 1, x: 0 }}
+						viewport={{ once: true }}
+						transition={{
+							duration: 0.5,
+							delay: index * 0.1,
+							ease: [0.16, 1, 0.3, 1],
+						}}
 						className="flex items-center gap-4 text-gray-400 group"
 					>
-						<div className="w-2 h-2 rounded-full bg-accent/30 group-hover:bg-accent/60 transition-colors duration-300" />
-						<span className="text-lg font-light">{item}</span>
-					</div>
+						<motion.div
+							initial={{ scale: 0.5 }}
+							whileInView={{ scale: 1 }}
+							viewport={{ once: true }}
+							transition={{
+								duration: 0.5,
+								delay: index * 0.1 + 0.2,
+								ease: [0.16, 1, 0.3, 1],
+							}}
+							className="relative"
+						>
+							<div className="w-2 h-2 rounded-full bg-accent/30 group-hover:bg-accent/60 transition-colors duration-300" />
+							<motion.div
+								className="absolute inset-0 rounded-full bg-accent/20"
+								initial={{ scale: 1 }}
+								whileHover={{ scale: 2.5 }}
+								transition={{ duration: 0.3 }}
+							/>
+						</motion.div>
+						<motion.span
+							initial={{ opacity: 0 }}
+							whileInView={{ opacity: 1 }}
+							viewport={{ once: true }}
+							transition={{
+								duration: 0.5,
+								delay: index * 0.1 + 0.3,
+								ease: [0.16, 1, 0.3, 1],
+							}}
+							className="text-lg font-light group-hover:text-white transition-colors duration-300"
+						>
+							{item}
+						</motion.span>
+					</motion.div>
 				))}
 			</div>
 

@@ -30,7 +30,36 @@ export default function CTASection() {
 						className="text-4xl lg:text-6xl font-display font-light tracking-tight text-white"
 					>
 						Ready to Build Something{" "}
-						<span className="text-accent">Extraordinary?</span>
+						<motion.span
+							className="text-accent relative inline-block"
+							initial={{ opacity: 1 }}
+							whileHover={{ scale: 1.05 }}
+							transition={{ duration: 0.3 }}
+						>
+							<motion.span
+								initial={{ width: "0%" }}
+								animate={{ width: "100%" }}
+								transition={{
+									duration: 0.8,
+									delay: 0.2,
+									ease: "easeInOut",
+								}}
+								className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
+							/>
+							Extraordinary
+							<motion.span
+								className="absolute bottom-0 left-0 w-full h-[2px] bg-accent"
+								initial={{ scaleX: 0 }}
+								whileInView={{ scaleX: 1 }}
+								viewport={{ once: true }}
+								transition={{
+									duration: 0.8,
+									delay: 0.4,
+									ease: [0.16, 1, 0.3, 1],
+								}}
+							/>
+						</motion.span>
+						?
 					</motion.h2>
 
 					<motion.p
@@ -45,18 +74,35 @@ export default function CTASection() {
 						variants={fadeInUp}
 						className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
 					>
-						<Link
-							href="/contact"
-							className="px-8 py-4 bg-accent text-black font-medium rounded-lg hover:bg-accent/90 transition-colors duration-300 group relative overflow-hidden"
-						>
-							<span className="relative z-10">Start a Project</span>
-							<div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+						<Link href="/contact" className="group relative overflow-hidden">
+							<motion.div
+								className="px-8 py-4 bg-accent text-black font-medium rounded-lg relative z-10 group-hover:text-white transition-colors duration-300"
+								whileHover={{ y: -2 }}
+								transition={{ duration: 0.3 }}
+							>
+								Start a Project
+								<motion.div
+									className="absolute inset-0 bg-black transform origin-left"
+									initial={{ scaleX: 0 }}
+									whileHover={{ scaleX: 1 }}
+									transition={{ duration: 0.3 }}
+								/>
+							</motion.div>
 						</Link>
-						<Link
-							href="/expertise"
-							className="px-8 py-4 border border-accent/20 text-accent rounded-lg hover:bg-accent/10 transition-colors duration-300"
-						>
-							Explore Services
+						<Link href="/expertise" className="group relative overflow-hidden">
+							<motion.div
+								className="px-8 py-4 border border-accent/20 text-accent rounded-lg relative z-10"
+								whileHover={{ y: -2 }}
+								transition={{ duration: 0.3 }}
+							>
+								Explore Services
+								<motion.div
+									className="absolute inset-0 bg-accent/10 transform origin-right"
+									initial={{ scaleX: 0 }}
+									whileHover={{ scaleX: 1 }}
+									transition={{ duration: 0.3 }}
+								/>
+							</motion.div>
 						</Link>
 					</motion.div>
 				</motion.div>

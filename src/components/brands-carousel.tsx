@@ -30,11 +30,11 @@ export default function BrandsCarousel() {
 	});
 
 	const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-	const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
+	const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [30, 0, 0, -30]);
 	const scale = useTransform(
 		scrollYProgress,
 		[0, 0.2, 0.8, 1],
-		[0.8, 1, 1, 0.8],
+		[0.95, 1, 1, 0.95],
 	);
 
 	return (
