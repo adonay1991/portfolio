@@ -268,10 +268,10 @@ export default function HeroSection() {
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
 						className="text-base xs:text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
-						Delivering high-impact AI solutions through structured async
-						collaboration. My focused approach combines dedicated development
-						time with comprehensive documentation, ensuring efficient progress
-						and clear communication for clients worldwide.
+						Helping tech leaders build scalable AI systems through structured
+						async collaboration. From LLM orchestration to RAG architectures, I
+						architect solutions that deliver measurable ROI while ensuring clear
+						communication and comprehensive documentation for teams worldwide.
 					</motion.p>
 
 					<motion.div
