@@ -1,55 +1,32 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const projects = [
 	{
-		title: "AI Architecture Consulting",
+		title: "Enterprise LLM Platform",
 		description:
-			"Led technical evaluation and implementation of LLM orchestration frameworks for enterprise-scale financial research, optimizing data processing workflows and analytical capabilities.",
-		impact: "Improved data processing efficiency by 65%",
-		tags: ["LangChain", "LlamaIndex", "Vector DBs", "MLOps"],
+			"Designed and implemented a production-ready LLM orchestration system for financial document analysis, with async processing and comprehensive monitoring.",
+		impact: "65% reduction in processing costs",
+		tags: ["LLMs", "RAG", "Async Processing", "MLOps"],
 		date: "2024-01",
 	},
 	{
-		title: "AI Research & Development",
+		title: "Knowledge Management System",
 		description:
-			"Conducted comprehensive analysis on AI integration in CAD/CAE software systems, developing advanced solutions for generative design optimization and simulation capabilities.",
-		impact: "Enhanced design optimization by 40%",
-		tags: ["CAD/CAE", "AI Integration", "Generative Design"],
-		date: "2023-09",
+			"Built a scalable RAG-based knowledge retrieval system with async-first architecture, enabling efficient information access across multiple departments.",
+		impact: "40% improvement in response accuracy",
+		tags: ["Vector DBs", "RAG", "Enterprise Search"],
+		date: "2023-12",
 	},
 	{
-		title: "ETL Solutions Architecture",
+		title: "AI Training Pipeline",
 		description:
-			"Architected and implemented enterprise-scale data processing pipelines for unstructured document analysis and LLM training data preparation through advanced ETL workflows.",
-		impact: "Reduced data processing time by 75%",
-		tags: ["ETL", "NLP", "Document Processing", "Python"],
-		date: "2023-06",
-	},
-	{
-		title: "AI Systems Architecture",
-		description:
-			"Delivered strategic consulting on generative AI architectures, specializing in autonomous agent systems and enterprise-scale implementations for business process optimization.",
-		impact: "Streamlined workflows by 60%",
-		tags: ["Autonomous Agents", "LLMs", "System Architecture"],
-		date: "2023-03",
-	},
-	{
-		title: "Document Processing Pipeline",
-		description:
-			"Designed and implemented ETL pipelines for processing diverse document formats into LLM-ready data, incorporating advanced NLP tools for enterprise-level automation.",
-		impact: "85% automation in document processing",
-		tags: ["Arya.ai", "DialogFlow", "LLMs", "NLP"],
-		date: "2023-01",
-	},
-	{
-		title: "Cognitive AI Platform",
-		description:
-			"Engineered autonomous agent architectures for enterprise workflows, implementing cognitive systems for automated decision-making with state-of-the-art AI capabilities.",
-		impact: "90% accuracy in automated decisions",
-		tags: ["Multi-agent Systems", "Cognitive Architecture", "ML/DL"],
-		date: "2022-11",
+			"Developed an automated data processing and model training pipeline with comprehensive documentation and async workflows for efficient collaboration.",
+		impact: "75% reduction in training time",
+		tags: ["MLOps", "Training", "Documentation"],
+		date: "2023-11",
 	},
 ];
 
@@ -73,11 +50,34 @@ export default function ProjectsSection() {
 						<h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-6">
 							Featured <span className="text-accent">Projects</span>
 						</h2>
-						<p className="text-lg text-gray-400 font-light leading-relaxed">
+						<p className="text-lg text-gray-400 font-light leading-relaxed mb-8">
 							A selection of recent enterprise AI projects showcasing my
 							expertise in building scalable, production-ready systems that
 							deliver measurable business impact.
 						</p>
+						<div className="flex items-center justify-center gap-2 text-accent hover:text-white transition-colors duration-300 mb-16">
+							<Link
+								href="/projects"
+								className="group inline-flex items-center gap-2"
+							>
+								View all projects
+								<svg
+									className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+									aria-label="Arrow right"
+								>
+									<title>Arrow right</title>
+									<path
+										strokeLinecap="round"
+										strokeLinejoin="round"
+										strokeWidth={2}
+										d="M17 8l4 4m0 0l-4 4m4-4H3"
+									/>
+								</svg>
+							</Link>
+						</div>
 					</motion.div>
 
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

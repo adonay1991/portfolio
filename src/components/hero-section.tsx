@@ -90,7 +90,7 @@ export default function HeroSection() {
 									delay: 0.8,
 								}}
 							>
-								I
+								P
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -100,7 +100,7 @@ export default function HeroSection() {
 									delay: 0.9,
 								}}
 							>
-								n
+								r
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -110,7 +110,7 @@ export default function HeroSection() {
 									delay: 1.0,
 								}}
 							>
-								t
+								o
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -120,7 +120,7 @@ export default function HeroSection() {
 									delay: 1.1,
 								}}
 							>
-								e
+								d
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -130,7 +130,7 @@ export default function HeroSection() {
 									delay: 1.2,
 								}}
 							>
-								l
+								u
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -140,7 +140,7 @@ export default function HeroSection() {
 									delay: 1.3,
 								}}
 							>
-								l
+								c
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -150,7 +150,7 @@ export default function HeroSection() {
 									delay: 1.4,
 								}}
 							>
-								i
+								t
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -160,7 +160,7 @@ export default function HeroSection() {
 									delay: 1.5,
 								}}
 							>
-								g
+								i
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -170,7 +170,7 @@ export default function HeroSection() {
 									delay: 1.6,
 								}}
 							>
-								e
+								o
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -190,7 +190,57 @@ export default function HeroSection() {
 									delay: 1.8,
 								}}
 							>
-								t
+								-
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 1.9,
+								}}
+							>
+								R
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.0,
+								}}
+							>
+								e
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.1,
+								}}
+							>
+								a
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.2,
+								}}
+							>
+								d
+							</motion.span>
+							<motion.span
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{
+									duration: 0.01,
+									delay: 2.3,
+								}}
+							>
+								y
 							</motion.span>
 							<motion.span
 								className="inline-block w-[3px] h-[1.2em] bg-accent ml-1 relative top-[1px]"
@@ -202,13 +252,14 @@ export default function HeroSection() {
 									duration: 0.5,
 									repeat: Number.POSITIVE_INFINITY,
 									ease: "linear",
-									delay: 0.8,
+									delay: 2.4,
 								}}
 							/>
 						</motion.span>{" "}
-						<motion.span className="text-accent relative inline-block group">
-							Enterprise Systems
-						</motion.span>{" "}
+						<span className="text-accent">
+							<br />
+							AI Systems
+						</span>{" "}
 						that Scale
 					</motion.h1>
 					<motion.p
