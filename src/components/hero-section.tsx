@@ -47,7 +47,7 @@ export default function HeroSection() {
 						className="inline-block text-accent font-mono text-[0.7rem] xs:text-xs sm:text-sm tracking-widest uppercase relative"
 					>
 						<span className="relative z-10 px-2 py-1">
-							AI Solutions Architect & Technical Consultant
+							AI Solutions Architect & Technical Leader
 						</span>
 						<motion.div
 							className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
