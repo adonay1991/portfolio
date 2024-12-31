@@ -265,7 +265,7 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-						className="text-xs xs:text-sm sm:text-base md:text-lg text-gray-300 font-light leading-relaxed max-w-2xl"
+						className="text-base xs:text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
 						Helping tech leaders build scalable AI systems that deliver
 						measurable ROI. From concept to production, I architect solutions
@@ -296,7 +296,7 @@ export default function HeroSection() {
 			{/* Scroll Indicator */}
 			{isAtTop && (
 				<motion.div
-					className="absolute left-0 right-0 bottom-4 xs:bottom-6 sm:bottom-8 mx-auto w-full max-w-screen-xl z-50"
+					className="absolute left-0 right-0 bottom-4 xs:bottom-6 sm:bottom-8 mx-auto w-full max-w-screen-xl z-40"
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: 10 }}
