@@ -10,7 +10,7 @@ const valueProps = [
 	{
 		title: "Deep Technical Expertise",
 		description:
-			"With 18+ years of experience in AI and software engineering, I bring comprehensive knowledge from working with industry leaders like Google, BBVA, and Santander.",
+			"With 18+ years of experience in software engineering and enterprise systems, I've collaborated with industry leaders like Google, BBVA, and Santander on transformative projects.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
