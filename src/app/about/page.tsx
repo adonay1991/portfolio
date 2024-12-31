@@ -59,19 +59,18 @@ export default function AboutPage() {
 									Professional Journey
 								</h2>
 								<p className="text-lg leading-relaxed mb-6">
-									I'm an AI Architect and Senior Software Engineer with 18+
-									years of experience in full-stack development, distributed
-									systems, and advanced AI platforms. My journey in AI began in
-									2015 with TensorFlow, evolving from traditional machine
-									learning frameworks to advanced large language models (LLMs).
+									I'm a Technical Architect and Senior Software Engineer with
+									18+ years of experience in full-stack development, distributed
+									systems, and enterprise platforms. My journey has evolved
+									alongside technology, embracing new frameworks and
+									methodologies to deliver innovative solutions.
 								</p>
 								<p className="text-lg leading-relaxed">
-									I specialize in designing enterprise-grade AI architectures
-									that integrate LLMs, retrieval-augmented generation (RAG)
-									systems, and autonomous agents. My focus is on building
-									secure, scalable, and cost-efficient solutions tailored to
-									enterprise needs, emphasizing high availability and
-									performance optimization.
+									I specialize in designing enterprise-grade architectures that
+									integrate modern technologies and frameworks to create secure,
+									scalable, and cost-efficient solutions tailored to enterprise
+									needs, emphasizing high availability and performance
+									optimization.
 								</p>
 							</motion.div>
 

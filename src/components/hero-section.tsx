@@ -47,7 +47,7 @@ export default function HeroSection() {
 						className="inline-block text-accent font-mono text-[0.7rem] xs:text-xs sm:text-sm tracking-widest uppercase relative"
 					>
 						<span className="relative z-10 px-2 py-1">
-							AI Solutions Architect & Technical Leader
+							Enterprise Solutions Architect & Technical Leader
 						</span>
 						<motion.div
 							className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
@@ -257,7 +257,7 @@ export default function HeroSection() {
 							/>
 						</motion.span>{" "}
 						<motion.span className="text-accent relative inline-block group">
-							AI Systems
+							Enterprise Systems
 						</motion.span>{" "}
 						that Scale
 					</motion.h1>
@@ -267,17 +267,17 @@ export default function HeroSection() {
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
 						className="text-base xs:text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
-						Helping tech leaders build scalable AI systems that deliver
+						Helping tech leaders build scalable enterprise systems that deliver
 						measurable ROI. From concept to production, I architect solutions
-						that drive real business impact through LLM orchestration, RAG
-						architectures, and autonomous systems.
+						that drive real business impact through modern architectures,
+						cloud-native solutions, and innovative technologies.
 					</motion.p>
 
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-						className="flex flex-col xs:flex-row gap-2 xs:gap-3 sm:gap-4 pt-2 sm:pt-4"
+						className="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-2 sm:pt-4"
 					>
 						<HeroButton
 							href="/contact"

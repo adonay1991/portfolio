@@ -23,12 +23,11 @@ export default function ExpertiseOverview() {
 			</h2>
 			<div className="max-w-3xl space-y-6 text-gray-400 font-light">
 				<p className="text-lg leading-relaxed">
-					With 18+ years in the industry, I've evolved from traditional machine
-					learning frameworks to advanced language models and autonomous
-					systems. I've helped industry leaders like Google, BBVA, and Santander
-					transform their AI capabilities, combining deep technical expertise
-					with a focus on building secure, scalable, and cost-efficient
-					production systems.
+					With 18+ years in the industry, I've contributed to transformative
+					projects across various technology domains. Through collaborations
+					with industry leaders like Google, BBVA, and Santander, I've helped
+					drive innovation while maintaining a focus on secure, scalable, and
+					cost-efficient production systems.
 				</p>
 				<p className="text-lg leading-relaxed">Core areas of expertise:</p>
 			</div>
