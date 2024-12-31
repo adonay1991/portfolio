@@ -87,7 +87,7 @@ export default function RootLayout({
 					<SmoothScroll />
 					{isLoading ? <HeaderSkeleton /> : <Navigation />}
 					<div className="min-h-screen">
-						<main className="pt-20 sm:pt-24">
+						<main className="pt-16 sm:pt-24">
 							{isLoading ? <HeroSkeleton /> : children}
 						</main>
 					</div>

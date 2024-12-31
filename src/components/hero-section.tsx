@@ -24,7 +24,7 @@ export default function HeroSection() {
 	}, [scrollY]);
 
 	return (
-		<section className="relative min-h-[calc(100dvh-5rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
+		<section className="relative min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
 			{/* Background Elements with Parallax */}
 			<motion.div className="absolute inset-0" style={{ y: parallaxY }}>
 				<ParticlesBackground />
@@ -32,7 +32,7 @@ export default function HeroSection() {
 
 			{/* Main Content */}
 			<motion.div
-				className="container flex flex-col justify-center flex-1 relative z-10"
+				className="container flex flex-col justify-center flex-1 relative z-10 -mt-16 sm:mt-0"
 				style={{
 					y: titleY,
 					opacity: opacityHero,
