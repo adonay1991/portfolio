@@ -8,18 +8,40 @@ const fadeInUp = {
 
 const valueProps = [
 	{
-		title: "Deep Technical Expertise",
+		title: "Structured Collaboration",
 		description:
-			"With 18+ years of experience in software engineering and enterprise systems, I've collaborated with industry leaders like Google, BBVA, and Santander on transformative projects.",
+			"Dedicated development blocks with clear async communication. Reserved consultation hours and comprehensive documentation ensure efficient progress tracking and decision-making.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
-				aria-label="Technical expertise icon"
+				aria-label="Collaboration icon"
 			>
-				<title>Technical expertise</title>
+				<title>Collaboration</title>
+				<path
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					strokeWidth={1.5}
+					d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+				/>
+			</svg>
+		),
+	},
+	{
+		title: "AI Implementation Focus",
+		description:
+			"Specialized in practical AI solutions that deliver real value. From LLMs to ML systems, I help organizations implement AI effectively within their capabilities.",
+		icon: (
+			<svg
+				className="w-8 h-8 text-accent mb-6"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+				aria-label="AI focus icon"
+			>
+				<title>AI focus</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -30,67 +52,45 @@ const valueProps = [
 		),
 	},
 	{
-		title: "Enterprise Solutions",
+		title: "Clear Documentation",
 		description:
-			"Proven track record of designing and implementing secure, scalable AI architectures for major enterprises across financial and retail sectors.",
+			"Every decision, implementation step, and technical detail is thoroughly documented. This ensures smooth knowledge transfer and enables effective async collaboration.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
-				aria-label="Architecture integration icon"
+				aria-label="Documentation icon"
 			>
-				<title>Architecture integration</title>
+				<title>Documentation</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
-					d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+					d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
 				/>
 			</svg>
 		),
 	},
 	{
-		title: "Production-First Approach",
+		title: "Measurable Progress",
 		description:
-			"Focus on building systems that excel in production environments, with proven success in processing over 100k daily requests with 99.99% uptime.",
+			"Weekly progress reports and clear milestone tracking ensure you always know the status and impact of your AI implementation, with metrics that matter to your business.",
 		icon: (
 			<svg
 				className="w-8 h-8 text-accent mb-6"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
-				aria-label="Production approach icon"
+				aria-label="Progress icon"
 			>
-				<title>Production approach</title>
+				<title>Progress</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
-					d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-				/>
-			</svg>
-		),
-	},
-	{
-		title: "Innovation with Impact",
-		description:
-			"Delivering measurable results through AI innovation, including 65% cost reduction in inference and 40% improvement in RAG accuracy.",
-		icon: (
-			<svg
-				className="w-8 h-8 text-accent mb-6"
-				fill="none"
-				stroke="currentColor"
-				viewBox="0 0 24 24"
-				aria-label="Innovation icon"
-			>
-				<title>Innovation</title>
-				<path
-					strokeLinecap="round"
-					strokeLinejoin="round"
-					strokeWidth={1.5}
-					d="M13 10V3L4 14h7v7l9-11h-7z"
+					d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
 				/>
 			</svg>
 		),

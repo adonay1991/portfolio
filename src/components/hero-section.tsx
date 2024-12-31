@@ -47,7 +47,7 @@ export default function HeroSection() {
 						className="inline-block text-accent font-mono text-[0.7rem] xs:text-xs sm:text-sm tracking-widest uppercase relative"
 					>
 						<span className="relative z-10 px-2 py-1">
-							Enterprise Solutions Architect & Technical Leader
+							AI Solutions Architect & Technical Consultant
 						</span>
 						<motion.div
 							className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
@@ -90,7 +90,7 @@ export default function HeroSection() {
 									delay: 0.8,
 								}}
 							>
-								P
+								I
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -100,7 +100,7 @@ export default function HeroSection() {
 									delay: 0.9,
 								}}
 							>
-								r
+								n
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -110,7 +110,7 @@ export default function HeroSection() {
 									delay: 1.0,
 								}}
 							>
-								o
+								t
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -120,7 +120,7 @@ export default function HeroSection() {
 									delay: 1.1,
 								}}
 							>
-								d
+								e
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -130,7 +130,7 @@ export default function HeroSection() {
 									delay: 1.2,
 								}}
 							>
-								u
+								l
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -140,7 +140,7 @@ export default function HeroSection() {
 									delay: 1.3,
 								}}
 							>
-								c
+								l
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -150,7 +150,7 @@ export default function HeroSection() {
 									delay: 1.4,
 								}}
 							>
-								t
+								i
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -160,7 +160,7 @@ export default function HeroSection() {
 									delay: 1.5,
 								}}
 							>
-								i
+								g
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -170,7 +170,7 @@ export default function HeroSection() {
 									delay: 1.6,
 								}}
 							>
-								o
+								e
 							</motion.span>
 							<motion.span
 								initial={{ opacity: 0 }}
@@ -190,57 +190,7 @@ export default function HeroSection() {
 									delay: 1.8,
 								}}
 							>
-								-
-							</motion.span>
-							<motion.span
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								transition={{
-									duration: 0.01,
-									delay: 1.9,
-								}}
-							>
-								R
-							</motion.span>
-							<motion.span
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								transition={{
-									duration: 0.01,
-									delay: 2.0,
-								}}
-							>
-								e
-							</motion.span>
-							<motion.span
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								transition={{
-									duration: 0.01,
-									delay: 2.1,
-								}}
-							>
-								a
-							</motion.span>
-							<motion.span
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								transition={{
-									duration: 0.01,
-									delay: 2.2,
-								}}
-							>
-								d
-							</motion.span>
-							<motion.span
-								initial={{ opacity: 0 }}
-								animate={{ opacity: 1 }}
-								transition={{
-									duration: 0.01,
-									delay: 2.3,
-								}}
-							>
-								y
+								t
 							</motion.span>
 							<motion.span
 								className="inline-block w-[3px] h-[1.2em] bg-accent ml-1 relative top-[1px]"
@@ -267,10 +217,10 @@ export default function HeroSection() {
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
 						className="text-base xs:text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
-						Helping tech leaders build scalable enterprise systems that deliver
-						measurable ROI. From concept to production, I architect solutions
-						that drive real business impact through modern architectures,
-						cloud-native solutions, and innovative technologies.
+						Delivering high-impact AI solutions through structured async
+						collaboration. My focused approach combines dedicated development
+						time with comprehensive documentation, ensuring efficient progress
+						and clear communication for clients worldwide.
 					</motion.p>
 
 					<motion.div
@@ -282,12 +232,12 @@ export default function HeroSection() {
 						<HeroButton
 							href="/contact"
 							variant="primary"
-							text="Let's discuss your project"
+							text="Schedule a consultation"
 						/>
 						<HeroButton
 							href="/expertise"
 							variant="secondary"
-							text="Explore my expertise"
+							text="View my work process"
 						/>
 					</motion.div>
 				</div>
