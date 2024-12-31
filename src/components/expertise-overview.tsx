@@ -6,90 +6,75 @@ const fadeInUp = {
 	transition: { duration: 0.6 },
 };
 
-const expertiseItems = [
-	"LLM Framework Integration & Fine-tuning",
-	"Autonomous Agent Systems & Workflow Automation",
-	"RAG Architectures for Enterprise Scale",
-	"Production-Grade MLOps Implementation",
-	"AI-Enhanced Data Processing Systems",
-	"Custom Model Development & Optimization",
-];
-
 export default function ExpertiseOverview() {
 	return (
-		<motion.div variants={fadeInUp}>
-			<h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-8">
+		<div className="mt-24">
+			<h2 className="text-3xl lg:text-4xl font-display font-light tracking-tight text-white mb-8">
 				AI Architecture & Engineering Excellence
 			</h2>
-			<div className="max-w-3xl space-y-6 text-gray-400 font-light">
-				<p className="text-lg leading-relaxed">
-					With 18+ years in the industry, I've contributed to transformative
-					projects across various technology domains. Through collaborations
-					with industry leaders like Google, BBVA, and Santander, I've helped
-					drive innovation while maintaining a focus on secure, scalable, and
-					cost-efficient production systems.
-				</p>
-				<p className="text-lg leading-relaxed">Core areas of expertise:</p>
+			<p className="text-gray-400 mb-16 max-w-3xl">
+				With 18+ years in the industry, I've specialized in helping
+				organizations implement practical AI solutions through structured,
+				async-first collaboration. My expertise spans across key areas that
+				enable successful AI adoption.
+			</p>
+			<div className="grid sm:grid-cols-2 gap-12">
+				<div className="relative group">
+					<div className="absolute -inset-1 bg-gradient-to-r from-accent/20 to-transparent rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-500" />
+					<div className="relative">
+						<h3 className="text-xl font-display font-light text-white mb-4 flex items-center gap-3">
+							<span className="text-accent">#1</span>
+							LLM Integration & Fine-tuning
+						</h3>
+						<p className="text-gray-400 pl-8 border-l border-accent/20 group-hover:border-accent/40 transition-colors duration-300">
+							Custom LLM implementations with efficient prompt engineering and
+							fine-tuning. Focus on cost optimization and practical business
+							applications.
+						</p>
+					</div>
+				</div>
+				<div className="relative group">
+					<div className="absolute -inset-1 bg-gradient-to-r from-accent/20 to-transparent rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-500" />
+					<div className="relative">
+						<h3 className="text-xl font-display font-light text-white mb-4 flex items-center gap-3">
+							<span className="text-accent">#2</span>
+							RAG Systems & Knowledge Management
+						</h3>
+						<p className="text-gray-400 pl-8 border-l border-accent/20 group-hover:border-accent/40 transition-colors duration-300">
+							Enterprise-grade retrieval systems with vector databases. Emphasis
+							on accuracy, performance, and seamless integration with existing
+							knowledge bases.
+						</p>
+					</div>
+				</div>
+				<div className="relative group">
+					<div className="absolute -inset-1 bg-gradient-to-r from-accent/20 to-transparent rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-500" />
+					<div className="relative">
+						<h3 className="text-xl font-display font-light text-white mb-4 flex items-center gap-3">
+							<span className="text-accent">#3</span>
+							AI/ML Data Processing & Systems
+						</h3>
+						<p className="text-gray-400 pl-8 border-l border-accent/20 group-hover:border-accent/40 transition-colors duration-300">
+							Scalable data processing pipelines for AI training and inference.
+							Built with production-ready practices and comprehensive
+							monitoring.
+						</p>
+					</div>
+				</div>
+				<div className="relative group">
+					<div className="absolute -inset-1 bg-gradient-to-r from-accent/20 to-transparent rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-500" />
+					<div className="relative">
+						<h3 className="text-xl font-display font-light text-white mb-4 flex items-center gap-3">
+							<span className="text-accent">#4</span>
+							Custom Model Development & Optimization
+						</h3>
+						<p className="text-gray-400 pl-8 border-l border-accent/20 group-hover:border-accent/40 transition-colors duration-300">
+							Tailored AI models designed for specific business needs. Focus on
+							efficiency, maintainability, and measurable business impact.
+						</p>
+					</div>
+				</div>
 			</div>
-
-			<div className="mt-12 grid sm:grid-cols-2 gap-6">
-				{expertiseItems.map((item, index) => (
-					<motion.div
-						key={item}
-						initial={{ opacity: 0, x: -20 }}
-						whileInView={{ opacity: 1, x: 0 }}
-						viewport={{ once: true }}
-						transition={{
-							duration: 0.5,
-							delay: index * 0.1,
-							ease: [0.16, 1, 0.3, 1],
-						}}
-						className="flex items-center gap-4 text-gray-400 group"
-					>
-						<motion.div
-							initial={{ scale: 0.5 }}
-							whileInView={{ scale: 1 }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.5,
-								delay: index * 0.1 + 0.2,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-							className="relative"
-						>
-							<div className="w-2 h-2 rounded-full bg-accent/30 group-hover:bg-accent/60 transition-colors duration-300" />
-							<motion.div
-								className="absolute inset-0 rounded-full bg-accent/20"
-								initial={{ scale: 1 }}
-								whileHover={{ scale: 2.5 }}
-								transition={{ duration: 0.3 }}
-							/>
-						</motion.div>
-						<motion.span
-							initial={{ opacity: 0 }}
-							whileInView={{ opacity: 1 }}
-							viewport={{ once: true }}
-							transition={{
-								duration: 0.5,
-								delay: index * 0.1 + 0.3,
-								ease: [0.16, 1, 0.3, 1],
-							}}
-							className="text-lg font-light group-hover:text-white transition-colors duration-300"
-						>
-							{item}
-						</motion.span>
-					</motion.div>
-				))}
-			</div>
-
-			<div className="max-w-3xl mt-12">
-				<p className="text-lg leading-relaxed text-gray-400 font-light">
-					My expertise extends to designing architectures where autonomous
-					agents process workflows, analyze security events, and make
-					intelligent decisions. I integrate RAG pipelines and advanced LLM
-					capabilities to create robust solutions for enterprise environments.
-				</p>
-			</div>
-		</motion.div>
+		</div>
 	);
 }

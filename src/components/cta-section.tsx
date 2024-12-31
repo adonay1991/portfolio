@@ -27,17 +27,17 @@ export default function CTASection() {
 				>
 					<motion.div variants={fadeInUp} className="space-y-4">
 						<span className="inline-block text-accent text-sm sm:text-base tracking-wider font-medium px-4 py-1.5 rounded-full border border-accent/20 bg-accent/5 backdrop-blur-sm">
-							Ready to move fast?
+							Ready to innovate?
 						</span>
 						<h2 className="text-4xl lg:text-6xl font-display font-light tracking-tight text-white">
-							Get Your AI System to{" "}
+							Ready to Build Your{" "}
 							<motion.span
 								className="text-accent relative inline-block"
 								initial={{ opacity: 1 }}
 								whileHover={{ scale: 1.05 }}
 								transition={{ duration: 0.3 }}
 							>
-								Production in Weeks
+								AI Solution
 							</motion.span>
 						</h2>
 					</motion.div>
@@ -47,8 +47,9 @@ export default function CTASection() {
 						className="max-w-2xl mx-auto space-y-6 text-gray-400"
 					>
 						<p className="text-lg sm:text-xl font-light leading-relaxed">
-							Book a technical strategy call. We'll discuss your needs and
-							create a clear roadmap to get your AI system to production fast.
+							Let's discuss your AI implementation needs through structured
+							async collaboration. Book a consultation slot to explore how we
+							can work together efficiently.
 						</p>
 						<div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
 							<div className="flex items-center gap-2">
@@ -66,7 +67,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Clear timeline & deliverables</span>
+								<span>Clear documentation</span>
 							</div>
 							<div className="flex items-center gap-2">
 								<svg
@@ -83,7 +84,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Production-ready systems</span>
+								<span>Structured collaboration</span>
 							</div>
 							<div className="flex items-center gap-2">
 								<svg
@@ -100,7 +101,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Measurable ROI</span>
+								<span>Measurable results</span>
 							</div>
 						</div>
 					</motion.div>
@@ -113,13 +114,13 @@ export default function CTASection() {
 							href="/contact"
 							className="px-8 py-4 bg-accent text-black font-medium rounded-full hover:bg-accent/90 transition-colors duration-300"
 						>
-							Book Strategy Call
+							Schedule Your Consultation
 						</Link>
 						<Link
-							href="/approach"
+							href="/expertise"
 							className="px-8 py-4 border border-gray-700 text-white rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
 						>
-							See How We'll Work Together
+							View Collaboration Process
 						</Link>
 					</motion.div>
 				</motion.div>
