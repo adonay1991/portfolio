@@ -13,22 +13,18 @@ export default function HeroSection() {
 	const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
 	const parallaxY = useTransform(scrollY, [0, 500], [0, 150]);
 
-	// Add state to track if we're at the top
 	const [isAtTop, setIsAtTop] = useState(true);
 
 	useEffect(() => {
 		const unsubscribe = scrollY.on("change", (latest) => {
 			setIsAtTop(latest < 100);
 		});
-
-		// Check initial position
 		setIsAtTop(window.scrollY < 100);
-
 		return () => unsubscribe();
 	}, [scrollY]);
 
 	return (
-		<section className="relative min-h-[100dvh] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
+		<section className="relative min-h-[calc(100dvh-5rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
 			{/* Background Elements with Parallax */}
 			<motion.div className="absolute inset-0" style={{ y: parallaxY }}>
 				<ParticlesBackground />
@@ -36,19 +32,19 @@ export default function HeroSection() {
 
 			{/* Main Content */}
 			<motion.div
-				className="container flex flex-col pt-12 sm:pt-20 relative z-10"
+				className="container flex flex-col justify-center flex-1 relative z-10"
 				style={{
 					y: titleY,
 					opacity: opacityHero,
 					scale: scaleHero,
 				}}
 			>
-				<div className="max-w-3xl space-y-5 sm:space-y-6">
+				<div className="max-w-3xl space-y-4 xs:space-y-5 sm:space-y-6">
 					<motion.div
 						initial={{ opacity: 0, x: -20 }}
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-						className="inline-block text-accent font-mono text-xs md:text-sm tracking-widest uppercase relative"
+						className="inline-block text-accent font-mono text-[0.7rem] xs:text-xs sm:text-sm tracking-widest uppercase relative"
 					>
 						<span className="relative z-10 px-2 py-1">
 							AI Solutions Architect & Technical Leader
@@ -68,7 +64,7 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-						className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl font-light tracking-tight text-white"
+						className="font-display text-[1.75rem] xs:text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl font-light tracking-tight text-white"
 					>
 						Building{" "}
 						<motion.span
@@ -269,7 +265,7 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-						className="text-sm sm:text-base md:text-lg text-gray-300 font-light leading-relaxed max-w-2xl"
+						className="text-xs xs:text-sm sm:text-base md:text-lg text-gray-300 font-light leading-relaxed max-w-2xl"
 					>
 						Helping tech leaders build scalable AI systems that deliver
 						measurable ROI. From concept to production, I architect solutions
@@ -281,7 +277,7 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-						className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4"
+						className="flex flex-col xs:flex-row gap-2 xs:gap-3 sm:gap-4 pt-2 sm:pt-4"
 					>
 						<HeroButton
 							href="/contact"
@@ -300,7 +296,7 @@ export default function HeroSection() {
 			{/* Scroll Indicator */}
 			{isAtTop && (
 				<motion.div
-					className="fixed left-0 right-0 bottom-8 mx-auto w-full max-w-screen-xl z-50"
+					className="absolute left-0 right-0 bottom-4 xs:bottom-6 sm:bottom-8 mx-auto w-full max-w-screen-xl z-50"
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: 10 }}
