@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import NewsletterSection from "@/components/newsletter-section";
 
 const posts = [
 	{
@@ -20,7 +21,9 @@ const posts = [
 				fill="none"
 				viewBox="0 0 24 24"
 				stroke="currentColor"
+				aria-hidden="true"
 			>
+				<title>Server Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -45,7 +48,9 @@ const posts = [
 				fill="none"
 				viewBox="0 0 24 24"
 				stroke="currentColor"
+				aria-hidden="true"
 			>
+				<title>Infrastructure Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -70,7 +75,9 @@ const posts = [
 				fill="none"
 				viewBox="0 0 24 24"
 				stroke="currentColor"
+				aria-hidden="true"
 			>
+				<title>Document Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
@@ -167,7 +174,9 @@ export default function BlogPage() {
 															fill="none"
 															stroke="currentColor"
 															viewBox="0 0 24 24"
+															aria-hidden="true"
 														>
+															<title>Clock Icon</title>
 															<path
 																strokeLinecap="round"
 																strokeLinejoin="round"
@@ -184,35 +193,10 @@ export default function BlogPage() {
 								</motion.div>
 							))}
 						</div>
-
-						{/* Newsletter CTA */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6, delay: 0.8 }}
-							className="glass p-8 rounded-2xl text-center mt-16"
-						>
-							<h2 className="text-2xl font-display font-light text-white mb-4">
-								Stay Updated with AI Insights
-							</h2>
-							<p className="text-gray-400 mb-8">
-								Subscribe to receive monthly updates on AI implementation
-								strategies and best practices.
-							</p>
-							<div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-								<input
-									type="email"
-									placeholder="your@email.com"
-									className="flex-1 px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-								/>
-								<button className="px-6 py-3 bg-accent text-black font-medium rounded-lg hover:bg-accent/90 transition-colors duration-300">
-									Subscribe
-								</button>
-							</div>
-						</motion.div>
 					</motion.div>
 				</div>
 			</section>
+			<NewsletterSection />
 		</main>
 	);
 }
