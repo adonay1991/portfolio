@@ -173,52 +173,7 @@ export default function ContactPage() {
 		switch (currentStep) {
 			case "service":
 				return (
-					<div className="space-y-8">
-						{/* Trust Indicators */}
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8"
-						>
-							<div className="flex flex-col items-center text-center p-4 rounded-lg bg-white/5 border border-accent/10">
-								<Shield className="w-6 h-6 text-accent mb-2" />
-								<span className="text-sm text-gray-400">
-									Client Confidentiality
-								</span>
-							</div>
-							<div className="flex flex-col items-center text-center p-4 rounded-lg bg-white/5 border border-accent/10">
-								<Building2 className="w-6 h-6 text-accent mb-2" />
-								<span className="text-sm text-gray-400">
-									AI Solutions Expert
-								</span>
-							</div>
-							<div className="flex flex-col items-center text-center p-4 rounded-lg bg-white/5 border border-accent/10">
-								<Award className="w-6 h-6 text-accent mb-2" />
-								<span className="text-sm text-gray-400">
-									Proven Track Record
-								</span>
-							</div>
-							<div className="flex flex-col items-center text-center p-4 rounded-lg bg-white/5 border border-accent/10">
-								<Lock className="w-6 h-6 text-accent mb-2" />
-								<span className="text-sm text-gray-400">Secure Process</span>
-							</div>
-						</motion.div>
-
-						{/* Subtle NDA Message */}
-						<motion.div
-							initial={{ opacity: 0, y: 10 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ delay: 0.2 }}
-							className="text-sm text-gray-400 text-center mb-8 px-4"
-						>
-							<p>
-								Due to the confidential nature of my work and strict NDAs, I
-								can't showcase specific client projects. I specialize in
-								developing cutting-edge AI solutions and maintain the highest
-								standards of professional discretion in all collaborations.
-							</p>
-						</motion.div>
-
+					<div className="space-y-6">
 						<FormField
 							control={form.control}
 							name="projectType"
@@ -726,7 +681,7 @@ export default function ContactPage() {
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.5 }}
-					className="mb-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+					className="mb-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 text-center"
 				>
 					<div className="flex justify-between items-center min-w-[600px] sm:min-w-0">
 						{formSections.map((section, index) => (
@@ -793,7 +748,7 @@ export default function ContactPage() {
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.5 }}
-					className="text-center mb-8 sm:mb-12"
+					className="mb-8 sm:mb-12 text-left"
 				>
 					<p className="text-gray-400 text-base sm:text-lg">
 						Tell me about your project and let's start building your AI solution
@@ -887,9 +842,9 @@ export default function ContactPage() {
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: 20 }}
 								transition={{ duration: 0.5, delay: 0.2 }}
-								className="mt-8 sm:mt-12"
+								className="mt-8 sm:mt-12 text-left"
 							>
-								<h3 className="text-white font-medium text-lg mb-6 sm:mb-8 text-center">
+								<h3 className="text-white font-medium text-lg mb-6 sm:mb-8">
 									What Happens After You Submit
 								</h3>
 								<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -938,9 +893,9 @@ export default function ContactPage() {
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: 20 }}
 								transition={{ duration: 0.5, delay: 0.3 }}
-								className="mt-8 sm:mt-12"
+								className="mt-8 sm:mt-12 text-left"
 							>
-								<h3 className="text-white font-medium text-lg mb-4 sm:mb-6 text-center">
+								<h3 className="text-white font-medium text-lg mb-4 sm:mb-6">
 									Before You Submit
 								</h3>
 								<Accordion type="single" collapsible className="w-full">
@@ -986,12 +941,12 @@ export default function ContactPage() {
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: 20 }}
 								transition={{ duration: 0.5, delay: 0.4 }}
-								className="mt-8 sm:mt-12 text-center"
+								className="mt-8 sm:mt-12 text-left"
 							>
 								<p className="text-gray-400 mb-4">
 									Prefer to connect professionally first?
 								</p>
-								<div className="flex justify-center gap-4">
+								<div className="flex gap-4">
 									<a
 										href="https://linkedin.com"
 										target="_blank"
