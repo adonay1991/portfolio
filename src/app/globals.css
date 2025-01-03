@@ -2,144 +2,165 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Prevenir flash blanco */
 :root {
-	color-scheme: dark;
+	--accent: 130deg 100% 65%;
+	--accent-foreground: 0deg 0% 0%;
+	--secondary: 240deg 3.7% 15.9%;
+	--secondary-foreground: 0deg 0% 98%;
+	--background: 0deg 0% 0%;
+	--foreground: 0deg 0% 98%;
+	--card: 240deg 3.7% 15.9%;
+	--card-foreground: 0deg 0% 98%;
+	--popover: 240deg 3.7% 15.9%;
+	--popover-foreground: 0deg 0% 98%;
+	--primary: 0deg 0% 98%;
+	--primary-foreground: 240deg 5.9% 10%;
+	--muted: 240deg 3.7% 15.9%;
+	--muted-foreground: 240deg 5% 64.9%;
+	--destructive: 0deg 62.8% 30.6%;
+	--destructive-foreground: 0deg 0% 98%;
+	--border: 240deg 3.7% 15.9%;
+	--input: 240deg 3.7% 15.9%;
+	--ring: 130deg 100% 65%;
+	--chart-1: 130deg 100% 65%;
+	--chart-2: 269deg 100% 75%;
+	--chart-3: 199deg 100% 65%;
+	--chart-4: 329deg 100% 75%;
+	--chart-5: 39deg 100% 65%;
 }
 
-/* Estilos base críticos que se aplican inmediatamente */
-:root[class~="dark"],
-[data-theme="dark"] {
-	color-scheme: dark;
-	--background-color: #0a0a0a;
-}
-
-html {
-	background-color: var(--background-color, #0a0a0a);
-}
-
-body {
-	background-color: var(--background-color, #0a0a0a);
-}
-
-/* Resto de variables del tema */
-:root {
-	--foreground-rgb: 255, 255, 255;
-	--background-start-rgb: 10, 10, 10;
-	--background-end-rgb: 10, 10, 10;
-	--color-primary: 33, 36, 55; /* Oxford Blue */
-	--color-secondary: 27, 27, 27;
-	--color-accent: 42, 84, 74; /* Un verde más suave y elegante */
-	--color-accent-dark: 35, 70, 62;
-}
-
-.gradient-text {
-	background: linear-gradient(45deg, #00ff94, #00cc78);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-	display: inline-block;
-}
-
-html {
-	scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-	width: 10px;
-}
-
-::-webkit-scrollbar-track {
-	background: rgb(var(--background-start-rgb));
-}
-
-::-webkit-scrollbar-thumb {
-	background: #00ff94;
-	border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: #00cc78;
-}
-
-/* Animation classes */
-.animate-float {
-	animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-	0% {
-		transform: translateY(0px);
-	}
-	50% {
-		transform: translateY(-20px);
-	}
-	100% {
-		transform: translateY(0px);
-	}
-}
-
-/* Glass effect */
 .glass {
-	background: rgba(255, 255, 255, 0.05);
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
-	border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Text gradient animation */
-.animate-gradient-text {
 	background: linear-gradient(
-		to right,
-		#00ff94 20%,
-		#00cc78 40%,
-		#00cc78 60%,
-		#00ff94 80%
+		180deg,
+		rgba(255, 255, 255, 0.05) 0%,
+		rgba(255, 255, 255, 0.02) 100%
 	);
-	background-size: 200% auto;
-	color: transparent;
-	-webkit-background-clip: text;
-	background-clip: text;
-	animation: shine 4s linear infinite;
 }
 
-@keyframes shine {
-	to {
-		background-position: 200% center;
-	}
+.mdx-content {
+	@apply text-gray-400;
 }
 
-@layer base {
-	:root {
-		--background: 0 0% 4%;
-		--foreground: 0 0% 98%;
-		--card: 0 0% 4%;
-		--card-foreground: 0 0% 98%;
-		--popover: 0 0% 4%;
-		--popover-foreground: 0 0% 98%;
-		--primary: 156 100% 50%;
-		--primary-foreground: 0 0% 4%;
-		--secondary: 156 100% 40%;
-		--secondary-foreground: 0 0% 98%;
-		--muted: 0 0% 14.9%;
-		--muted-foreground: 0 0% 63.9%;
-		--accent: 156 100% 45%;
-		--accent-foreground: 0 0% 98%;
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 0 0% 98%;
-		--border: 0 0% 14.9%;
-		--input: 0 0% 14.9%;
-		--ring: 156 100% 50%;
-		--radius: 0.5rem;
-	}
+/* Estilos para bloques de código */
+.mdx-content pre {
+	@apply relative p-6 rounded-lg bg-[#0A0A0A] border border-accent/20 overflow-x-auto my-8;
+	background: linear-gradient(
+		180deg,
+		rgba(10, 10, 10, 0.95) 0%,
+		rgba(10, 10, 10, 0.85) 100%
+	);
 }
 
-@layer base {
-	* {
-		@apply border-border;
-	}
-	body {
-		@apply bg-background text-foreground;
-	}
+.mdx-content pre > code {
+	@apply block text-sm font-mono text-gray-300;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilos para código en línea */
+.mdx-content code:not(pre code) {
+	@apply bg-accent/10 text-accent px-1.5 py-0.5 rounded-md font-mono text-sm;
+}
+
+/* Estilos para títulos */
+.mdx-content h1 {
+	@apply text-4xl lg:text-5xl font-display font-light text-white mt-16 mb-8;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mdx-content h2 {
+	@apply text-3xl font-display font-light text-white mt-12 mb-6;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.mdx-content h3 {
+	@apply text-2xl font-display font-light text-white mt-8 mb-4;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para texto y listas */
+.mdx-content p {
+	@apply text-gray-400 leading-relaxed mb-6;
+}
+
+.mdx-content ul {
+	@apply list-disc list-inside text-gray-400 mb-6 space-y-2;
+}
+
+.mdx-content ol {
+	@apply list-decimal list-inside text-gray-400 mb-6 space-y-2;
+}
+
+.mdx-content li {
+	@apply text-gray-400 leading-relaxed pl-2;
+}
+
+/* Estilos para enlaces */
+.mdx-content a {
+	@apply text-accent hover:text-accent/80 transition-colors duration-200 underline decoration-accent/30 hover:decoration-accent/60;
+}
+
+/* Estilos para citas */
+.mdx-content blockquote {
+	@apply border-l-4 border-accent/20 pl-6 my-8 text-gray-400 italic;
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0.03) 0%,
+		transparent 100%
+	);
+}
+
+/* Estilos para tokens de sintaxis */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	@apply text-gray-500;
+}
+
+.token.punctuation {
+	@apply text-gray-400;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+	@apply text-accent;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	@apply text-emerald-400;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+	@apply text-yellow-500;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+	@apply text-purple-400;
+}
+
+.token.function,
+.token.class-name {
+	@apply text-blue-400;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+	@apply text-red-400;
 }
