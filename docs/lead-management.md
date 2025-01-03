@@ -175,4 +175,83 @@ Before accepting any project, ensure:
 - Industry specialists
 - Geographic expansion
 
+## Payment & Billing Policy
+
+### Standard Payment Terms
+- **All work is prepaid** - No exceptions
+- Consulting hours/days must be paid before scheduling
+- Projects require payment before work begins
+- Training sessions paid in full before confirmation
+
+### Project Payment Structure
+- 50% upfront before any work begins
+- 25% at agreed milestone (typically midpoint)
+- 25% before final delivery
+- All payments must clear before deliverables are released
+
+### Billing Cycles
+- **Consulting Hours**: 
+  - Minimum purchase: 10 hours
+  - Valid for 60 days from purchase
+  - Non-refundable
+  - Non-transferable
+
+- **Project Work**:
+  - Invoiced according to payment structure
+  - Additional work billed separately
+  - Change requests require separate payment
+
+### Late Payments
+- Work stops immediately if payments are late
+- No exceptions to payment schedule
+- Project timelines adjust based on payment delays
+- Restart fee may apply: 15% of outstanding amount
+
+### Refund Policy
+- No refunds for consulting hours
+- Project deposits non-refundable after 48 hours
+- Custom development work non-refundable
+- Training cancellations: 
+  - 50% refund with 2 weeks notice
+  - No refund within 2 weeks
+
+### Contract Requirements
+- Signed contract required before work begins
+- Payment terms included in all contracts
+- Scope clearly defined
+- Change request process outlined
+- Payment schedule specified
+
+## Additional Considerations
+
+### Intellectual Property
+- Code ownership transfers upon final payment
+- Training materials remain my property
+- Client data handled according to NDA
+- Source code escrow available for enterprise clients
+
+### Service Level Agreements
+- Response times defined in contract
+- Support hours: 10:00-18:00 CET
+- Emergency support rates: 3x standard rate
+- Holiday availability by prior arrangement
+
+### Capacity Management
+- Maximum 3 active projects
+- 20% time reserved for existing clients
+- Emergency buffer: 10% of capacity
+- Quarterly booking limits
+
+### Client Priorities
+- Enterprise clients: Priority scheduling
+- Retainer clients: Guaranteed availability
+- Project clients: Scheduled blocks
+- Ad-hoc consulting: As available
+
+### Travel Policy
+- Travel time billed at 50% rate
+- Expenses paid upfront by client
+- Minimum 2 weeks notice required
+- First/Business class for flights >3h
+
 Remember: These are guidelines, not rigid rules. Each client and project is unique and may require adjustments to these frameworks while maintaining minimum engagement standards. 
