@@ -76,7 +76,10 @@ export default function RootLayout({
 			className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} ${outfit.variable} dark`}
 			suppressHydrationWarning
 		>
-			<body className="font-sans min-h-screen" suppressHydrationWarning>
+			<body
+				className="font-sans min-h-screen bg-background"
+				suppressHydrationWarning
+			>
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="dark"
