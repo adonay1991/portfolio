@@ -35,7 +35,10 @@ export default function NewsletterSection() {
 							placeholder="your@email.com"
 							className="flex-1 px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
 						/>
-						<button className="px-6 py-3 bg-accent text-black font-medium rounded-lg hover:bg-accent/90 transition-colors duration-300">
+						<button
+							type="button"
+							className="px-6 py-3 bg-accent text-black font-medium rounded-lg hover:bg-accent/90 transition-colors duration-300"
+						>
 							Subscribe
 						</button>
 					</div>
