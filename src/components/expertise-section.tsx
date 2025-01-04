@@ -4,37 +4,38 @@ import { motion } from "framer-motion";
 
 const expertiseData = [
 	{
-		title: "AI Architecture & Engineering",
-		description: "Delivering production-ready AI systems in weeks, not months",
+		title: "Multi-Agent Systems & RAG",
+		description:
+			"Building intelligent systems that reason, plan, and collaborate",
 		items: [
-			"LLM Orchestration & Fine-tuning",
-			"RAG System Architecture",
-			"Multi-agent Systems Design",
-			"MLOps & Production Deployment",
+			"Autonomous Agent Orchestration",
+			"Advanced RAG Architectures",
+			"Agent Communication Protocols",
+			"Knowledge Integration Pipelines",
 		],
-		metrics: "40% reduction in AI operational costs",
+		metrics: "60% reduction in processing time with 95% accuracy",
 	},
 	{
-		title: "Enterprise Solutions",
-		description: "Fast-tracking your AI initiatives with proven frameworks",
+		title: "LLM Production Systems",
+		description: "Enterprise-grade LLM implementations with cost optimization",
 		items: [
-			"Cognitive Search Platforms",
-			"Intelligent Process Automation",
-			"Enterprise Knowledge Systems",
-			"AI-Powered Decision Support",
+			"Hybrid Deployment Strategies",
+			"Efficient Prompt Engineering",
+			"Performance Optimization",
+			"Cost-effective Scaling",
 		],
-		metrics: "85% automation in core processes",
+		metrics: "40% reduction in operational costs",
 	},
 	{
-		title: "Cloud & Infrastructure",
-		description: "Building reliable foundations that scale with your needs",
+		title: "Enterprise AI Integration",
+		description: "Seamless integration with existing enterprise systems",
 		items: [
-			"High-Performance Architecture",
-			"Distributed AI Systems",
-			"Cloud-native AI Solutions",
-			"Production Infrastructure",
+			"Legacy System Integration",
+			"Security & Compliance",
+			"Distributed Architecture",
+			"Real-time Processing",
 		],
-		metrics: "99.9% system availability",
+		metrics: "99.9% uptime in production environments",
 	},
 ];
 
@@ -50,12 +51,12 @@ export default function ExpertiseSection() {
 					className="text-center max-w-3xl mx-auto mb-16"
 				>
 					<h2 className="font-display text-4xl lg:text-5xl font-light tracking-tight text-white mb-6">
-						Proven <span className="text-accent">Results</span>
+						AI <span className="text-accent">Expertise</span>
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
-						Fast-tracking your AI initiatives with battle-tested architectures
-						and frameworks. Get your AI systems to production in weeks, not
-						months, with measurable ROI from day one.
+						Specializing in production-ready AI systems since 2015. From
+						multi-agent architectures to enterprise integration, delivering
+						measurable results through structured async collaboration.
 					</p>
 				</motion.div>
 
