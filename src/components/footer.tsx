@@ -9,14 +9,14 @@ export default function Footer() {
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 					<div className="space-y-6">
 						<Link href="/" className="group relative inline-flex items-center">
-							<span className="font-logo text-lg font-light tracking-tight text-accent transition-colors duration-300 ease-out">
+							<span className="font-logo text-xl font-medium tracking-tight bg-gradient-to-r from-accent to-white bg-clip-text text-transparent hover:from-white hover:to-accent transition-all duration-500 ease-out">
 								petruarakiss
 							</span>
-							<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
+							<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
 						</Link>
 						<p className="text-gray-400 text-sm font-light max-w-xs">
-							Building the next generation of intelligent systems with
-							cutting-edge AI and cloud technologies.
+							Bridging enterprise systems with advanced AI architectures.
+							Specialized in multi-agent systems and RAG solutions since 2015.
 						</p>
 					</div>
 
@@ -24,10 +24,10 @@ export default function Footer() {
 						<h3 className="text-white font-display text-lg">Navigation</h3>
 						<nav className="flex flex-col space-y-3">
 							{[
-								{ name: "Blog", href: "/blog" },
 								{ name: "Expertise", href: "/expertise" },
 								{ name: "Projects", href: "/projects" },
 								{ name: "About", href: "/about" },
+								{ name: "Blog", href: "/blog" },
 								{ name: "Contact", href: "/contact" },
 							].map((item) => (
 								<Link
@@ -70,23 +70,33 @@ export default function Footer() {
 					</div>
 
 					<div className="space-y-6">
-						<h3 className="text-white font-display text-lg">Newsletter</h3>
+						<h3 className="text-white font-display text-lg">AI Insights</h3>
 						<p className="text-gray-400 text-sm font-light">
-							Subscribe to get insights on AI, ML, and cloud technologies.
+							Exploring the intersection of enterprise systems and AI
+							innovation. From RAG architectures to multi-agent systems,
+							discover practical insights for your AI journey.
 						</p>
-						<form className="flex flex-col space-y-3">
-							<input
-								type="email"
-								placeholder="Enter your email"
-								className="bg-white/5 border border-gray-800 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent transition-colors duration-300"
-							/>
-							<button
-								type="submit"
-								className="bg-accent/10 text-accent hover:bg-accent/20 rounded-lg px-4 py-2 text-sm transition-colors duration-300"
+						<Link
+							href="/blog"
+							className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
+						>
+							<span className="text-sm">Read Latest Articles</span>
+							<svg
+								className="w-4 h-4"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+								aria-label="Arrow right"
 							>
-								Subscribe
-							</button>
-						</form>
+								<title>Arrow right</title>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2}
+									d="M17 8l4 4m0 0l-4 4m4-4H3"
+								/>
+							</svg>
+						</Link>
 					</div>
 				</div>
 
