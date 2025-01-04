@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { FormData } from "@/lib/schemas";
 import { contactFormSchema } from "@/lib/schemas";
-import ContentSection from "@/components/content-section";
 import {
 	Form,
 	FormControl,
@@ -17,19 +16,21 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
+	CheckCircle2,
+	Shield,
+	Building2,
+	Award,
+	Lock,
+	Loader2,
+} from "lucide-react";
 import {
 	Tooltip,
 	TooltipContent,
@@ -37,937 +38,904 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
-import {
-	CheckCircle2,
-	HelpCircle,
-	AlertCircle,
-	Shield,
-	Building2,
-	Award,
-	Lock,
-} from "lucide-react";
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Checkbox } from "@/components/ui/checkbox";
+import ContentSection from "@/components/content-section";
+import { useState } from "react";
+import Link from "next/link";
 
-const MINIMUM_PROJECT_BUDGET = 15000;
-const MINIMUM_PROJECT_DURATION = 3;
+type ServiceOption = {
+	value: "consulting" | "development" | "training" | "other";
+	label: string;
+	description: string;
+	pricing: {
+		type: string;
+		amount: string;
+		duration?: string;
+	};
+};
+
+type FormStep = "service" | "details" | "contact" | "review";
+
+const serviceOptions: ServiceOption[] = [
+	{
+		value: "consulting",
+		label: "AI Consulting",
+		description: "Strategic guidance and expertise for your AI initiatives",
+		pricing: {
+			type: "Monthly Retainer",
+			amount: "6,000€/month",
+			duration: "3-12 months",
+		},
+	},
+	{
+		value: "development",
+		label: "AI Development",
+		description: "Custom AI solution implementation and deployment",
+		pricing: {
+			type: "Project-based",
+			amount: "From 20,000€",
+			duration: "3+ months",
+		},
+	},
+	{
+		value: "training",
+		label: "Team Training",
+		description: "Hands-on AI workshops and team upskilling",
+		pricing: {
+			type: "Per Day",
+			amount: "3,500€/day",
+			duration: "1-5 days",
+		},
+	},
+	{
+		value: "other",
+		label: "Custom Project",
+		description: "Let's discuss your unique AI needs",
+		pricing: {
+			type: "Custom",
+			amount: "Based on requirements",
+		},
+	},
+];
 
 const formSections = [
 	{
-		id: "service",
+		id: "service" as const,
 		title: "Service Type",
-		description: "Choose your service and specific requirements",
+		description: "Choose your service",
 		tooltip: "Select the type of service that best fits your needs",
 	},
 	{
-		id: "scope",
-		title: "Project Scope",
-		description: "Define your project parameters",
-		tooltip: "Specify budget, timeline, and project details",
+		id: "details" as const,
+		title: "Project Details",
+		description: "Define your project",
+		tooltip: "Provide details about your project",
 	},
 	{
-		id: "contact",
+		id: "contact" as const,
 		title: "Contact Info",
 		description: "Tell us about yourself",
 		tooltip: "Provide your contact information",
 	},
 	{
-		id: "review",
+		id: "review" as const,
 		title: "Review & Terms",
 		description: "Review and confirm",
 		tooltip: "Review your choices and accept terms",
 	},
 ] as const;
 
-type FormSection = (typeof formSections)[number]["id"];
-
-const stepValidationMessages = {
-	service: "Please select a service type and fill in the specific requirements",
-	scope: "Please provide project budget, duration, and description",
-	contact: "Please fill in all contact information fields",
-	review: "Please accept all terms to proceed",
-} as const;
-
 export default function ContactPage() {
 	const form = useForm<FormData>({
 		resolver: zodResolver(contactFormSchema),
 		defaultValues: {
-			projectType: "consulting",
-			timelineUrgency: "standard",
-			preferredSchedule: "business-hours",
+			serviceType: "consulting",
+			consultingType: "retainer",
 			hasDecisionAuthority: false,
 			acceptsPrepayment: false,
 			acceptsNDA: false,
 		},
-		mode: "onChange",
 	});
 
-	const [currentStep, setCurrentStep] = React.useState<FormSection>("service");
-	const formWatch = form.watch;
-
-	// Modificamos la lógica para mostrar extras solo en el último paso
+	const [currentStep, setCurrentStep] = React.useState<FormStep>("service");
 	const showExtras = currentStep === "review";
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [isSubmitted, setIsSubmitted] = useState(false);
 
 	const canProceed = React.useMemo(() => {
+		const serviceType = form.watch("serviceType");
+
 		switch (currentStep) {
 			case "service":
-				return (
-					formWatch("projectType") !== undefined &&
-					(formWatch("projectType") !== "consulting" ||
-						(formWatch("consultingType") !== undefined &&
-							(formWatch("consultingType") !== "one-time" ||
-								formWatch("hoursNeeded") !== undefined)))
-				);
-			case "scope":
-				return (
-					formWatch("budget") >= MINIMUM_PROJECT_BUDGET &&
-					formWatch("duration") >= MINIMUM_PROJECT_DURATION &&
-					formWatch("description")?.length >= 100 &&
-					formWatch("timelineUrgency") !== undefined &&
-					formWatch("preferredSchedule") !== undefined
-				);
+				return serviceType !== undefined;
+			case "details":
+				return form.watch("description")?.length >= 100;
 			case "contact":
 				return (
-					formWatch("name")?.length >= 2 &&
-					formWatch("email")?.length >= 5 &&
-					formWatch("company")?.length >= 2 &&
-					formWatch("role")?.length >= 2
+					form.watch("name")?.length >= 2 &&
+					form.watch("email")?.length >= 5 &&
+					form.watch("company")?.length >= 2 &&
+					form.watch("role")?.length >= 2
 				);
 			case "review":
 				return (
-					formWatch("hasDecisionAuthority") &&
-					formWatch("acceptsPrepayment") &&
-					formWatch("acceptsNDA")
+					form.watch("hasDecisionAuthority") &&
+					form.watch("acceptsPrepayment") &&
+					form.watch("acceptsNDA")
 				);
 			default:
 				return false;
 		}
-	}, [currentStep, formWatch]);
-
-	const currentStepIndex = formSections.findIndex((s) => s.id === currentStep);
+	}, [currentStep, form]);
 
 	const handleNext = () => {
-		if (currentStepIndex < formSections.length - 1) {
-			setCurrentStep(formSections[currentStepIndex + 1].id);
+		if (canProceed) {
+			switch (currentStep) {
+				case "service":
+					setCurrentStep("details");
+					break;
+				case "details":
+					setCurrentStep("contact");
+					break;
+				case "contact":
+					setCurrentStep("review");
+					break;
+				case "review":
+					form.handleSubmit(onSubmit)();
+					break;
+			}
 		}
 	};
 
 	const handleBack = () => {
-		if (currentStepIndex > 0) {
-			setCurrentStep(formSections[currentStepIndex - 1].id);
-		}
-	};
-
-	async function onSubmit(data: FormData) {
-		// TODO: Implement form submission
-		console.log(data);
-	}
-
-	const renderStepContent = () => {
 		switch (currentStep) {
-			case "service":
-				return (
-					<div className="space-y-6">
-						<FormField
-							control={form.control}
-							name="projectType"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-base sm:text-lg font-medium">
-										What type of project are you looking for?
-									</FormLabel>
-									<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-										{[
-											{
-												value: "consulting",
-												label: "AI Consulting",
-												description: "Strategic guidance and expertise",
-												minBudget: "Starting at 15K€",
-											},
-											{
-												value: "development",
-												label: "Development",
-												description: "Custom AI solution implementation",
-												minBudget: "Projects from 20K€",
-											},
-											{
-												value: "training",
-												label: "Training",
-												description: "Team upskilling and workshops",
-												minBudget: "From 5K€ per session",
-											},
-											{
-												value: "other",
-												label: "Other",
-												description: "Let's discuss your unique needs",
-												minBudget: "Custom pricing",
-											},
-										].map((type) => (
-											<motion.button
-												key={type.value}
-												type="button"
-												onClick={() => {
-													field.onChange(type.value);
-													if (canProceed) handleNext();
-												}}
-												whileHover={{ scale: 1.02 }}
-												whileTap={{ scale: 0.98 }}
-												className={cn(
-													"p-4 rounded-xl border text-left transition-all duration-300",
-													field.value === type.value
-														? "border-accent bg-accent/10 text-accent shadow-lg shadow-accent/10"
-														: "border-gray-700 hover:border-accent/50 text-gray-300",
-												)}
-											>
-												<div className="font-medium">{type.label}</div>
-												<div className="text-sm text-gray-400 mt-1">
-													{type.description}
-												</div>
-												<div className="text-sm text-accent/75 mt-2 font-light">
-													{type.minBudget}
-												</div>
-											</motion.button>
-										))}
-									</div>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-					</div>
-				);
-			case "scope":
-				return (
-					<div className="space-y-6">
-						{form.watch("projectType") === "consulting" && (
-							<motion.div
-								initial={{ opacity: 0, height: 0 }}
-								animate={{ opacity: 1, height: "auto" }}
-								exit={{ opacity: 0, height: 0 }}
-								transition={{ duration: 0.3 }}
-								className="space-y-6"
-							>
-								<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-									<FormField
-										control={form.control}
-										name="consultingType"
-										render={({ field }) => (
-											<FormItem>
-												<FormLabel>Type of Consulting</FormLabel>
-												<Select
-													onValueChange={field.onChange}
-													defaultValue={field.value}
-												>
-													<FormControl>
-														<SelectTrigger className="w-full bg-white/5 border-accent/20 text-white">
-															<SelectValue placeholder="Select consulting type" />
-														</SelectTrigger>
-													</FormControl>
-													<SelectContent>
-														<SelectItem value="one-time">
-															One-time Session (250-350€/hour)
-														</SelectItem>
-														<SelectItem value="retainer">
-															Monthly Retainer (from 6,000€/month)
-														</SelectItem>
-														<SelectItem value="workshop">
-															Workshop/Training (3,500€/day)
-														</SelectItem>
-														<SelectItem value="audit">
-															Technical Audit (from 12,000€)
-														</SelectItem>
-													</SelectContent>
-												</Select>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-
-									{form.watch("consultingType") === "one-time" && (
-										<FormField
-											control={form.control}
-											name="hoursNeeded"
-											render={({ field }) => (
-												<FormItem>
-													<FormLabel>Hours Needed</FormLabel>
-													<Select
-														onValueChange={field.onChange}
-														defaultValue={field.value}
-													>
-														<FormControl>
-															<SelectTrigger className="w-full bg-white/5 border-accent/20 text-white">
-																<SelectValue placeholder="Select hours package" />
-															</SelectTrigger>
-														</FormControl>
-														<SelectContent>
-															<SelectItem value="10">
-																10 hours (minimum)
-															</SelectItem>
-															<SelectItem value="20">20 hours</SelectItem>
-															<SelectItem value="40">40 hours</SelectItem>
-															<SelectItem value="custom">
-																Custom package
-															</SelectItem>
-														</SelectContent>
-													</Select>
-													<FormDescription>
-														Minimum purchase: 10 hours
-													</FormDescription>
-													<FormMessage />
-												</FormItem>
-											)}
-										/>
-									)}
-								</div>
-
-								{form.watch("consultingType") === "retainer" && (
-									<div className="rounded-lg bg-accent/5 border border-accent/10 p-4">
-										<h4 className="text-accent font-medium mb-2">
-											Retainer Benefits
-										</h4>
-										<ul className="text-sm text-gray-400 space-y-2">
-											<li>• Priority access and faster response times</li>
-											<li>• Reserved weekly availability</li>
-											<li>• Monthly strategy sessions</li>
-											<li>• Discounted rates on additional services</li>
-										</ul>
-									</div>
-								)}
-							</motion.div>
-						)}
-
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-							<FormField
-								control={form.control}
-								name="budget"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Project Budget (€)</FormLabel>
-										<FormControl>
-											<input
-												type="number"
-												placeholder={`Min. ${MINIMUM_PROJECT_BUDGET.toLocaleString()}€`}
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormDescription>
-											Minimum budget: {MINIMUM_PROJECT_BUDGET.toLocaleString()}€
-										</FormDescription>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="duration"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Project Duration (months)</FormLabel>
-										<FormControl>
-											<input
-												type="number"
-												placeholder={`Min. ${MINIMUM_PROJECT_DURATION} months`}
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormDescription>
-											Minimum duration: {MINIMUM_PROJECT_DURATION} months
-										</FormDescription>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
-
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-							<FormField
-								control={form.control}
-								name="timelineUrgency"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Timeline Urgency</FormLabel>
-										<Select
-											onValueChange={field.onChange}
-											defaultValue={field.value}
-										>
-											<FormControl>
-												<SelectTrigger className="w-full bg-white/5 border-accent/20 text-white">
-													<SelectValue placeholder="Select timeline urgency" />
-												</SelectTrigger>
-											</FormControl>
-											<SelectContent>
-												<SelectItem value="standard">
-													Standard Timeline
-												</SelectItem>
-												<SelectItem value="urgent">
-													Urgent (Premium Rates Apply)
-												</SelectItem>
-												<SelectItem value="flexible">
-													Flexible Timeline
-												</SelectItem>
-											</SelectContent>
-										</Select>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="preferredSchedule"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Preferred Schedule</FormLabel>
-										<Select
-											onValueChange={field.onChange}
-											defaultValue={field.value}
-										>
-											<FormControl>
-												<SelectTrigger className="w-full bg-white/5 border-accent/20 text-white">
-													<SelectValue placeholder="Select preferred schedule" />
-												</SelectTrigger>
-											</FormControl>
-											<SelectContent>
-												<SelectItem value="business-hours">
-													Business Hours (10:00-18:00 CET)
-												</SelectItem>
-												<SelectItem value="flexible">Flexible Hours</SelectItem>
-												<SelectItem value="specific">
-													Specific Time Zone Requirements
-												</SelectItem>
-											</SelectContent>
-										</Select>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
-
-						<FormField
-							control={form.control}
-							name="description"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-base sm:text-lg font-medium">
-										Tell me about your project
-									</FormLabel>
-									<FormControl>
-										<textarea
-											placeholder="Describe your project, goals, technical requirements, and any specific constraints..."
-											className={cn(
-												"w-full px-4 py-3 bg-white/5 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
-												field.value?.length >= 100
-													? "border-accent/40 focus:border-accent focus:ring-accent/40"
-													: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
-											)}
-											rows={4}
-											{...field}
-										/>
-									</FormControl>
-									<FormDescription className="flex justify-between">
-										<span>Minimum 100 characters</span>
-										<span
-											className={cn(
-												"transition-colors",
-												field.value?.length >= 100
-													? "text-accent"
-													: "text-gray-400",
-											)}
-										>
-											{field.value?.length || 0}/1000
-										</span>
-									</FormDescription>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-					</div>
-				);
+			case "details":
+				setCurrentStep("service");
+				break;
 			case "contact":
-				return (
-					<div className="space-y-6">
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-							<FormField
-								control={form.control}
-								name="name"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Your Name</FormLabel>
-										<FormControl>
-											<input
-												placeholder="John Doe"
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="email"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Email Address</FormLabel>
-										<FormControl>
-											<input
-												type="email"
-												placeholder="john@company.com"
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
-
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-							<FormField
-								control={form.control}
-								name="company"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Company Name</FormLabel>
-										<FormControl>
-											<input
-												placeholder="Company Ltd."
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="role"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Your Role</FormLabel>
-										<FormControl>
-											<input
-												placeholder="CTO, Project Manager, etc."
-												className="w-full px-4 py-3 bg-white/5 border border-accent/20 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/40"
-												{...field}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
-					</div>
-				);
+				setCurrentStep("details");
+				break;
 			case "review":
-				return (
-					<div className="space-y-6">
-						<div className="rounded-lg bg-accent/5 border border-accent/10 p-6 mb-6">
-							<h4 className="text-accent font-medium mb-4">Project Summary</h4>
-							<dl className="space-y-2 text-sm">
-								<div className="flex justify-between">
-									<dt className="text-gray-400">Project Type:</dt>
-									<dd className="text-white font-medium">
-										{form.watch("projectType")}
-									</dd>
-								</div>
-								<div className="flex justify-between">
-									<dt className="text-gray-400">Budget:</dt>
-									<dd className="text-white font-medium">
-										{form.watch("budget")}€
-									</dd>
-								</div>
-								<div className="flex justify-between">
-									<dt className="text-gray-400">Duration:</dt>
-									<dd className="text-white font-medium">
-										{form.watch("duration")} months
-									</dd>
-								</div>
-							</dl>
-						</div>
-						<div className="space-y-4">
-							<FormField
-								control={form.control}
-								name="hasDecisionAuthority"
-								render={({ field }) => (
-									<FormItem className="flex items-center space-x-3">
-										<FormControl>
-											<Checkbox
-												checked={field.value}
-												onCheckedChange={field.onChange}
-												className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
-											/>
-										</FormControl>
-										<FormLabel className="text-white text-sm leading-none">
-											I have budget decision authority or direct access to
-											decision makers
-										</FormLabel>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="acceptsPrepayment"
-								render={({ field }) => (
-									<FormItem className="flex items-center space-x-3">
-										<FormControl>
-											<Checkbox
-												checked={field.value}
-												onCheckedChange={field.onChange}
-												className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
-											/>
-										</FormControl>
-										<FormLabel className="text-white text-sm leading-none">
-											I understand and accept that all work requires prepayment
-										</FormLabel>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="acceptsNDA"
-								render={({ field }) => (
-									<FormItem className="flex items-start space-x-3">
-										<FormControl>
-											<Checkbox
-												checked={field.value}
-												onCheckedChange={field.onChange}
-												className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent mt-1"
-											/>
-										</FormControl>
-										<FormLabel className="text-white text-sm leading-normal">
-											I understand and agree that all communications, including
-											but not limited to project details, technical
-											specifications, and business information shared during our
-											interaction, will be kept strictly confidential by both
-											parties. No information will be disclosed to third parties
-											without mutual written consent.
-										</FormLabel>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
-					</div>
-				);
+				setCurrentStep("contact");
+				break;
 		}
 	};
+
+	const onSubmit = async (data: FormData) => {
+		try {
+			setIsSubmitting(true);
+			// TODO: Replace with your actual API endpoint
+			await new Promise((resolve) => setTimeout(resolve, 2000)); // Simulated API call
+
+			// Send email notification
+			await fetch("/api/contact", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(data),
+			});
+
+			setIsSubmitted(true);
+		} catch (error) {
+			console.error("Error submitting form:", error);
+			// TODO: Show error toast
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
+	const renderServiceSelection = () => (
+		<div className="space-y-6">
+			<FormField
+				control={form.control}
+				name="serviceType"
+				render={({ field }) => (
+					<FormItem>
+						<FormLabel className="text-base sm:text-lg font-medium">
+							What type of project are you looking for?
+						</FormLabel>
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+							{serviceOptions.map((service) => (
+								<Card
+									key={service.value}
+									className={cn(
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden",
+										field.value === service.value
+											? "border-accent bg-accent/10 shadow-lg shadow-accent/10"
+											: "border-gray-700 hover:border-accent/50 bg-white/5 hover:bg-accent/5",
+									)}
+									onClick={() => field.onChange(service.value)}
+								>
+									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/5 to-transparent animate-shimmer" />
+									</div>
+
+									<CardHeader>
+										<div className="flex items-start justify-between">
+											<CardTitle className="text-lg text-white group-hover:text-accent transition-colors duration-300">
+												{service.label}
+											</CardTitle>
+											<motion.div
+												initial={{ scale: 0.5, opacity: 0 }}
+												animate={{
+													scale: field.value === service.value ? 1 : 0.5,
+													opacity: field.value === service.value ? 1 : 0,
+												}}
+												className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center"
+											>
+												<CheckCircle2 className="w-4 h-4 text-accent" />
+											</motion.div>
+										</div>
+										<CardDescription className="group-hover:text-gray-300 transition-colors duration-300">
+											{service.description}
+										</CardDescription>
+									</CardHeader>
+									<CardContent>
+										<div className="space-y-1">
+											<p className="text-sm text-accent/75 font-light">
+												{service.pricing.amount}
+											</p>
+											{service.pricing.duration && (
+												<p className="text-xs text-gray-500">
+													{service.pricing.duration}
+												</p>
+											)}
+										</div>
+									</CardContent>
+								</Card>
+							))}
+						</div>
+						<FormMessage />
+					</FormItem>
+				)}
+			/>
+		</div>
+	);
+
+	const renderDetailsStep = () => (
+		<div className="space-y-6">
+			<FormField
+				control={form.control}
+				name="description"
+				render={({ field }) => (
+					<FormItem>
+						<FormLabel className="text-base sm:text-lg font-medium mb-2">
+							Tell me about your project
+						</FormLabel>
+						<div className="mb-4 space-y-2">
+							<p className="text-gray-400 text-sm">
+								To help me understand your needs better, please include:
+							</p>
+							<ul className="text-gray-400 text-sm space-y-1 list-disc list-inside ml-2">
+								<li>Current challenges or pain points you're facing</li>
+								<li>Your goals and expected outcomes</li>
+								<li>
+									Any specific AI technologies you're interested in (LLMs,
+									Computer Vision, etc.)
+								</li>
+								<li>Timeline and resource constraints</li>
+							</ul>
+						</div>
+						<FormControl>
+							<textarea
+								placeholder="Example: We're looking to implement a RAG system to improve our customer support efficiency. Currently, our team spends too much time searching through documentation..."
+								className={cn(
+									"w-full min-h-[200px] px-4 py-3 bg-black/50 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
+									field.value?.length >= 100
+										? "border-accent/40 focus:border-accent focus:ring-accent/40"
+										: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
+								)}
+								{...field}
+							/>
+						</FormControl>
+						<div className="mt-2 flex items-center justify-between text-sm">
+							<FormDescription>
+								<span
+									className={
+										field.value?.length >= 100 ? "text-accent" : "text-gray-500"
+									}
+								>
+									Minimum 100 characters
+								</span>
+							</FormDescription>
+							<span
+								className={cn(
+									"font-mono transition-colors",
+									field.value?.length >= 100 ? "text-accent" : "text-gray-500",
+								)}
+							>
+								{field.value?.length || 0}/1000
+							</span>
+						</div>
+						<FormMessage />
+					</FormItem>
+				)}
+			/>
+		</div>
+	);
+
+	const renderContactStep = () => (
+		<div className="space-y-6">
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+				<FormField
+					control={form.control}
+					name="name"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Your Name</FormLabel>
+							<FormControl>
+								<input
+									placeholder="John Doe"
+									className={cn(
+										"w-full px-4 py-3 bg-black/50 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
+										field.value?.length >= 2
+											? "border-accent/40 focus:border-accent focus:ring-accent/40"
+											: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
+									)}
+									{...field}
+								/>
+							</FormControl>
+							<FormDescription className="text-xs">
+								<span
+									className={
+										field.value?.length >= 2 ? "text-accent" : "text-gray-500"
+									}
+								>
+									At least 2 characters
+								</span>
+							</FormDescription>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+
+				<FormField
+					control={form.control}
+					name="email"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Email Address</FormLabel>
+							<FormControl>
+								<input
+									type="email"
+									placeholder="john@company.com"
+									className={cn(
+										"w-full px-4 py-3 bg-black/50 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
+										field.value?.length >= 5
+											? "border-accent/40 focus:border-accent focus:ring-accent/40"
+											: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
+									)}
+									{...field}
+								/>
+							</FormControl>
+							<FormDescription className="text-xs">
+								<span
+									className={
+										field.value?.length >= 5 ? "text-accent" : "text-gray-500"
+									}
+								>
+									Valid email address required
+								</span>
+							</FormDescription>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+			</div>
+
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+				<FormField
+					control={form.control}
+					name="company"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Company Name</FormLabel>
+							<FormControl>
+								<input
+									placeholder="Company Ltd."
+									className={cn(
+										"w-full px-4 py-3 bg-black/50 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
+										field.value?.length >= 2
+											? "border-accent/40 focus:border-accent focus:ring-accent/40"
+											: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
+									)}
+									{...field}
+								/>
+							</FormControl>
+							<FormDescription className="text-xs">
+								<span
+									className={
+										field.value?.length >= 2 ? "text-accent" : "text-gray-500"
+									}
+								>
+									At least 2 characters
+								</span>
+							</FormDescription>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+
+				<FormField
+					control={form.control}
+					name="role"
+					render={({ field }) => (
+						<FormItem>
+							<FormLabel>Your Role</FormLabel>
+							<FormControl>
+								<input
+									placeholder="CTO, Project Manager, etc."
+									className={cn(
+										"w-full px-4 py-3 bg-black/50 border rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 transition-all duration-200",
+										field.value?.length >= 2
+											? "border-accent/40 focus:border-accent focus:ring-accent/40"
+											: "border-accent/20 focus:border-accent/40 focus:ring-accent/20",
+									)}
+									{...field}
+								/>
+							</FormControl>
+							<FormDescription className="text-xs">
+								<span
+									className={
+										field.value?.length >= 2 ? "text-accent" : "text-gray-500"
+									}
+								>
+									At least 2 characters
+								</span>
+							</FormDescription>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+			</div>
+		</div>
+	);
+
+	const renderReviewStep = () => (
+		<div className="space-y-6">
+			<div className="rounded-lg bg-accent/5 border border-accent/10 p-6 mb-6">
+				<h4 className="text-accent font-medium mb-4">Project Summary</h4>
+				<dl className="space-y-2 text-sm">
+					<div className="flex justify-between">
+						<dt className="text-gray-400">Service Type:</dt>
+						<dd className="text-white font-medium">
+							{
+								serviceOptions.find(
+									(s) => s.value === form.watch("serviceType"),
+								)?.label
+							}
+						</dd>
+					</div>
+					<div className="flex justify-between">
+						<dt className="text-gray-400">Pricing:</dt>
+						<dd className="text-white font-medium">
+							{
+								serviceOptions.find(
+									(s) => s.value === form.watch("serviceType"),
+								)?.pricing.amount
+							}
+						</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div className="space-y-4">
+				<FormField
+					control={form.control}
+					name="hasDecisionAuthority"
+					render={({ field }) => (
+						<FormItem className="flex items-center space-x-3">
+							<FormControl>
+								<Checkbox
+									checked={field.value}
+									onCheckedChange={field.onChange}
+									className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
+								/>
+							</FormControl>
+							<FormLabel className="text-white text-sm leading-none">
+								I have budget decision authority or direct access to decision
+								makers
+							</FormLabel>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+
+				<FormField
+					control={form.control}
+					name="acceptsPrepayment"
+					render={({ field }) => (
+						<FormItem className="flex items-center space-x-3">
+							<FormControl>
+								<Checkbox
+									checked={field.value}
+									onCheckedChange={field.onChange}
+									className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent"
+								/>
+							</FormControl>
+							<FormLabel className="text-white text-sm leading-none">
+								I understand and accept that all work requires prepayment
+							</FormLabel>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+
+				<FormField
+					control={form.control}
+					name="acceptsNDA"
+					render={({ field }) => (
+						<FormItem className="flex items-start space-x-3">
+							<FormControl>
+								<Checkbox
+									checked={field.value}
+									onCheckedChange={field.onChange}
+									className="border-accent/20 data-[state=checked]:bg-accent data-[state=checked]:border-accent mt-1"
+								/>
+							</FormControl>
+							<FormLabel className="text-white text-sm leading-normal">
+								I understand and agree that all communications, including but
+								not limited to project details, technical specifications, and
+								business information shared during our interaction, will be kept
+								strictly confidential by both parties.
+							</FormLabel>
+							<FormMessage />
+						</FormItem>
+					)}
+				/>
+			</div>
+		</div>
+	);
+
+	if (isSubmitted) {
+		return (
+			<ContentSection badge="THANK YOU" title="Your Message Has Been Sent">
+				<div className="max-w-4xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						className="text-center space-y-6"
+					>
+						<div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-6">
+							<CheckCircle2 className="w-8 h-8 text-accent" />
+						</div>
+						<h3 className="text-xl sm:text-2xl text-white font-medium">
+							I'll Be In Touch Soon
+						</h3>
+						<p className="text-gray-400 max-w-2xl mx-auto">
+							Thank you for reaching out. I'll review your project details and
+							get back to you within 24-48 hours with next steps. In the
+							meantime, you can check out my blog for insights on AI
+							implementation.
+						</p>
+						<div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+							<Link
+								href="/blog"
+								className="inline-flex items-center justify-center px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-black rounded-lg transition-colors duration-200"
+							>
+								Read the Blog
+							</Link>
+							<Link
+								href="/"
+								className="inline-flex items-center justify-center px-6 py-3 border border-gray-700 text-gray-400 hover:text-white hover:border-white rounded-lg transition-colors duration-200"
+							>
+								Back to Home
+							</Link>
+						</div>
+					</motion.div>
+				</div>
+			</ContentSection>
+		);
+	}
 
 	return (
 		<ContentSection
 			badge="CONTACT"
 			title="Let's Build Something Great Together"
 		>
-			<div className="max-w-4xl mx-auto px-4 sm:px-6">
-				{/* Progress Indicator */}
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5 }}
-					className="mb-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 text-center"
-				>
-					<div className="flex justify-between items-center min-w-[600px] sm:min-w-0">
-						{formSections.map((section, index) => (
-							<TooltipProvider key={section.id}>
-								<Tooltip>
-									<TooltipTrigger asChild>
-										<div className="flex flex-col items-center relative flex-1">
-											<div
-												className={cn(
-													"w-8 h-8 rounded-full flex items-center justify-center text-sm mb-2",
-													currentStep === section.id
-														? "bg-accent text-black"
-														: index < currentStepIndex
-															? "bg-accent/20 text-accent"
-															: "bg-white/5 text-gray-400",
-												)}
-											>
-												{index < currentStepIndex ? (
-													<CheckCircle2 className="w-4 h-4" />
-												) : (
-													index + 1
-												)}
-											</div>
-											<div className="text-center">
-												<span
-													className={cn(
-														"text-xs block",
-														currentStep === section.id
-															? "text-accent"
-															: index < currentStepIndex
-																? "text-accent/60"
-																: "text-gray-400",
+			<div className="pb-12 sm:pb-16">
+				<div className="max-w-4xl mx-auto px-4 sm:px-6">
+					{/* Hero Section */}
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.5 }}
+						className="mb-8 sm:mb-12 text-left"
+					>
+						<p className="text-gray-400 text-base sm:text-lg max-w-2xl">
+							Ready to transform your AI vision into reality? Tell me about your
+							project and let's create something exceptional. I specialize in
+							turning complex AI challenges into elegant, practical solutions.
+						</p>
+					</motion.div>
+
+					{/* Progress Indicator */}
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.5 }}
+						className="mb-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+					>
+						<div className="flex justify-between items-center min-w-[600px] sm:min-w-0">
+							{formSections.map((section, index) => {
+								const isActive = currentStep === section.id;
+								const isPast =
+									formSections.findIndex((s) => s.id === currentStep) > index;
+
+								return (
+									<TooltipProvider key={section.id}>
+										<Tooltip>
+											<TooltipTrigger asChild>
+												<div className="flex flex-col items-center relative flex-1">
+													<div
+														className={cn(
+															"w-8 h-8 rounded-full flex items-center justify-center text-sm mb-2",
+															isActive
+																? "bg-accent text-black"
+																: isPast
+																	? "bg-accent/20 text-accent"
+																	: "bg-white/5 text-gray-400",
+														)}
+													>
+														{isPast ? (
+															<CheckCircle2 className="w-4 h-4" />
+														) : (
+															index + 1
+														)}
+													</div>
+													<div className="text-center">
+														<span
+															className={cn(
+																"text-xs block",
+																isActive
+																	? "text-accent"
+																	: isPast
+																		? "text-accent/60"
+																		: "text-gray-400",
+															)}
+														>
+															{section.title}
+														</span>
+														<span className="text-[10px] text-gray-500 hidden sm:block">
+															{section.description}
+														</span>
+													</div>
+													{index < formSections.length - 1 && (
+														<div
+															className={cn(
+																"absolute top-4 left-1/2 w-full h-[1px]",
+																isPast ? "bg-accent/20" : "bg-white/5",
+															)}
+														/>
 													)}
-												>
-													{section.title}
-												</span>
-												<span className="text-[10px] text-gray-500 hidden sm:block">
-													{section.description}
-												</span>
-											</div>
-											{index < formSections.length - 1 && (
-												<div
-													className={cn(
-														"absolute top-4 left-1/2 w-full h-[1px]",
-														index < currentStepIndex
-															? "bg-accent/20"
-															: "bg-white/5",
-													)}
-												/>
-											)}
-										</div>
-									</TooltipTrigger>
-									<TooltipContent>
-										<p>{section.tooltip}</p>
-									</TooltipContent>
-								</Tooltip>
-							</TooltipProvider>
+												</div>
+											</TooltipTrigger>
+											<TooltipContent>
+												<p>{section.tooltip}</p>
+											</TooltipContent>
+										</Tooltip>
+									</TooltipProvider>
+								);
+							})}
+						</div>
+					</motion.div>
+
+					{/* Trust Indicators */}
+					<motion.div
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.5, delay: 0.2 }}
+						className="mb-8 grid grid-cols-2 sm:grid-cols-4 gap-4"
+					>
+						{[
+							{
+								icon: Shield,
+								label: "Client Confidentiality",
+							},
+							{
+								icon: Building2,
+								label: "AI Solutions Expert",
+							},
+							{
+								icon: Award,
+								label: "Proven Track Record",
+							},
+							{
+								icon: Lock,
+								label: "Secure Process",
+							},
+						].map(({ icon: Icon, label }) => (
+							<div
+								key={label}
+								className="flex flex-col items-center justify-center p-4 bg-white/5 border border-accent/20 rounded-lg"
+							>
+								<Icon className="w-6 h-6 text-accent mb-2" />
+								<span className="text-xs text-center text-gray-400">
+									{label}
+								</span>
+							</div>
 						))}
-					</div>
-				</motion.div>
+					</motion.div>
 
-				{/* Hero Section */}
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5 }}
-					className="mb-8 sm:mb-12 text-left"
-				>
-					<p className="text-gray-400 text-base sm:text-lg">
-						Tell me about your project and let's start building your AI solution
-					</p>
-				</motion.div>
-
-				{/* Main Form */}
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.5, delay: 0.1 }}
-					className="bg-white/5 border border-accent/20 rounded-xl sm:rounded-2xl p-4 sm:p-8"
-				>
 					<Form {...form}>
 						<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-							<AnimatePresence mode="wait">
-								<motion.div
-									key={currentStep}
-									initial={{ opacity: 0, x: 20 }}
-									animate={{ opacity: 1, x: 0 }}
-									exit={{ opacity: 0, x: -20 }}
-									transition={{ duration: 0.2 }}
-								>
-									{renderStepContent()}
-								</motion.div>
-							</AnimatePresence>
+							<motion.div
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.5, delay: 0.3 }}
+								className="bg-white/5 border border-accent/20 rounded-xl sm:rounded-2xl p-4 sm:p-8"
+							>
+								<AnimatePresence mode="wait">
+									<motion.div
+										key={currentStep}
+										initial={{ opacity: 0, x: 20 }}
+										animate={{ opacity: 1, x: 0 }}
+										exit={{ opacity: 0, x: -20 }}
+										transition={{ duration: 0.2 }}
+									>
+										{currentStep === "service" && renderServiceSelection()}
+										{currentStep === "details" && renderDetailsStep()}
+										{currentStep === "contact" && renderContactStep()}
+										{currentStep === "review" && renderReviewStep()}
+									</motion.div>
+								</AnimatePresence>
 
-							{/* Validation Message */}
-							{!canProceed && (
-								<motion.div
-									initial={{ opacity: 0, y: -10 }}
-									animate={{ opacity: 1, y: 0 }}
-									className="flex items-center gap-2 text-sm text-amber-500"
-								>
-									<AlertCircle className="w-4 h-4" />
-									<span>{stepValidationMessages[currentStep]}</span>
-								</motion.div>
-							)}
+								<div className="flex justify-between items-center pt-4 border-t border-accent/10">
+									<motion.button
+										type="button"
+										onClick={handleBack}
+										disabled={currentStep === "service" || isSubmitting}
+										whileHover={{ scale: 1.02 }}
+										whileTap={{ scale: 0.98 }}
+										className={cn(
+											"px-6 py-2 rounded-lg font-medium transition-all duration-300",
+											currentStep === "service"
+												? "opacity-0 pointer-events-none"
+												: "text-gray-400 hover:text-accent",
+											isSubmitting && "opacity-50 cursor-not-allowed",
+										)}
+									>
+										Back
+									</motion.button>
 
-							{/* Navigation Buttons */}
-							<div className="flex justify-between items-center pt-4 border-t border-accent/10">
-								<motion.button
-									type="button"
-									onClick={handleBack}
-									disabled={currentStepIndex === 0}
-									whileHover={{ scale: 1.02 }}
-									whileTap={{ scale: 0.98 }}
-									className={cn(
-										"px-6 py-2 rounded-lg font-medium transition-all duration-300",
-										currentStepIndex === 0
-											? "opacity-0 pointer-events-none"
-											: "text-gray-400 hover:text-accent",
-									)}
-								>
-									Back
-								</motion.button>
-
-								<motion.button
-									type="button"
-									onClick={
-										currentStepIndex === formSections.length - 1
-											? form.handleSubmit(onSubmit)
-											: handleNext
-									}
-									disabled={!canProceed}
-									whileHover={{ scale: 1.02 }}
-									whileTap={{ scale: 0.98 }}
-									className={cn(
-										"px-6 py-2 rounded-lg font-medium transition-all duration-300",
-										canProceed
-											? "bg-accent text-black hover:bg-accent/90"
-											: "bg-white/5 text-gray-400 cursor-not-allowed",
-									)}
-								>
-									{currentStepIndex === formSections.length - 1
-										? "Submit"
-										: "Continue"}
-								</motion.button>
-							</div>
+									<motion.button
+										type={currentStep === "review" ? "submit" : "button"}
+										onClick={currentStep !== "review" ? handleNext : undefined}
+										disabled={!canProceed || isSubmitting}
+										whileHover={{ scale: 1.02 }}
+										whileTap={{ scale: 0.98 }}
+										className={cn(
+											"px-6 py-2 rounded-lg font-medium transition-all duration-300 min-w-[100px] flex items-center justify-center",
+											canProceed && !isSubmitting
+												? "bg-accent text-black hover:bg-accent/90"
+												: "bg-white/5 text-gray-400 cursor-not-allowed",
+										)}
+									>
+										{isSubmitting ? (
+											<Loader2 className="w-5 h-5 animate-spin" />
+										) : currentStep === "review" ? (
+											"Submit"
+										) : (
+											"Continue"
+										)}
+									</motion.button>
+								</div>
+							</motion.div>
 						</form>
 					</Form>
-				</motion.div>
 
-				{/* Extra Sections */}
-				<AnimatePresence>
-					{showExtras && (
-						<>
-							{/* What Happens Next Section */}
-							<motion.div
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: 20 }}
-								transition={{ duration: 0.5, delay: 0.2 }}
-								className="mt-8 sm:mt-12 text-left"
-							>
-								<h3 className="text-white font-medium text-lg mb-6 sm:mb-8">
-									What Happens After You Submit
-								</h3>
-								<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-									<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
-										<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-											<span className="text-accent text-xl">1</span>
+					{/* Additional Sections */}
+					<AnimatePresence>
+						{showExtras && (
+							<>
+								{/* What Happens Next Section */}
+								<motion.div
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: 20 }}
+									transition={{ duration: 0.5, delay: 0.2 }}
+									className="mt-8 sm:mt-12"
+								>
+									<h3 className="text-white font-medium text-lg mb-6 sm:mb-8">
+										What Happens After You Submit
+									</h3>
+									<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+										<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
+											<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+												<span className="text-accent text-xl">1</span>
+											</div>
+											<h4 className="text-white font-medium mb-2">
+												Quick Response
+											</h4>
+											<p className="text-sm text-gray-400">
+												I'll get back to you within 24-48 hours to schedule our
+												first discussion
+											</p>
 										</div>
-										<h4 className="text-white font-medium mb-2">
-											Quick Response
-										</h4>
-										<p className="text-sm text-gray-400">
-											I'll get back to you within 24-48 hours to schedule our
-											first discussion
-										</p>
-									</div>
-									<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
-										<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-											<span className="text-accent text-xl">2</span>
+										<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
+											<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+												<span className="text-accent text-xl">2</span>
+											</div>
+											<h4 className="text-white font-medium mb-2">
+												Discovery Call
+											</h4>
+											<p className="text-sm text-gray-400">
+												We'll discuss your project in detail and I'll outline
+												clear next steps
+											</p>
 										</div>
-										<h4 className="text-white font-medium mb-2">
-											Discovery Call
-										</h4>
-										<p className="text-sm text-gray-400">
-											We'll discuss your project in detail and I'll outline
-											clear next steps
-										</p>
-									</div>
-									<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
-										<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-											<span className="text-accent text-xl">3</span>
+										<div className="bg-white/5 border border-accent/20 rounded-xl p-6">
+											<div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+												<span className="text-accent text-xl">3</span>
+											</div>
+											<h4 className="text-white font-medium mb-2">
+												Project Start
+											</h4>
+											<p className="text-sm text-gray-400">
+												Once we agree on terms, I'll guide you through my
+												structured onboarding process
+											</p>
 										</div>
-										<h4 className="text-white font-medium mb-2">
-											Project Start
-										</h4>
-										<p className="text-sm text-gray-400">
-											Once we agree on terms, I'll guide you through my
-											structured onboarding process
-										</p>
 									</div>
-								</div>
-							</motion.div>
+								</motion.div>
 
-							{/* FAQ Section */}
-							<motion.div
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: 20 }}
-								transition={{ duration: 0.5, delay: 0.3 }}
-								className="mt-8 sm:mt-12 text-left"
-							>
-								<h3 className="text-white font-medium text-lg mb-4 sm:mb-6">
-									Before You Submit
-								</h3>
-								<Accordion type="single" collapsible className="w-full">
-									<AccordionItem value="item-1" className="border-accent/20">
-										<AccordionTrigger className="text-white hover:text-accent">
-											What's your availability like?
-										</AccordionTrigger>
-										<AccordionContent className="text-gray-400">
-											I maintain a limited client roster to ensure I can provide
-											dedicated attention to each project. Current lead time for
-											new projects is typically 2-3 weeks.
-										</AccordionContent>
-									</AccordionItem>
+								{/* FAQ Section */}
+								<motion.div
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: 20 }}
+									transition={{ duration: 0.5, delay: 0.3 }}
+									className="mt-8 sm:mt-12"
+								>
+									<h3 className="text-white font-medium text-lg mb-4 sm:mb-6">
+										Before You Submit
+									</h3>
+									<Accordion type="single" collapsible className="w-full">
+										<AccordionItem value="item-1" className="border-accent/20">
+											<AccordionTrigger className="text-white hover:text-accent">
+												What's your availability like?
+											</AccordionTrigger>
+											<AccordionContent className="text-gray-400">
+												I maintain a limited client roster to ensure I can
+												provide dedicated attention to each project. Current
+												lead time for new projects is typically 2-3 weeks.
+											</AccordionContent>
+										</AccordionItem>
 
-									<AccordionItem value="item-2" className="border-accent/20">
-										<AccordionTrigger className="text-white hover:text-accent">
-											How does the payment structure work?
-										</AccordionTrigger>
-										<AccordionContent className="text-gray-400">
-											I work with a prepayment model to ensure mutual
-											commitment. For larger projects, I use milestone-based
-											payments: 50% upfront, 25% at midpoint, and 25% before
-											final delivery.
-										</AccordionContent>
-									</AccordionItem>
+										<AccordionItem value="item-2" className="border-accent/20">
+											<AccordionTrigger className="text-white hover:text-accent">
+												How does the payment structure work?
+											</AccordionTrigger>
+											<AccordionContent className="text-gray-400">
+												I work with a prepayment model to ensure mutual
+												commitment. For larger projects, I use milestone-based
+												payments: 50% upfront, 25% at midpoint, and 25% before
+												final delivery.
+											</AccordionContent>
+										</AccordionItem>
 
-									<AccordionItem value="item-3" className="border-accent/20">
-										<AccordionTrigger className="text-white hover:text-accent">
-											Do you sign NDAs?
-										</AccordionTrigger>
-										<AccordionContent className="text-gray-400">
-											Yes, I treat all client communications and project details
-											with strict confidentiality by default, and I'm happy to
-											sign your company's NDA if required.
-										</AccordionContent>
-									</AccordionItem>
-								</Accordion>
-							</motion.div>
-
-							{/* Connect Section */}
-							<motion.div
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: 20 }}
-								transition={{ duration: 0.5, delay: 0.4 }}
-								className="mt-8 sm:mt-12 text-left"
-							>
-								<p className="text-gray-400 mb-4">
-									Prefer to connect professionally first?
-								</p>
-								<div className="flex gap-4">
-									<a
-										href="https://linkedin.com"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-gray-400 hover:text-accent transition-colors duration-300"
-									>
-										LinkedIn
-									</a>
-									<a
-										href="https://twitter.com"
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-gray-400 hover:text-accent transition-colors duration-300"
-									>
-										Twitter
-									</a>
-								</div>
-							</motion.div>
-						</>
-					)}
-				</AnimatePresence>
+										<AccordionItem value="item-3" className="border-accent/20">
+											<AccordionTrigger className="text-white hover:text-accent">
+												Do you sign NDAs?
+											</AccordionTrigger>
+											<AccordionContent className="text-gray-400">
+												Yes, I treat all client communications and project
+												details with strict confidentiality by default, and I'm
+												happy to sign your company's NDA if required.
+											</AccordionContent>
+										</AccordionItem>
+									</Accordion>
+								</motion.div>
+							</>
+						)}
+					</AnimatePresence>
+				</div>
 			</div>
 		</ContentSection>
 	);
