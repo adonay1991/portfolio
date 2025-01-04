@@ -14,10 +14,10 @@ export default function Navigation() {
 					</Link>
 					<div className="hidden md:flex items-center space-x-14">
 						{[
-							{ name: "Blog", href: "/blog" },
 							{ name: "Expertise", href: "/expertise" },
 							{ name: "Projects", href: "/projects" },
 							{ name: "About", href: "/about" },
+							{ name: "Blog", href: "/blog" },
 							{ name: "Contact", href: "/contact" },
 						].map((item) => (
 							<Link
