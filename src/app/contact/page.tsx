@@ -240,52 +240,108 @@ export default function ContactPage() {
 						<FormLabel className="text-base sm:text-lg font-medium">
 							What type of project are you looking for?
 						</FormLabel>
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
 							{serviceOptions.map((service) => (
 								<Card
 									key={service.value}
 									className={cn(
-										"group relative transition-all duration-300 cursor-pointer border overflow-hidden",
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden transform hover:scale-[1.02]",
 										field.value === service.value
-											? "border-accent bg-accent/10 shadow-lg shadow-accent/10"
-											: "border-gray-700 hover:border-accent/50 bg-white/5 hover:bg-accent/5",
+											? "border-accent bg-gradient-to-br from-accent/20 via-accent/10 to-transparent shadow-lg shadow-accent/20"
+											: "border-gray-800 hover:border-accent bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent hover:shadow-lg hover:shadow-accent/10",
 									)}
 									onClick={() => field.onChange(service.value)}
 								>
 									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/5 to-transparent animate-shimmer" />
+										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
 									</div>
 
 									<CardHeader>
 										<div className="flex items-start justify-between">
-											<CardTitle className="text-lg text-white group-hover:text-accent transition-colors duration-300">
-												{service.label}
-											</CardTitle>
+											<div className="space-y-1">
+												<CardTitle className="text-xl text-white group-hover:text-accent transition-colors duration-300">
+													{service.label}
+												</CardTitle>
+												<CardDescription className="text-base group-hover:text-gray-300 transition-colors duration-300">
+													{service.description}
+												</CardDescription>
+											</div>
 											<motion.div
 												initial={{ scale: 0.5, opacity: 0 }}
 												animate={{
 													scale: field.value === service.value ? 1 : 0.5,
 													opacity: field.value === service.value ? 1 : 0,
 												}}
-												className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center"
+												className="w-8 h-8 rounded-full bg-accent flex items-center justify-center"
 											>
-												<CheckCircle2 className="w-4 h-4 text-accent" />
+												<CheckCircle2 className="w-5 h-5 text-black" />
 											</motion.div>
 										</div>
-										<CardDescription className="group-hover:text-gray-300 transition-colors duration-300">
-											{service.description}
-										</CardDescription>
 									</CardHeader>
 									<CardContent>
-										<div className="space-y-1">
-											<p className="text-sm text-accent/75 font-light">
-												{service.pricing.amount}
-											</p>
-											{service.pricing.duration && (
-												<p className="text-xs text-gray-500">
-													{service.pricing.duration}
-												</p>
-											)}
+										<div className="space-y-4">
+											<div className="space-y-2">
+												{service.value === "consulting" && (
+													<>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Strategic AI roadmap development</span>
+														</div>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Technical architecture guidance</span>
+														</div>
+													</>
+												)}
+												{service.value === "development" && (
+													<>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Custom AI solution development</span>
+														</div>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>End-to-end implementation</span>
+														</div>
+													</>
+												)}
+												{service.value === "training" && (
+													<>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Hands-on workshops</span>
+														</div>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Customized learning paths</span>
+														</div>
+													</>
+												)}
+												{service.value === "other" && (
+													<>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Tailored to your needs</span>
+														</div>
+														<div className="flex items-center text-sm text-gray-400">
+															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
+															<span>Flexible engagement models</span>
+														</div>
+													</>
+												)}
+											</div>
+											<div className="pt-4 border-t border-accent/10">
+												<div className="flex items-baseline space-x-2">
+													<span className="text-lg font-medium text-accent">
+														{service.pricing.amount}
+													</span>
+													{service.pricing.duration && (
+														<span className="text-sm text-gray-500">
+															{service.pricing.duration}
+														</span>
+													)}
+												</div>
+											</div>
 										</div>
 									</CardContent>
 								</Card>
@@ -726,43 +782,6 @@ export default function ContactPage() {
 						</div>
 					</motion.div>
 
-					{/* Trust Indicators */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5, delay: 0.2 }}
-						className="mb-8 grid grid-cols-2 sm:grid-cols-4 gap-4"
-					>
-						{[
-							{
-								icon: Shield,
-								label: "Client Confidentiality",
-							},
-							{
-								icon: Building2,
-								label: "AI Solutions Expert",
-							},
-							{
-								icon: Award,
-								label: "Proven Track Record",
-							},
-							{
-								icon: Lock,
-								label: "Secure Process",
-							},
-						].map(({ icon: Icon, label }) => (
-							<div
-								key={label}
-								className="flex flex-col items-center justify-center p-4 bg-white/5 border border-accent/20 rounded-lg"
-							>
-								<Icon className="w-6 h-6 text-accent mb-2" />
-								<span className="text-xs text-center text-gray-400">
-									{label}
-								</span>
-							</div>
-						))}
-					</motion.div>
-
 					<Form {...form}>
 						<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
 							<motion.div
@@ -779,7 +798,42 @@ export default function ContactPage() {
 										exit={{ opacity: 0, x: -20 }}
 										transition={{ duration: 0.2 }}
 									>
-										{currentStep === "service" && renderServiceSelection()}
+										{currentStep === "service" && (
+											<div className="space-y-8">
+												{/* Trust Indicators - Solo mostrados en el primer paso */}
+												<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+													{[
+														{
+															icon: Shield,
+															label: "Client Confidentiality",
+														},
+														{
+															icon: Building2,
+															label: "AI Solutions Expert",
+														},
+														{
+															icon: Award,
+															label: "Proven Track Record",
+														},
+														{
+															icon: Lock,
+															label: "Secure Process",
+														},
+													].map(({ icon: Icon, label }) => (
+														<div
+															key={label}
+															className="flex flex-col items-center justify-center p-4 bg-white/5 border border-accent/10 rounded-lg"
+														>
+															<Icon className="w-6 h-6 text-accent mb-2" />
+															<span className="text-xs text-center text-gray-400">
+																{label}
+															</span>
+														</div>
+													))}
+												</div>
+												{renderServiceSelection()}
+											</div>
+										)}
 										{currentStep === "details" && renderDetailsStep()}
 										{currentStep === "contact" && renderContactStep()}
 										{currentStep === "review" && renderReviewStep()}
