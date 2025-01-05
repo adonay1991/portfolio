@@ -176,18 +176,18 @@ export function ErrorParticles() {
 				vec3 pos = position;
 				
 				// Adjust mouse coordinates to match scene scale
-				vec2 mousePos = mouse * vec2(3.0 * viewport.x / viewport.y, 3.0);
+				vec2 mousePos = mouse * vec2(4.0 * viewport.x / viewport.y, 4.0);
 				float distanceToMouse = length(pos.xy - mousePos);
-				float mouseForce = 1.5 / (distanceToMouse + 0.1);
+				float mouseForce = 2.0 / (distanceToMouse + 0.1);
 				vec2 direction = normalize(mousePos - pos.xy);
-				pos.xy += direction * mouseForce * 0.2;
+				pos.xy += direction * mouseForce * 0.25;
 				
 				// Enhanced wave motion based on viewport
-				float wave = sin(time * 0.5 + pos.x * 2.0) * 0.1 * viewport.y / viewport.x;
+				float wave = sin(time * 0.5 + pos.x * 2.0) * 0.15 * viewport.y / viewport.x;
 				pos.y += wave;
 				
 				vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-				gl_PointSize = scale * size * (400.0 / -mvPosition.z);
+				gl_PointSize = scale * size * (450.0 / -mvPosition.z);
 				gl_Position = projectionMatrix * mvPosition;
 			}
 		`,
@@ -199,10 +199,10 @@ export function ErrorParticles() {
 			void main() {
 				float strength = distance(gl_PointCoord, vec2(0.5));
 				strength = 1.0 - strength;
-				strength = pow(strength, 2.0); // Softer particles
+				strength = pow(strength, 1.8); // Softer particles
 				
-				float pulse = sin(time * 2.0) * 0.15 + 0.85; // More pronounced pulse
-				vec3 finalColor = mix(color * 0.5, color * pulse, vScale);
+				float pulse = sin(time * 2.0) * 0.2 + 0.9; // More pronounced pulse
+				vec3 finalColor = mix(color * 0.6, color * pulse, vScale);
 				
 				gl_FragColor = vec4(finalColor, strength);
 			}
@@ -224,8 +224,8 @@ export function ErrorParticles() {
 			pointer.y,
 		);
 
-		// More responsive mouse movement with viewport adjustment
-		const easing = 0.15;
+		// More responsive mouse movement
+		const easing = 0.18;
 		mouse.current.velocity.x =
 			((pointer.x * viewport.width) / viewport.height - mouse.current.x) *
 			easing;
@@ -233,27 +233,28 @@ export function ErrorParticles() {
 		mouse.current.x += mouse.current.velocity.x;
 		mouse.current.y += mouse.current.velocity.y;
 
-		// Adjust rotation based on viewport
+		// Enhanced rotation
 		mesh.current.rotation.x =
-			mouse.current.y * 0.5 + Math.sin(time * 0.2) * 0.2;
+			mouse.current.y * 0.6 + Math.sin(time * 0.2) * 0.3;
 		mesh.current.rotation.y =
-			(mouse.current.x * 0.5 + time * 0.1) * (viewport.width / viewport.height);
+			(mouse.current.x * 0.6 + time * 0.15) *
+			(viewport.width / viewport.height);
 
-		// More dynamic light movement
+		// Dynamic light movement
 		if (light.current) {
-			light.current.position.x = Math.sin(time * 0.6) * 8 + pointer.x * 5;
-			light.current.position.y = Math.cos(time * 0.4) * 8 + pointer.y * 5;
-			light.current.position.z = Math.sin(time * 0.3) * 4;
+			light.current.position.x = Math.sin(time * 0.6) * 10 + pointer.x * 6;
+			light.current.position.y = Math.cos(time * 0.4) * 10 + pointer.y * 6;
+			light.current.position.z = Math.sin(time * 0.3) * 5;
 
 			const movement =
 				Math.abs(mouse.current.velocity.x) + Math.abs(mouse.current.velocity.y);
-			light.current.intensity = 8 + Math.sin(time) * 3 + movement * 15;
+			light.current.intensity = 10 + Math.sin(time) * 4 + movement * 20;
 		}
 	});
 
 	return (
 		<>
-			<pointLight ref={light} distance={50} intensity={5} color="#00FF94" />
+			<pointLight ref={light} distance={60} intensity={8} color="#00FF94" />
 			<points ref={mesh}>
 				<bufferGeometry>
 					<bufferAttribute
@@ -277,7 +278,7 @@ export function ErrorParticles() {
 				</bufferGeometry>
 				<primitive object={shaderMaterial} attach="material" />
 			</points>
-			<ambientLight intensity={0.1} />
+			<ambientLight intensity={0.15} />
 		</>
 	);
 }

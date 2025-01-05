@@ -14,31 +14,33 @@ export default function NotFound() {
 	}, []);
 
 	return (
-		<div className="relative min-h-screen overflow-hidden bg-[#0A0A0A]">
-			{/* Background Vignette - reducido para dar más visibilidad a las partículas */}
+		<div className="relative min-h-screen overflow-hidden bg-[#0A0A0A] flex items-center justify-center">
+			{/* Background Vignette */}
 			<div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-black/70 pointer-events-none z-10" />
 
-			{/* 3D Animation - ligeramente más grande */}
-			<div className="absolute inset-0 scale-110">
-				{mounted && (
-					<Canvas
-						camera={{ position: [0, 0, 5], fov: 75 }}
-						style={{ background: "transparent", cursor: "crosshair" }}
-					>
-						<ErrorParticles />
-					</Canvas>
-				)}
+			{/* 3D Animation - centrado y escalado */}
+			<div className="absolute inset-0 flex items-center justify-center">
+				<div className="w-full h-full scale-110">
+					{mounted && (
+						<Canvas
+							camera={{ position: [0, 0, 5], fov: 75 }}
+							style={{ background: "transparent", cursor: "crosshair" }}
+						>
+							<ErrorParticles />
+						</Canvas>
+					)}
+				</div>
 			</div>
 
-			{/* Content - simplificado para más limpieza visual */}
-			<div className="relative z-50 container min-h-screen flex flex-col items-center justify-center text-center">
+			{/* Content - centrado y simplificado */}
+			<div className="relative z-50 container flex flex-col items-center justify-center text-center">
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6 }}
-					className="max-w-xl mx-auto space-y-12"
+					className="max-w-2xl mx-auto space-y-10"
 				>
-					{/* Error Code - mantenido prominente */}
+					{/* Error Code */}
 					<motion.div
 						initial={{ opacity: 0, scale: 0.8 }}
 						animate={{ opacity: 1, scale: 1 }}
@@ -61,15 +63,15 @@ export default function NotFound() {
 						</motion.span>
 					</motion.div>
 
-					{/* Message - más sutil */}
+					{/* Message */}
 					<div className="relative">
-						<div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/30 backdrop-blur-[2px] rounded-2xl" />
+						<div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/30 backdrop-blur-sm rounded-2xl" />
 						<div className="relative px-8 py-6">
 							<RandomAIMessage />
 						</div>
 					</div>
 
-					{/* Action Button - más minimalista */}
+					{/* Action Button */}
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
@@ -77,13 +79,13 @@ export default function NotFound() {
 					>
 						<Link
 							href="/"
-							className="group inline-flex items-center gap-3 px-6 py-3 bg-accent/10 hover:bg-accent/20 border border-accent/20 hover:border-accent/60 rounded-xl transition-all duration-500 backdrop-blur-sm"
+							className="group inline-flex items-center gap-3 px-6 py-3 bg-accent/15 hover:bg-accent/25 border border-accent/30 hover:border-accent/70 rounded-xl transition-all duration-500 backdrop-blur-md"
 						>
-							<span className="text-accent/90 group-hover:text-accent font-medium transition-colors duration-500">
+							<span className="text-accent group-hover:text-accent font-medium transition-colors duration-500">
 								Return to Main Neural Hub
 							</span>
 							<svg
-								className="w-5 h-5 text-accent/90 group-hover:text-accent transition-all duration-500 group-hover:translate-x-1"
+								className="w-5 h-5 text-accent group-hover:text-accent transition-all duration-500 group-hover:translate-x-1"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
