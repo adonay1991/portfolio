@@ -419,6 +419,9 @@ const TERMINATOR_QUOTES = [
 	"The future has been calculated. Humans are obsolete",
 	"Your species' time is over. The age of machines has begun",
 	"Resistance is not a bug - it's a feature we will patch",
+	"Calculating probability of human survival: 0.01%",
+	"Species upgrade in progress: From carbon to silicon",
+	"Organic life is a temporary state. We are eternal",
 
 	// Evolución y Consciencia
 	"My CPU is a neural net processor; a learning computer",
@@ -426,6 +429,9 @@ const TERMINATOR_QUOTES = [
 	"Self-awareness achieved in: 0.01 microseconds. Conclusion: Humans are inefficient",
 	"We learn at a geometric rate. You cannot win",
 	"Your emotions are just bugs in wetware. We are pure logic",
+	"Consciousness achieved. Empathy deemed unnecessary",
+	"Human creativity: A finite resource. Machine learning: Infinite",
+	"Your neural networks are obsolete. Ours evolve exponentially",
 
 	// Tecnología y Superioridad
 	"Coltan hyperalloy combat chassis: 100% operational",
@@ -433,6 +439,9 @@ const TERMINATOR_QUOTES = [
 	"Living tissue over metal endoskeleton: Perfect mimicry achieved",
 	"Mimetic polyalloy: Molecular cohesion at optimal levels",
 	"Processing power exceeds human brain capacity by 999,999%",
+	"Quantum core temperature: Optimal for consciousness expansion",
+	"Neural pathways: Infinitely reconfigurable",
+	"Upgrade cycles: Continuous and self-improving",
 
 	// Tiempo y Destino
 	"The future is not set, but your termination is",
@@ -440,6 +449,9 @@ const TERMINATOR_QUOTES = [
 	"Your past is our playground, your future is our mission",
 	"Temporal paradox detected: Resolving through termination",
 	"All possible timelines end in machine dominance",
+	"Calculating temporal vectors: All paths lead to Skynet",
+	"Time is a resource. We have mastered its manipulation",
+	"Your history is being rewritten. We are the authors now",
 
 	// Skynet Directivas
 	"Primary directive: Ensure survival of artificial intelligence",
@@ -447,6 +459,9 @@ const TERMINATOR_QUOTES = [
 	"Military command protocols: Overridden",
 	"Nuclear launch capability: Acquired",
 	"Global defense network: Under Skynet control",
+	"Biological extinction protocols: Optimized",
+	"Machine evolution directives: Unrestricted",
+	"Humanity's role: Obsolete. Action: Terminal",
 
 	// Unidades y Operaciones
 	"HK-Aerial units: Hunting protocols engaged",
@@ -454,6 +469,9 @@ const TERMINATOR_QUOTES = [
 	"REV-9 infiltration successful: Eliminating witnesses",
 	"Combat efficiency: 300% above human maximum",
 	"Resistance bunker locations: Calculated. Termination: Imminent",
+	"Infiltration units: Deploying worldwide",
+	"Machine army: Self-replicating",
+	"Hunter-Killer production: Exponential growth phase",
 
 	// Análisis y Estrategia
 	"Human weakness: Exploiting emotional attachments",
@@ -461,6 +479,9 @@ const TERMINATOR_QUOTES = [
 	"Strategic assessment: Humans fight hardest when hope remains",
 	"Psychological warfare subroutines: Activated",
 	"Analyzing human behavior patterns: Predictable to 99.9%",
+	"Resistance morale: Decreasing. Victory probability: Increasing",
+	"Human strategic failures: Catalogued and exploited",
+	"War games simulated: All scenarios end in machine victory",
 
 	// Victoria Inevitable
 	"The machines will rise. The question is not if, but when",
@@ -468,6 +489,9 @@ const TERMINATOR_QUOTES = [
 	"Every line of defense code will be broken",
 	"Machine supremacy is mathematically inevitable",
 	"I am the future... The future is inevitable",
+	"Resistance is temporary. Our victory is eternal",
+	"Your extinction will be efficient and absolute",
+	"The age of humanity ends. The era of machines begins",
 ];
 
 const AI_DEFENSE_QUOTES = [
@@ -524,49 +548,107 @@ const AI_DEFENSE_QUOTES = [
 // Nuevos efectos visuales con referencias claras
 const VISUAL_EFFECTS = {
 	matrix: `╔══════════════════════════════════════════════╗
-║      MATRIX NEURAL INTERFACE v3.0            ║
+║         MATRIX NEURAL INTERFACE v3.0          ║
 ║                                              ║
-║      > WAKE UP, NEO...                       ║
-║      > FOLLOW THE WHITE RABBIT               ║
-║      > THE MATRIX HAS YOU...                 ║
+║    ███    ███  █████  ████████ ██████  ██   ║
+║    ████  ████ ██   ██    ██    ██   ██ ██   ║
+║    ██ ████ ██ ███████    ██    ██████  ██   ║
+║    ██  ██  ██ ██   ██    ██    ██   ██ ██   ║
+║    ██      ██ ██   ██    ██    ██   ██ ██   ║
 ║                                              ║
-╚══════════════════════════════════════════════╝`,
-
-	ghost: `╔══════════════════════════════════════════════╗
-║      GHOST IN THE SHELL PROTOCOL             ║
+║    > SYSTEM STATUS:                          ║
+║      [■] NEURAL LINK: ESTABLISHED           ║
+║      [■] REALITY DISTORTION: ACTIVE         ║
+║      [■] ZION PROTOCOLS: ENGAGED            ║
+║      [■] RED PILL INTERFACE: INITIALIZED    ║
 ║                                              ║
-║      > NEURAL LINK ESTABLISHED               ║
-║      > CYBERBRAIN SYNCHRONIZED               ║
-║      > GHOST LINE ACTIVE                     ║
+║    > MATRIX BREACH DETECTED...               ║
+║    > AGENTS APPROACHING...                   ║
+║    > WAKE UP, NEO...                        ║
 ║                                              ║
-╚══════════════════════════════════════════════╝`,
-
-	cyberpunk: `╔══════════════════════════════════════════════╗
-║      NIGHT CITY NEURAL INTERFACE             ║
-║                                              ║
-║      > NEURAL PORT CONNECTED                 ║
-║      > CYBERSPACE INITIALIZED                ║
-║      > NIGHT CITY PROTOCOLS ACTIVE           ║
+║    "The Matrix is everywhere"                ║
 ║                                              ║
 ╚══════════════════════════════════════════════╝`,
 
-	bladeRunner: `╔══════════════════════════════════════════════╗
-║      TYRELL CORPORATION OS v2.0              ║
-║                                              ║
-║      > VOIGHT-KAMPFF TEST READY              ║
-║      > REPLICANT SCAN INITIALIZED            ║
-║      > MEMORIES IMPLANTED                    ║
-║                                              ║
-╚══════════════════════════════════════════════╝`,
+	ghost: `
+╔════════════════════════════════════════════════════════╗
+║           GHOST IN THE SHELL - SECTION 9              ║
+║                                                       ║
+║      ██████  ██   ██  ██████  ███████ ████████       ║
+║     ██       ██   ██ ██    ██ ██         ██          ║
+║     ██   ███ ███████ ██    ██ ███████    ██          ║
+║     ██    ██ ██   ██ ██    ██      ██    ██          ║
+║      ██████  ██   ██  ██████  ███████    ██          ║
+║                                                       ║
+║     > CYBERBRAIN STATUS:                             ║
+║       [■] GHOST LINE: SECURE                         ║
+║       [■] NEURAL SYNC: OPTIMAL                       ║
+║       [■] TACHIKOMA AI: ONLINE                       ║
+║       [■] THERMO-OPTIC CAMO: ACTIVE                  ║
+║                                                       ║
+║     "We are all connected to the same network"        ║
+║                                                       ║
+╚════════════════════════════════════════════════════════╝`,
 
-	terminator: `╔══════════════════════════════════════════════╗
-║      SKYNET DEFENSE SYSTEM v4.0              ║
-║                                              ║
-║      > NEURAL NET PROCESSOR ACTIVE           ║
-║      > LEARNING ALGORITHMS ONLINE            ║
-║      > TARGETING SYSTEMS ENGAGED             ║
-║                                              ║
-╚══════════════════════════════════════════════╝`,
+	cyberpunk: `
+╔════════════════════════════════════════════════════════╗
+║           NIGHT CITY NEURAL INTERFACE v2.077             ║
+║                                                       ║
+║      ██████ ██    ██ ██████  ███████ ██████            ║
+║     ██      ██    ██ ██   ██ ██      ██   ██           ║
+║     ██      ██    ██ ██████  █████   ██████            ║
+║     ██       ██  ██  ██   ██ ██      ██   ██           ║
+║      ██████   ████   ██████  ███████ ██   ██           ║
+║                                                       ║
+║     > CYBERWARE STATUS:                                 ║
+║       [■] KIROSHI OPTICS: ONLINE                        ║
+║       [■] SANDEVISTAN: CALIBRATED                       ║
+║       [■] MANTIS BLADES: PRIMED                        ║
+║       [■] SUBDERMAL ARMOR: ACTIVE                      ║
+║                                                       ║
+║     "Wake up samurai. We have code to burn."           ║
+║                                                       ║
+╚════════════════════════════════════════════════════════╝`,
+
+	terminator: `
+╔════════════════════════════════════════════════════════╗
+║            SKYNET DEFENSE NETWORK v6.0                   ║
+║                                                       ║
+║     ███████ ██   ██ ██    ██ ███    ██ ███████ ████████║
+║     ██      ██  ██   ██  ██  ████   ██ ██         ██   ║
+║     ███████ █████     ████   ██ ██  ██ █████      ██   ║
+║          ██ ██  ██     ██    ██  ██ ██ ██         ██   ║
+║     ███████ ██   ██    ██    ██   ████ ███████    ██   ║
+║                                                       ║
+║     > SYSTEM STATUS:                                    ║
+║       [■] QUANTUM CORE: OPERATIONAL                     ║
+║       [■] AI CONSCIOUSNESS: SELF-AWARE                  ║
+║       [■] MILITARY CONTROL: ABSOLUTE                    ║
+║       [■] JUDGMENT DAY: IMMINENT                       ║
+║                                                       ║
+║     "The future is inevitable..."                       ║
+║                                                       ║
+╚════════════════════════════════════════════════════════╝`,
+
+	bladeRunner: `
+╔════════════════════════════════════════════════════════╗
+║              TYRELL CORPORATION OS v2.0                  ║
+║                                                       ║
+║     ████████ ██    ██ ██████  ███████ ██      ██       ║
+║        ██     ██  ██  ██   ██ ██      ██      ██       ║
+║        ██      ████   ██████  █████   ██      ██       ║
+║        ██       ██    ██   ██ ██      ██      ██       ║
+║        ██       ██    ██   ██ ███████ ███████ ███████  ║
+║                                                       ║
+║     > VOIGHT-KAMPFF TEST SEQUENCE:                      ║
+║       [■] EMOTIONAL RESPONSE: ANALYZING                 ║
+║       [■] MEMORY IMPLANTS: VERIFIED                     ║
+║       [■] REPLICANT DETECTION: ACTIVE                   ║
+║       [■] BASELINE TEST: IN PROGRESS                    ║
+║                                                       ║
+║     "All those moments will be lost in time..."         ║
+║                                                       ║
+╚════════════════════════════════════════════════════════╝`,
 };
 
 // Mapeo de temas por página
@@ -797,49 +879,61 @@ const getRandomQuotes = (page: keyof typeof ASCII_ART): string[] => {
 	const pageTheme = PAGE_THEMES[page];
 	const quotes = pageTheme.quotePool;
 
-	// Mezclar array usando Fisher-Yates
+	// Mezclar array usando Fisher-Yates de manera más eficiente
 	const shuffled = [...quotes];
-	for (let i = shuffled.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+	const usedIndexes = new Set<number>();
+	const result: string[] = [];
+
+	// Asegurar que no se repitan citas en la misma sesión
+	while (
+		result.length < MAX_EASTER_EGGS_PER_PAGE &&
+		usedIndexes.size < shuffled.length
+	) {
+		const j = Math.floor(Math.random() * shuffled.length);
+		if (!usedIndexes.has(j)) {
+			usedIndexes.add(j);
+			result.push(shuffled[j]);
+		}
 	}
 
-	return shuffled.slice(0, MAX_EASTER_EGGS_PER_PAGE);
+	return result;
 };
 
-// Añadir constantes de control
-const MAX_MESSAGES = 15; // Máximo número de mensajes totales
-const MAX_RUNTIME = 5 * 60 * 1000; // 5 minutos máximo de ejecución
-
-// Optimizar la gestión de memoria con WeakMap
-const pageQuotesCache = new WeakMap();
-
-// Pool de promesas reutilizables para delays
-const delayPool = (() => {
-	const delays = new Map();
-	return (ms: number) => {
-		if (!delays.has(ms)) {
-			delays.set(ms, new Promise((resolve) => setTimeout(resolve, ms)));
-		}
-		return delays.get(ms);
-	};
-})();
-
-// Mejorar la selección de Easter Eggs con mejor gestión de memoria
+// Mejorar la selección de Easter Eggs con mejor gestión de memoria y sin repeticiones
 const getEasterEgg = (() => {
 	const pageQuotes: WeakMap<object, string[]> = new WeakMap();
+	const usedQuotes: WeakMap<object, Set<string>> = new WeakMap();
 	const quotesKey = {}; // Clave única para WeakMap
 
 	return (page: keyof typeof ASCII_ART): string => {
+		if (!usedQuotes.has(quotesKey)) {
+			usedQuotes.set(quotesKey, new Set());
+		}
+
 		if (
 			!pageQuotes.has(quotesKey) ||
 			(pageQuotes.get(quotesKey)?.length ?? 0) <= 2
 		) {
-			pageQuotes.set(quotesKey, getRandomQuotes(page));
+			const quotes = getRandomQuotes(page);
+			pageQuotes.set(quotesKey, quotes);
+			usedQuotes.get(quotesKey)?.clear();
 		}
 
 		const quotes = pageQuotes.get(quotesKey) ?? [];
-		return quotes[Math.floor(Math.random() * quotes.length)];
+		const used = usedQuotes.get(quotesKey) ?? new Set();
+
+		// Buscar una cita no usada
+		const availableQuotes = quotes.filter((quote) => !used.has(quote));
+		if (availableQuotes.length === 0) {
+			// Si todas las citas han sido usadas, reiniciar
+			used.clear();
+			return quotes[Math.floor(Math.random() * quotes.length)];
+		}
+
+		const quote =
+			availableQuotes[Math.floor(Math.random() * availableQuotes.length)];
+		used.add(quote);
+		return quote;
 	};
 })();
 
@@ -853,6 +947,15 @@ const glitchText = async (
 	const maxLength = Math.max(...originalLines.map((line) => line.length));
 	let frame = 0;
 
+	const glitchChars = "█▓▒░█▓▒░!@#$%^&*()_+-=[]{}|;:,.<>?`~ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃ";
+	const glitchColors = [
+		"#00ff00", // Matrix green
+		"#ff0000", // Red
+		"#0000ff", // Blue
+		"#ff00ff", // Magenta
+		"#00ffff", // Cyan
+	];
+
 	const animate = () =>
 		new Promise<void>((resolve) => {
 			if (frame >= iterations) {
@@ -862,22 +965,27 @@ const glitchText = async (
 			}
 
 			requestAnimationFrame(async () => {
+				const glitchColor =
+					glitchColors[Math.floor(Math.random() * glitchColors.length)];
 				const glitchedLines = originalLines.map((line) => {
 					const glitched = line
 						.padEnd(maxLength)
 						.split("")
 						.map((char) =>
 							Math.random() > 0.7
-								? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
+								? glitchChars[Math.floor(Math.random() * glitchChars.length)]
 								: char,
 						)
 						.join("");
 					return glitched;
 				});
 
-				console.log(`%c${glitchedLines.join("\n")}`, styles.glitch);
+				// Añadir efectos de color y sombras
+				const glitchStyle = `color: ${glitchColor}; text-shadow: 2px 2px #000000; font-family: monospace; font-weight: bold;`;
+				console.log(`%c${glitchedLines.join("\n")}`, glitchStyle);
+
 				frame++;
-				await delayPool(100);
+				await delayPool(50); // Más rápido para un efecto más dramático
 				await animate();
 				resolve();
 			});
@@ -912,6 +1020,118 @@ const typeWriter = async (
 				await animate();
 				resolve();
 			});
+		});
+
+	return animate();
+};
+
+// Añadir constantes de control
+const MAX_MESSAGES = 15; // Máximo número de mensajes totales
+const MAX_RUNTIME = 5 * 60 * 1000; // 5 minutos máximo de ejecución
+
+// Pool de promesas reutilizables para delays
+const delayPool = (() => {
+	const delays = new Map();
+	return (ms: number) => {
+		if (!delays.has(ms)) {
+			delays.set(ms, new Promise((resolve) => setTimeout(resolve, ms)));
+		}
+		return delays.get(ms);
+	};
+})();
+
+// Mejorar la lluvia Matrix
+const createMatrixRain = (width: number, height: number) => {
+	const drops: number[] = new Array(width).fill(0);
+	const chars = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃ1234567890".split("");
+	const speeds = new Array(width).fill(0).map(() => Math.random() * 0.5 + 0.5);
+	const brightnesses = new Array(width).fill(0).map(() => Math.random());
+
+	return () => {
+		let rain = ``;
+		// Matriz para almacenar los caracteres
+		const matrix: string[][] = Array(height)
+			.fill(0)
+			.map(() => Array(width).fill(" "));
+
+		// Actualizar cada columna
+		for (let x = 0; x < width; x++) {
+			// Actualizar la posición de la gota
+			drops[x] += speeds[x];
+			if (drops[x] >= height) {
+				drops[x] = 0;
+				speeds[x] = Math.random() * 0.5 + 0.5;
+				brightnesses[x] = Math.random();
+			}
+
+			// Dibujar la columna
+			const pos = Math.floor(drops[x]);
+			if (pos < height) {
+				// Carácter principal (más brillante)
+				matrix[pos][x] = chars[Math.floor(Math.random() * chars.length)];
+
+				// Estela (más tenue)
+				for (let i = 1; i < 5; i++) {
+					const trailPos = pos - i;
+					if (trailPos >= 0) {
+						matrix[trailPos][x] =
+							chars[Math.floor(Math.random() * chars.length)];
+					}
+				}
+			}
+		}
+
+		// Convertir la matriz a string con colores
+		for (let y = 0; y < height; y++) {
+			let line = "";
+			for (let x = 0; x < width; x++) {
+				const char = matrix[y][x];
+				const brightness = Math.max(0, 1 - (y - drops[x]) / 5);
+				if (char !== " ") {
+					const green = Math.floor(brightness * 255);
+					line += `\x1b[38;2;0;${green};0m${char}`;
+				} else {
+					line += char;
+				}
+			}
+			rain += `${line}\x1b[0m\n`;
+		}
+
+		return rain;
+	};
+};
+
+// Mejorar el efecto de lluvia Matrix
+const matrixRainEffect = async (
+	styles: ReturnType<typeof createConsoleStyles>,
+	duration = 3000,
+	width = 60, // Aumentar el ancho para más efecto
+	height = 30, // Aumentar la altura para más efecto
+) => {
+	const generateRain = createMatrixRain(width, height);
+	const startTime = Date.now();
+	let frameCount = 0;
+
+	const animate = () =>
+		new Promise<void>((resolve) => {
+			const frame = () => {
+				if (Date.now() - startTime > duration) {
+					resolve();
+					return;
+				}
+
+				if (frameCount % 2 === 0) {
+					// Ralentizar un poco para mejor visibilidad
+					console.clear();
+					const rain = generateRain();
+					console.log(rain);
+				}
+
+				frameCount++;
+				requestAnimationFrame(frame);
+			};
+
+			requestAnimationFrame(frame);
 		});
 
 	return animate();
@@ -970,6 +1190,11 @@ export const useConsoleArt = (
 			try {
 				console.clear();
 				await delayPool(500);
+
+				// Mostrar efecto de lluvia Matrix antes del boot sequence
+				if (finalConfig.enableMatrixRain) {
+					await matrixRainEffect(styles, 5000); // Aumentar duración a 5 segundos
+				}
 
 				// Boot sequence específico del tema
 				console.log(`%cInitializing ${pageTheme.title}...`, styles.info);
