@@ -1,20 +1,20 @@
 :root {
-  /* Base colors */
-  --sh-class: #4d9ef6;
-  --sh-identifier: #e4e4e4;
-  --sh-sign: #cdd3de;
-  --sh-property: #3182ce;
-  --sh-entity: #2db1bc;
-  --sh-jsxliterals: #939dfd;
-  --sh-string: #26dabd;
-  --sh-keyword: #ff6b6b;
-  --sh-comment: #6c7a89;
-  --sh-function: #c792ea;
-  --sh-number: #ffb86c;
-  --sh-constant: #f78c6c;
-  --sh-operator: #89ddff;
-  --sh-regex: #f2a365;
-  --sh-boolean: #ff8b92;
+  /* Base colors - aligned with blog theme */
+  --sh-class: #4ADE80;
+  --sh-identifier: #E2E8F0;
+  --sh-sign: #94A3B8;
+  --sh-property: #38BDF8;
+  --sh-entity: #2DD4BF;
+  --sh-jsxliterals: #A78BFA;
+  --sh-string: #F472B6;
+  --sh-keyword: #60A5FA;
+  --sh-comment: #64748B;
+  --sh-function: #C084FC;
+  --sh-number: #F59E0B;
+  --sh-constant: #F97316;
+  --sh-operator: #22D3EE;
+  --sh-regex: #FB923C;
+  --sh-boolean: #818CF8;
 }
 
 /* Base code styles */
@@ -24,6 +24,7 @@ code {
   font-variant-ligatures: contextual;
   tab-size: 2;
   -moz-tab-size: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* Container styles */
@@ -31,6 +32,11 @@ pre {
   margin: 0;
   overflow-x: auto;
   overflow-y: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.8) 0%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
 }
 
 pre > code {
@@ -41,14 +47,16 @@ pre > code {
   padding-right: 1rem;
 }
 
-/* Syntax highlighting */
+/* Syntax highlighting with enhanced contrast */
 code .keyword {
   color: var(--sh-keyword);
   font-weight: 500;
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
 }
 
 code .string {
   color: var(--sh-string);
+  text-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
 }
 
 code .comment {
@@ -59,22 +67,27 @@ code .comment {
 code .class {
   color: var(--sh-class);
   font-weight: 500;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
 }
 
 code .property {
   color: var(--sh-property);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
 }
 
 code .entity {
   color: var(--sh-entity);
+  text-shadow: 0 0 10px rgba(45, 212, 191, 0.3);
 }
 
 code .function {
   color: var(--sh-function);
+  text-shadow: 0 0 10px rgba(192, 132, 252, 0.3);
 }
 
 code .number {
   color: var(--sh-number);
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
 }
 
 code .constant {
@@ -93,6 +106,7 @@ code .regex {
 code .boolean {
   color: var(--sh-boolean);
   font-weight: 500;
+  text-shadow: 0 0 10px rgba(129, 140, 248, 0.3);
 }
 
 /* Special syntax */
@@ -140,18 +154,20 @@ code .italic {
 
 /* Line highlight effect */
 code .line-highlight {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-left: 2px solid var(--sh-keyword);
+  background-color: rgba(74, 222, 128, 0.1);
+  border-left: 2px solid var(--sh-class);
 }
 
 /* Inline code */
 :not(pre) > code {
-  background-color: rgba(255, 255, 255, 0.1);
+  background: rgba(17, 17, 17, 0.8);
   padding: 0.2em 0.4em;
   border-radius: 0.3em;
   font-size: 0.9em;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.2);
   white-space: nowrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* Scrollbar styles */
@@ -165,10 +181,10 @@ pre::-webkit-scrollbar-track {
 }
 
 pre::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(74, 222, 128, 0.2);
   border-radius: 4px;
 }
 
 pre::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(74, 222, 128, 0.3);
 } 
