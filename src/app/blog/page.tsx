@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
 import NewsletterSection from "@/components/newsletter-section";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
 
@@ -16,6 +17,7 @@ const posts = [
 		category: "AI Architecture",
 		tags: ["LLM", "Architecture", "RAG", "Production"],
 		slug: "llm-systems-guide",
+		featured: true,
 		icon: (
 			<svg
 				className="w-6 h-6 text-accent"
@@ -90,116 +92,226 @@ const posts = [
 	},
 ];
 
+const categories = ["All", "AI Architecture", "MLOps", "Knowledge Systems"];
+
 export default function BlogPage() {
 	useConsoleArt("blog");
+	const [selectedCategory, setSelectedCategory] = useState("All");
+	const [searchQuery, setSearchQuery] = useState("");
+
+	const filteredPosts = posts.filter((post) => {
+		const matchesCategory =
+			selectedCategory === "All" || post.category === selectedCategory;
+		const matchesSearch =
+			post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+			post.tags.some((tag) =>
+				tag.toLowerCase().includes(searchQuery.toLowerCase()),
+			);
+		return matchesCategory && matchesSearch;
+	});
 
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen">
-			<section className="py-24">
-				<div className="container">
+			<section className="py-16 sm:py-24">
+				<div className="container px-4 sm:px-6 lg:px-8">
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.6 }}
-						className="max-w-5xl mx-auto"
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						transition={{ duration: 0.8 }}
+						className="max-w-7xl mx-auto"
 					>
+						{/* Section Label */}
+						<motion.div
+							initial={{ opacity: 0, y: -20 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.6 }}
+							className="mb-16"
+						>
+							<span className="inline-block bg-black/80 px-3 py-1.5 text-accent text-xs font-mono tracking-[0.3em] uppercase">
+								Blog & Insights
+							</span>
+						</motion.div>
+
 						{/* Header */}
 						<div className="mb-16">
 							<motion.h1
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.6, delay: 0.2 }}
-								className="text-5xl lg:text-6xl font-display font-light tracking-tight text-white mb-6"
+								transition={{ duration: 0.6, delay: 0.3 }}
+								className="text-4xl sm:text-5xl lg:text-6xl font-display font-light tracking-tight text-white mb-6"
 							>
-								AI Implementation Insights
+								AI Implementation <span className="text-accent">Insights</span>
 							</motion.h1>
 							<motion.div
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.6, delay: 0.3 }}
-								className="text-lg text-gray-400 max-w-3xl"
+								transition={{ duration: 0.6, delay: 0.4 }}
+								className="text-lg text-gray-400 max-w-2xl"
 							>
 								Deep dives into AI architecture, implementation patterns, and
-								practical solutions for enterprise environments. Regular updates
-								on LLMs, RAG systems, and production AI.
+								practical solutions for enterprise environments.
+							</motion.div>
+						</div>
+
+						{/* Search and Filter Section */}
+						<div className="mb-16">
+							<motion.div
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								transition={{ duration: 0.6, delay: 0.5 }}
+								className="flex flex-col sm:flex-row gap-8 items-center bg-[#0F0F0F] rounded-lg p-6"
+							>
+								<div className="flex gap-6 overflow-x-auto w-full sm:w-auto">
+									{categories.map((category) => (
+										<button
+											key={category}
+											type="button"
+											onClick={() => setSelectedCategory(category)}
+											className={`px-3 py-1.5 text-sm font-medium transition-all duration-300 whitespace-nowrap rounded border
+												${
+													selectedCategory === category
+														? "text-accent border-accent bg-accent/5"
+														: "text-gray-400 border-transparent hover:text-gray-300 hover:border-gray-700"
+												}`}
+										>
+											{category}
+										</button>
+									))}
+								</div>
+								<div className="relative w-full sm:w-64">
+									<input
+										type="text"
+										placeholder="Search posts..."
+										value={searchQuery}
+										onChange={(e) => setSearchQuery(e.target.value)}
+										className="w-full px-4 py-2 bg-black/40 rounded border border-white/5 text-white placeholder-gray-500 focus:outline-none focus:border-accent"
+									/>
+									<svg
+										className="absolute right-3 top-2.5 w-5 h-5 text-gray-500"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+									>
+										<title>Search</title>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeWidth={1.5}
+											d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+										/>
+									</svg>
+								</div>
 							</motion.div>
 						</div>
 
 						{/* Posts Grid */}
-						<div className="grid gap-8">
-							{posts.map((post, index) => (
-								<motion.div
-									key={post.title}
-									initial={{ opacity: 0, y: 20 }}
-									animate={{ opacity: 1, y: 0 }}
-									transition={{
-										duration: 0.6,
-										delay: 0.4 + index * 0.1,
-									}}
-								>
-									<Link href={`/blog/${post.slug}`}>
-										<div className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 group">
-											<div className="grid md:grid-cols-4 gap-8">
-												{/* Post Info */}
-												<div className="md:col-span-3">
-													<div className="flex items-center gap-4 mb-4">
-														{post.icon}
-														<span className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20">
-															{post.category}
-														</span>
-													</div>
-													<h2 className="text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300">
-														{post.title}
-													</h2>
-													<p className="text-gray-400 mb-6 group-hover:text-gray-300 transition-colors duration-300">
-														{post.description}
-													</p>
-													<div className="flex flex-wrap gap-2">
-														{post.tags.map((tag) => (
-															<span
-																key={tag}
-																className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20"
-															>
-																{tag}
-															</span>
-														))}
-													</div>
-												</div>
+						<AnimatePresence mode="wait">
+							<motion.div
+								key={selectedCategory + searchQuery}
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: -20 }}
+								transition={{ duration: 0.5 }}
+								className="grid gap-6"
+							>
+								{filteredPosts.map((post, index) => (
+									<PostCard key={post.slug} post={post} index={index} />
+								))}
+							</motion.div>
+						</AnimatePresence>
 
-												{/* Post Metadata */}
-												<div className="flex md:flex-col justify-between md:justify-start items-start gap-4 md:border-l border-accent/20 md:pl-8">
-													<time className="font-mono text-gray-500">
-														{post.date}
-													</time>
-													<div className="flex items-center gap-2 text-gray-500">
-														<svg
-															className="w-4 h-4"
-															fill="none"
-															stroke="currentColor"
-															viewBox="0 0 24 24"
-															aria-hidden="true"
-														>
-															<title>Clock Icon</title>
-															<path
-																strokeLinecap="round"
-																strokeLinejoin="round"
-																strokeWidth={1.5}
-																d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-															/>
-														</svg>
-														<span className="text-sm">{post.readTime}</span>
-													</div>
-												</div>
-											</div>
-										</div>
-									</Link>
-								</motion.div>
-							))}
-						</div>
+						{/* Empty State */}
+						{filteredPosts.length === 0 && (
+							<motion.div
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								className="text-center py-20 bg-[#0F0F0F] rounded-lg"
+							>
+								<div className="text-gray-400 mb-4">No posts found</div>
+								<button
+									onClick={() => {
+										setSelectedCategory("All");
+										setSearchQuery("");
+									}}
+									type="button"
+									className="text-accent hover:text-accent/80"
+								>
+									Clear filters
+								</button>
+							</motion.div>
+						)}
 					</motion.div>
 				</div>
 			</section>
 			<NewsletterSection />
 		</main>
+	);
+}
+
+// Post Card Component
+function PostCard({ post, index }) {
+	return (
+		<motion.div
+			initial={{ opacity: 0, y: 20 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
+			className="group"
+		>
+			<Link href={`/blog/${post.slug}`}>
+				<article className="relative bg-[#0F0F0F] rounded-lg transition-all duration-300 group-hover:bg-[#141414]">
+					<div className="p-8">
+						<div className="grid md:grid-cols-[1fr_auto] gap-8">
+							<div>
+								<div className="flex items-center gap-4 mb-6">
+									<div className="p-2 bg-black/40 rounded">{post.icon}</div>
+									<span className="px-2.5 py-1 text-xs font-medium text-accent bg-black/40 rounded font-mono">
+										{post.category}
+									</span>
+								</div>
+								<h2 className="text-xl sm:text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300">
+									{post.title}
+								</h2>
+								<p className="text-gray-400 mb-6 group-hover:text-gray-300 transition-colors duration-300">
+									{post.description}
+								</p>
+								<div className="flex flex-wrap gap-2">
+									{post.tags.map((tag) => (
+										<span
+											key={tag}
+											className="px-2 py-0.5 text-xs font-medium bg-black/40 text-accent/80 rounded font-mono"
+										>
+											{tag}
+										</span>
+									))}
+								</div>
+							</div>
+							<div className="flex md:flex-col justify-between md:justify-start items-start gap-4 md:border-l border-white/5 md:pl-8">
+								<time className="font-mono text-gray-500">{post.date}</time>
+								<div className="flex items-center gap-2 text-gray-500">
+									<svg
+										className="w-4 h-4"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+									>
+										<title>Read time</title>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeWidth={1.5}
+											d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+										/>
+									</svg>
+									<span className="text-sm">{post.readTime}</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</article>
+			</Link>
+		</motion.div>
 	);
 }

@@ -87,7 +87,7 @@ export default function FeaturedPosts() {
 			<div className="container relative">
 				<div className="flex flex-col items-start space-y-4 mb-16">
 					<span className="text-accent font-mono text-sm tracking-widest uppercase px-2 py-1 rounded-md bg-accent/10">
-						Knowledge Sharing
+						Blog & Insights
 					</span>
 					<h2 className="text-4xl lg:text-5xl font-display text-white font-light">
 						Latest Insights
