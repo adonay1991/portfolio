@@ -219,7 +219,6 @@ export default function ExpertisePage() {
 				style={{ y: backgroundY }}
 			>
 				<div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent" />
-				<div className="absolute inset-0 bg-[url('/grid.svg')] bg-repeat opacity-10" />
 			</motion.div>
 
 			<section className="py-24 relative">
