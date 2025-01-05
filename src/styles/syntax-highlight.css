@@ -1,0 +1,174 @@
+:root {
+  /* Base colors */
+  --sh-class: #4d9ef6;
+  --sh-identifier: #e4e4e4;
+  --sh-sign: #cdd3de;
+  --sh-property: #3182ce;
+  --sh-entity: #2db1bc;
+  --sh-jsxliterals: #939dfd;
+  --sh-string: #26dabd;
+  --sh-keyword: #ff6b6b;
+  --sh-comment: #6c7a89;
+  --sh-function: #c792ea;
+  --sh-number: #ffb86c;
+  --sh-constant: #f78c6c;
+  --sh-operator: #89ddff;
+  --sh-regex: #f2a365;
+  --sh-boolean: #ff8b92;
+}
+
+/* Base code styles */
+code {
+  color: var(--sh-identifier);
+  font-feature-settings: "calt" 1;
+  font-variant-ligatures: contextual;
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+/* Container styles */
+pre {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+pre > code {
+  display: inline-block;
+  min-width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-right: 1rem;
+}
+
+/* Syntax highlighting */
+code .keyword {
+  color: var(--sh-keyword);
+  font-weight: 500;
+}
+
+code .string {
+  color: var(--sh-string);
+}
+
+code .comment {
+  color: var(--sh-comment);
+  font-style: italic;
+}
+
+code .class {
+  color: var(--sh-class);
+  font-weight: 500;
+}
+
+code .property {
+  color: var(--sh-property);
+}
+
+code .entity {
+  color: var(--sh-entity);
+}
+
+code .function {
+  color: var(--sh-function);
+}
+
+code .number {
+  color: var(--sh-number);
+}
+
+code .constant {
+  color: var(--sh-constant);
+  font-weight: 500;
+}
+
+code .operator {
+  color: var(--sh-operator);
+}
+
+code .regex {
+  color: var(--sh-regex);
+}
+
+code .boolean {
+  color: var(--sh-boolean);
+  font-weight: 500;
+}
+
+/* Special syntax */
+code .punctuation {
+  color: var(--sh-sign);
+}
+
+code .parameter {
+  color: var(--sh-identifier);
+  font-style: italic;
+}
+
+code .doctype {
+  color: var(--sh-comment);
+  font-style: italic;
+}
+
+/* Language-specific highlights */
+code .language-typescript .type {
+  color: var(--sh-class);
+  font-style: italic;
+}
+
+code .language-jsx .tag {
+  color: var(--sh-keyword);
+}
+
+code .language-jsx .attr-name {
+  color: var(--sh-property);
+}
+
+code .language-jsx .attr-value {
+  color: var(--sh-string);
+}
+
+/* Enhanced readability */
+code .important,
+code .bold {
+  font-weight: 600;
+}
+
+code .italic {
+  font-style: italic;
+}
+
+/* Line highlight effect */
+code .line-highlight {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 2px solid var(--sh-keyword);
+}
+
+/* Inline code */
+:not(pre) > code {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+/* Scrollbar styles */
+pre::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+} 
