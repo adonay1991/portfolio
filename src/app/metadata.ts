@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://petruarakiss.com"),
+	robots: {
+		index: false,
+		follow: false,
+		nocache: true,
+		googleBot: {
+			index: false,
+			follow: false,
+			noimageindex: true,
+		},
+	},
 	title: "Petru Arakiss | AI & Software Engineering Leader",
 	description:
 		"18+ years of expertise in AI systems, multi-agent architectures, and advanced RAG implementations. Building intelligent systems at the intersection of AI and enterprise software.",
