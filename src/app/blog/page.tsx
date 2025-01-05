@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import NewsletterSection from "@/components/newsletter-section";
+import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 const posts = [
 	{
@@ -90,6 +91,8 @@ const posts = [
 ];
 
 export default function BlogPage() {
+	useConsoleArt("blog");
+
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen">
 			<section className="py-24">

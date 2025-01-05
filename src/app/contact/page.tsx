@@ -47,6 +47,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import ContentSection from "@/components/content-section";
 import { useState } from "react";
 import Link from "next/link";
+import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 type ServiceOption = {
 	value: "consulting" | "development" | "training" | "other";
@@ -142,6 +143,8 @@ export default function ContactPage() {
 			acceptsNDA: false,
 		},
 	});
+
+	useConsoleArt("contact");
 
 	const [currentStep, setCurrentStep] = React.useState<FormStep>("service");
 	const showExtras = currentStep === "review";
