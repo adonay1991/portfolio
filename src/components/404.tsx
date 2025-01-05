@@ -79,7 +79,7 @@ export function RandomAIMessage() {
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.6, delay: 0.4 }}
-				className="text-2xl md:text-4xl font-display font-light text-white mb-6"
+				className="text-2xl md:text-3xl font-display font-light text-white/90 mb-4"
 			>
 				{message.title}
 			</motion.h1>
@@ -89,10 +89,12 @@ export function RandomAIMessage() {
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, delay: 0.6 }}
-					className="text-lg md:text-xl text-white/90 font-light leading-relaxed"
+					className="text-base md:text-lg text-white/70 font-light leading-relaxed"
 				>
 					{message.message}{" "}
-					<span className="text-accent font-medium">{message.easter_egg}</span>
+					<span className="text-accent/80 font-medium">
+						{message.easter_egg}
+					</span>
 				</motion.p>
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
@@ -101,13 +103,13 @@ export function RandomAIMessage() {
 					className="relative"
 				>
 					<motion.p
-						animate={{ opacity: [0.5, 1, 0.5] }}
+						animate={{ opacity: [0.4, 0.7, 0.4] }}
 						transition={{
-							duration: 2,
-							repeat: Infinity,
+							duration: 3,
+							repeat: Number.POSITIVE_INFINITY,
 							ease: "easeInOut",
 						}}
-						className="text-sm text-accent/90 font-mono tracking-wide"
+						className="text-sm text-accent/70 font-mono tracking-wide"
 					>
 						Wave your cursor to interact with the quantum particles
 					</motion.p>
