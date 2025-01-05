@@ -221,7 +221,7 @@ export const useConsoleArt = (page: keyof typeof ASCII_ART) => {
 			}
 
 			// Estado del sistema
-			console.log("%c" + systemStatus(), CONSOLE_STYLES.info);
+			console.log(`%c${systemStatus()}`, CONSOLE_STYLES.info);
 			await new Promise((resolve) => setTimeout(resolve, 500));
 
 			// ASCII Art con efecto glitch
@@ -244,7 +244,7 @@ export const useConsoleArt = (page: keyof typeof ASCII_ART) => {
 			// Matrix effect y easter eggs periódicos
 			const interval = setInterval(async () => {
 				// Estado del sistema actualizado
-				console.log("%c" + systemStatus(), CONSOLE_STYLES.info);
+				console.log(`%c${systemStatus()}`, CONSOLE_STYLES.info);
 
 				if (Math.random() > 0.7) {
 					await glitchText(createMatrixRain());
