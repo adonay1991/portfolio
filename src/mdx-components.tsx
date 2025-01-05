@@ -4,6 +4,7 @@ import type { MDXComponents } from "mdx/types";
 export function useMDXComponents(components: MDXComponents): MDXComponents {
 	return {
 		...components,
+		h1: () => null,
 		code: ({ children, className }) => {
 			const language = className?.replace("language-", "");
 			return (
