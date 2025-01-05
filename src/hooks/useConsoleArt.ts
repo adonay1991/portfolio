@@ -140,82 +140,114 @@ const typeWriter = async (
 ) => {
 	let i = 0;
 	const chars = text.split("");
+	const fullText = [];
 
 	while (i < chars.length) {
 		await new Promise((resolve) => setTimeout(resolve, speed));
-		console.log(`%c${chars.slice(0, i + 1).join("")}`, CONSOLE_STYLES[style]);
-		console.clear();
+		fullText.push(chars[i]);
+		console.log(`%c${fullText.join("")}`, CONSOLE_STYLES[style]);
 		i++;
 	}
-	console.log(`%c${text}`, CONSOLE_STYLES[style]);
 };
 
 // Efecto glitch para texto
 const glitchText = async (text: string, iterations = 5) => {
-	for (let i = 0; i < iterations; i++) {
-		const glitched = text
-			.split("")
-			.map((char) =>
-				Math.random() > 0.7
-					? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
-					: char,
-			)
-			.join("");
+	const originalLines = text.split("\n");
+	const maxLength = Math.max(...originalLines.map((line) => line.length));
 
-		console.clear();
-		console.log(`%c${glitched}`, CONSOLE_STYLES.glitch);
+	for (let i = 0; i < iterations; i++) {
+		const glitchedLines = originalLines.map((line) => {
+			const glitched = line
+				.padEnd(maxLength)
+				.split("")
+				.map((char) =>
+					Math.random() > 0.7
+						? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
+						: char,
+				)
+				.join("");
+			return glitched;
+		});
+
+		console.log(`%c${glitchedLines.join("\n")}`, CONSOLE_STYLES.glitch);
 		await new Promise((resolve) => setTimeout(resolve, 100));
 	}
-	console.clear();
 	console.log(`%c${text}`, CONSOLE_STYLES.ascii);
 };
 
-// Efecto Matrix rain
+// Efecto Matrix rain mejorado
 const createMatrixRain = () => {
+	const chars = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃ1234567890";
 	return Array(3)
 		.fill(0)
 		.map(() =>
 			Array(32)
 				.fill(0)
-				.map(() => Math.random().toString(36).charAt(2))
+				.map(() => chars[Math.floor(Math.random() * chars.length)])
 				.join(""),
 		)
 		.join("\n");
 };
 
+// Mensaje de estado del sistema
+const systemStatus = () => {
+	const status = [
+		`Memory: ${Math.floor(Math.random() * 100)}% optimized`,
+		`Neural Load: ${Math.floor(Math.random() * 100)}%`,
+		`Quantum Coherence: ${(Math.random() * 100).toFixed(2)}%`,
+		`Reality Distortion: ${Math.floor(Math.random() * 100)}%`,
+	];
+	return status.join(" | ");
+};
+
 export const useConsoleArt = (page: keyof typeof ASCII_ART) => {
 	useEffect(() => {
 		const initializeConsole = async () => {
+			// Limpieza inicial suave
 			console.clear();
+			await new Promise((resolve) => setTimeout(resolve, 500));
 
-			// Boot sequence
+			// Mensaje inicial
+			console.log("%cInitializing Neural Interface...", CONSOLE_STYLES.info);
+			await new Promise((resolve) => setTimeout(resolve, 1000));
+
+			// Boot sequence con mejor espaciado
 			for (const sequence of BOOT_SEQUENCE) {
-				await new Promise((resolve) => setTimeout(resolve, sequence.delay));
 				console.log(
 					`%c${sequence.text}`,
 					CONSOLE_STYLES[sequence.style as keyof typeof CONSOLE_STYLES],
 				);
+				await new Promise((resolve) => setTimeout(resolve, sequence.delay));
 			}
 
-			// Glitch effect en el ASCII art
+			// Estado del sistema
+			console.log("%c" + systemStatus(), CONSOLE_STYLES.info);
+			await new Promise((resolve) => setTimeout(resolve, 500));
+
+			// ASCII Art con efecto glitch
 			await glitchText(ASCII_ART[page]);
+			await new Promise((resolve) => setTimeout(resolve, 300));
 
 			// Mensaje de bienvenida con efecto de tipeo
 			await typeWriter(
 				`Neural Interface ${page.charAt(0).toUpperCase() + page.slice(1)} Module Activated`,
 				"title",
+				100, // Velocidad más lenta para mejor legibilidad
 			);
 
-			// Easter egg con efecto glitch
+			// Easter egg con efecto glitch más suave
 			const randomEasterEgg =
 				EASTER_EGGS[page][Math.floor(Math.random() * EASTER_EGGS[page].length)];
+			await new Promise((resolve) => setTimeout(resolve, 500));
 			await glitchText(randomEasterEgg);
 
-			// Matrix effect cada 30 segundos con variaciones
-			const interval = setInterval(() => {
+			// Matrix effect y easter eggs periódicos
+			const interval = setInterval(async () => {
+				// Estado del sistema actualizado
+				console.log("%c" + systemStatus(), CONSOLE_STYLES.info);
+
 				if (Math.random() > 0.7) {
-					// 30% de las veces, hacer un efecto glitch
-					glitchText(createMatrixRain());
+					await glitchText(createMatrixRain());
 				} else {
 					console.log(`%c${createMatrixRain()}`, CONSOLE_STYLES.matrix);
 				}
@@ -224,9 +256,11 @@ export const useConsoleArt = (page: keyof typeof ASCII_ART) => {
 					EASTER_EGGS[page][
 						Math.floor(Math.random() * EASTER_EGGS[page].length)
 					];
+
+				await new Promise((resolve) => setTimeout(resolve, 300));
+
 				if (Math.random() > 0.5) {
-					// 50% de las veces, usar efecto de tipeo
-					typeWriter(newEasterEgg, "subtitle");
+					await typeWriter(newEasterEgg, "subtitle", 70);
 				} else {
 					console.log(`%c${newEasterEgg}`, CONSOLE_STYLES.subtitle);
 				}
