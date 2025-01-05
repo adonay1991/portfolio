@@ -1,6 +1,5 @@
 import { useEffect, useRef, useMemo } from "react";
 
-// Tipos para mejor portabilidad
 export type ConsoleTheme = {
 	primary: string;
 	secondary: string;
@@ -23,12 +22,11 @@ export type ConsoleConfig = {
 	enableGlitch?: boolean;
 	enableTypeWriter?: boolean;
 	enableMatrixRain?: boolean;
-	// Nuevos controles de duración
 	duration?: {
-		maxMessages?: number; // Número máximo de mensajes (por defecto 15)
-		maxRuntime?: number; // Tiempo máximo en milisegundos (por defecto 5 minutos)
-		stopAfterBoot?: boolean; // Parar después de la secuencia de inicio
-		showFinalMessage?: boolean; // Mostrar mensaje de finalización
+		maxMessages?: number;
+		maxRuntime?: number;
+		stopAfterBoot?: boolean;
+		showFinalMessage?: boolean;
 	};
 };
 
@@ -1191,8 +1189,8 @@ export const useConsoleArt = (
 				console.clear();
 				await delayPool(500);
 
-				// Mostrar efecto de lluvia Matrix antes del boot sequence
-				if (finalConfig.enableMatrixRain) {
+				// Mostrar efecto de lluvia Matrix solo si estamos en la página matrix y está habilitado
+				if (finalConfig.enableMatrixRain && page === "home") {
 					await matrixRainEffect(styles, 5000); // Aumentar duración a 5 segundos
 				}
 
