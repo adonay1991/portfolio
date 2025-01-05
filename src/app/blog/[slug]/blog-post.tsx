@@ -3,9 +3,10 @@
 import type { MDXContent } from "mdx/types";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReadingProgress } from "./reading-progress";
-import NewsletterSection from "@/components/newsletter-section";
+import BlogNewsletterSection from "@/components/blog-newsletter-section";
 import Link from "next/link";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft, Clock, Share2 } from "lucide-react";
+import { useState, useEffect } from "react";
 
 interface FrontMatter {
 	title: string;
@@ -22,6 +23,18 @@ interface BlogPostProps {
 }
 
 function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
+	const [isShareVisible, setIsShareVisible] = useState(false);
+
+	useEffect(() => {
+		const handleScroll = () => {
+			const scrollPosition = window.scrollY;
+			setIsShareVisible(scrollPosition > 200);
+		};
+
+		window.addEventListener("scroll", handleScroll);
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
+
 	return (
 		<header className="relative">
 			{/* Navigation and Category */}
@@ -97,6 +110,28 @@ function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
 					))}
 				</motion.div>
 			</div>
+
+			{/* Floating Share Button */}
+			<motion.button
+				initial={{ opacity: 0, scale: 0.8 }}
+				animate={{
+					opacity: isShareVisible ? 1 : 0,
+					scale: isShareVisible ? 1 : 0.8,
+					y: isShareVisible ? 0 : 20,
+				}}
+				className="fixed right-8 top-24 bg-accent/10 hover:bg-accent/20 border border-accent/20 hover:border-accent/30 rounded-full p-3 transition-all duration-300 z-50"
+				onClick={() => {
+					if (navigator.share) {
+						navigator.share({
+							title: frontmatter.title,
+							text: frontmatter.description,
+							url: window.location.href,
+						});
+					}
+				}}
+			>
+				<Share2 className="w-5 h-5 text-accent" />
+			</motion.button>
 		</header>
 	);
 }
@@ -104,16 +139,41 @@ function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
 export function BlogPost({ content, frontmatter }: BlogPostProps) {
 	const { scrollY } = useScroll();
 	const backgroundY = useTransform(scrollY, [0, 1000], [0, 200]);
+	const [readingTime, setReadingTime] = useState(0);
+	const [hasReachedNewsletter, setHasReachedNewsletter] = useState(false);
+
+	useEffect(() => {
+		// Estimate total reading time
+		const text = document.querySelector(".mdx-content")?.textContent || "";
+		const wordsPerMinute = 200;
+		const words = text.trim().split(/\s+/).length;
+		setReadingTime(Math.ceil(words / wordsPerMinute));
+	}, []);
+
+	useEffect(() => {
+		const newsletterSection = document.querySelector(".newsletter-section");
+		if (!newsletterSection) return;
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting && !hasReachedNewsletter) {
+					setHasReachedNewsletter(true);
+				}
+			},
+			{ threshold: 0.5 },
+		);
+
+		observer.observe(newsletterSection);
+		return () => observer.disconnect();
+	}, [hasReachedNewsletter]);
 
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen relative">
-			{/* Dynamic Background */}
-			<motion.div
-				className="fixed inset-0 opacity-30 pointer-events-none"
-				style={{ y: backgroundY }}
-			>
-				<div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent" />
-			</motion.div>
+			{/* Static Gradient Background */}
+			<div className="fixed inset-0 pointer-events-none">
+				<div className="absolute inset-0 bg-gradient-to-b from-accent/[0.02] via-transparent to-transparent" />
+				<div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-accent/[0.03] via-transparent to-transparent opacity-70" />
+			</div>
 
 			{/* Reading Progress */}
 			<ReadingProgress />
@@ -125,25 +185,38 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
 						<div className="max-w-4xl mx-auto">
 							<BlogHeader frontmatter={frontmatter} />
 
-							{/* MDX Content */}
+							{/* MDX Content with enhanced backdrop blur */}
 							<motion.div
 								initial={{ opacity: 0 }}
 								animate={{ opacity: 1 }}
 								transition={{ duration: 0.8, delay: 0.5 }}
-								className="mdx-content relative mt-16"
+								className="mdx-content relative mt-16 prose prose-invert prose-lg prose-accent max-w-none
+									prose-headings:font-display prose-headings:font-light
+									prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-8
+									prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-6
+									prose-p:text-gray-300 prose-p:leading-relaxed
+									prose-a:text-accent prose-a:no-underline hover:prose-a:text-accent-light
+									prose-strong:text-white prose-strong:font-medium
+									prose-code:text-accent-light prose-code:bg-accent/5 prose-code:px-1 prose-code:rounded
+									prose-pre:bg-[#0F0F0F] prose-pre:border prose-pre:border-accent/10
+									prose-img:rounded-lg prose-img:shadow-xl
+									prose-blockquote:border-l-accent prose-blockquote:bg-accent/5 prose-blockquote:py-1
+									prose-li:marker:text-accent-light"
 							>
 								{content}
 							</motion.div>
 
-							{/* Newsletter Section */}
+							{/* Newsletter Section with enhanced visibility when reached */}
 							<motion.div
 								initial={{ opacity: 0, y: 20 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								viewport={{ once: true }}
+								animate={{
+									opacity: hasReachedNewsletter ? 1 : 0,
+									y: hasReachedNewsletter ? 0 : 20,
+								}}
 								transition={{ duration: 0.6 }}
-								className="mt-24"
+								className="newsletter-section mt-24 transform"
 							>
-								<NewsletterSection />
+								<BlogNewsletterSection />
 							</motion.div>
 						</div>
 					</div>
