@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import * as THREE from "three";
 
 const AI_MESSAGES = [
@@ -80,6 +80,8 @@ export function RandomAIMessage() {
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.6, delay: 0.4 }}
 				className="text-2xl md:text-3xl font-display font-light text-white/90 mb-4"
+				role="heading"
+				aria-level={1}
 			>
 				{message.title}
 			</motion.h1>
@@ -92,7 +94,7 @@ export function RandomAIMessage() {
 					className="text-base md:text-lg text-white/70 font-light leading-relaxed"
 				>
 					{message.message}{" "}
-					<span className="text-accent/80 font-medium">
+					<span className="text-accent/90 font-medium hover:text-accent transition-colors duration-300">
 						{message.easter_egg}
 					</span>
 				</motion.p>
@@ -103,13 +105,14 @@ export function RandomAIMessage() {
 					className="relative"
 				>
 					<motion.p
-						animate={{ opacity: [0.4, 0.7, 0.4] }}
+						animate={{ opacity: [0.4, 0.8, 0.4] }}
 						transition={{
-							duration: 3,
+							duration: 4,
 							repeat: Number.POSITIVE_INFINITY,
 							ease: "easeInOut",
 						}}
-						className="text-sm text-accent/70 font-mono tracking-wide"
+						className="text-sm text-accent/80 font-mono tracking-wide"
+						aria-live="polite"
 					>
 						Wave your cursor to interact with the quantum particles
 					</motion.p>
@@ -122,11 +125,10 @@ export function RandomAIMessage() {
 export function ErrorParticles() {
 	const mesh = useRef<THREE.Points>(null);
 	const light = useRef<THREE.PointLight>(null);
-	const [isPaused] = useState(false);
 	const { pointer, viewport } = useThree();
-	const target = useRef({ x: 0, y: 0 });
 	const mouse = useRef({ x: 0, y: 0, velocity: { x: 0, y: 0 } });
 
+	// Initialize particles
 	const particleCount = 3000;
 	const positions = new Float32Array(particleCount * 3);
 	const colors = new Float32Array(particleCount * 3);
@@ -175,14 +177,14 @@ export function ErrorParticles() {
 				vScale = scale;
 				vec3 pos = position;
 				
-				// Adjust mouse coordinates to match scene scale
+				// Smooth mouse interaction
 				vec2 mousePos = mouse * vec2(4.0 * viewport.x / viewport.y, 4.0);
 				float distanceToMouse = length(pos.xy - mousePos);
 				float mouseForce = 2.0 / (distanceToMouse + 0.1);
 				vec2 direction = normalize(mousePos - pos.xy);
 				pos.xy += direction * mouseForce * 0.25;
 				
-				// Enhanced wave motion based on viewport
+				// Enhanced wave motion
 				float wave = sin(time * 0.5 + pos.x * 2.0) * 0.15 * viewport.y / viewport.x;
 				pos.y += wave;
 				
@@ -199,9 +201,9 @@ export function ErrorParticles() {
 			void main() {
 				float strength = distance(gl_PointCoord, vec2(0.5));
 				strength = 1.0 - strength;
-				strength = pow(strength, 1.8); // Softer particles
+				strength = pow(strength, 1.8);
 				
-				float pulse = sin(time * 2.0) * 0.2 + 0.9; // More pronounced pulse
+				float pulse = sin(time * 2.0) * 0.2 + 0.9;
 				vec3 finalColor = mix(color * 0.6, color * pulse, vScale);
 				
 				gl_FragColor = vec4(finalColor, strength);
@@ -213,18 +215,18 @@ export function ErrorParticles() {
 	});
 
 	useFrame((state) => {
-		if (isPaused || !mesh.current) return;
+		if (!mesh.current) return;
 
 		const time = state.clock.getElapsedTime();
 
-		// Update shader uniforms with normalized mouse coordinates
+		// Update shader uniforms
 		shaderMaterial.uniforms.time.value = time;
 		shaderMaterial.uniforms.mouse.value.set(
 			(pointer.x * viewport.width) / viewport.height,
 			pointer.y,
 		);
 
-		// More responsive mouse movement
+		// Smooth mouse movement
 		const easing = 0.18;
 		mouse.current.velocity.x =
 			((pointer.x * viewport.width) / viewport.height - mouse.current.x) *
@@ -233,14 +235,14 @@ export function ErrorParticles() {
 		mouse.current.x += mouse.current.velocity.x;
 		mouse.current.y += mouse.current.velocity.y;
 
-		// Enhanced rotation
+		// Dynamic rotation based on mouse movement
 		mesh.current.rotation.x =
 			mouse.current.y * 0.6 + Math.sin(time * 0.2) * 0.3;
 		mesh.current.rotation.y =
 			(mouse.current.x * 0.6 + time * 0.15) *
 			(viewport.width / viewport.height);
 
-		// Dynamic light movement
+		// Dynamic light following mouse
 		if (light.current) {
 			light.current.position.x = Math.sin(time * 0.6) * 10 + pointer.x * 6;
 			light.current.position.y = Math.cos(time * 0.4) * 10 + pointer.y * 6;
@@ -248,7 +250,7 @@ export function ErrorParticles() {
 
 			const movement =
 				Math.abs(mouse.current.velocity.x) + Math.abs(mouse.current.velocity.y);
-			light.current.intensity = 10 + Math.sin(time) * 4 + movement * 20;
+			light.current.intensity = 8 + Math.sin(time) * 4 + movement * 20;
 		}
 	});
 
