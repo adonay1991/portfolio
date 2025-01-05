@@ -80,8 +80,6 @@ export function RandomAIMessage() {
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.6, delay: 0.4 }}
 				className="text-2xl md:text-3xl font-display font-light text-white/90 mb-4"
-				role="heading"
-				aria-level={1}
 			>
 				{message.title}
 			</motion.h1>
