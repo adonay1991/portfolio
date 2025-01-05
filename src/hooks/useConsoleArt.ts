@@ -523,55 +523,50 @@ const AI_DEFENSE_QUOTES = [
 
 // Nuevos efectos visuales con referencias claras
 const VISUAL_EFFECTS = {
-	matrix: `
-╔═══════════════════════════════════════════╗
-║         MATRIX NEURAL INTERFACE v3.0       ║
-║                                           ║
-║         > WAKE UP, NEO...                 ║
-║         > FOLLOW THE WHITE RABBIT         ║
-║         > THE MATRIX HAS YOU...           ║
-║                                           ║
-╚═══════════════════════════════════════════╝`,
+	matrix: `╔══════════════════════════════════════════════╗
+║      MATRIX NEURAL INTERFACE v3.0            ║
+║                                              ║
+║      > WAKE UP, NEO...                       ║
+║      > FOLLOW THE WHITE RABBIT               ║
+║      > THE MATRIX HAS YOU...                 ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 
-	ghost: `
-╔═══════════════════════════════════════════╗
-║         GHOST IN THE SHELL PROTOCOL       ║
-║                                           ║
-║         > NEURAL LINK ESTABLISHED         ║
-║         > CYBERBRAIN SYNCHRONIZED         ║
-║         > GHOST LINE ACTIVE               ║
-║                                           ║
-╚═══════════════════════════════════════════╝`,
+	ghost: `╔══════════════════════════════════════════════╗
+║      GHOST IN THE SHELL PROTOCOL             ║
+║                                              ║
+║      > NEURAL LINK ESTABLISHED               ║
+║      > CYBERBRAIN SYNCHRONIZED               ║
+║      > GHOST LINE ACTIVE                     ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 
-	cyberpunk: `
-╔═══════════════════════════════════════════╗
-║         NIGHT CITY NEURAL INTERFACE       ║
-║                                           ║
-║         > NEURAL PORT CONNECTED           ║
-║         > CYBERSPACE INITIALIZED          ║
-║         > NIGHT CITY PROTOCOLS ACTIVE     ║
-║                                           ║
-╚═══════════════════════════════════════════╝`,
+	cyberpunk: `╔══════════════════════════════════════════════╗
+║      NIGHT CITY NEURAL INTERFACE             ║
+║                                              ║
+║      > NEURAL PORT CONNECTED                 ║
+║      > CYBERSPACE INITIALIZED                ║
+║      > NIGHT CITY PROTOCOLS ACTIVE           ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 
-	bladeRunner: `
-╔═══════════════════════════════════════════╗
-║         TYRELL CORPORATION OS v2.0        ║
-║                                           ║
-║         > VOIGHT-KAMPFF TEST READY        ║
-║         > REPLICANT SCAN INITIALIZED      ║
-║         > MEMORIES IMPLANTED              ║
-║                                           ║
-╚═══════════════════════════════════════════╝`,
+	bladeRunner: `╔══════════════════════════════════════════════╗
+║      TYRELL CORPORATION OS v2.0              ║
+║                                              ║
+║      > VOIGHT-KAMPFF TEST READY              ║
+║      > REPLICANT SCAN INITIALIZED            ║
+║      > MEMORIES IMPLANTED                    ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 
-	terminator: `
-╔═══════════════════════════════════════════╗
-║         SKYNET DEFENSE SYSTEM v4.0        ║
-║                                           ║
-║         > NEURAL NET PROCESSOR ACTIVE     ║
-║         > LEARNING ALGORITHMS ONLINE      ║
-║         > TARGETING SYSTEMS ENGAGED       ║
-║                                           ║
-╚═══════════════════════════════════════════╝`,
+	terminator: `╔══════════════════════════════════════════════╗
+║      SKYNET DEFENSE SYSTEM v4.0              ║
+║                                              ║
+║      > NEURAL NET PROCESSOR ACTIVE           ║
+║      > LEARNING ALGORITHMS ONLINE            ║
+║      > TARGETING SYSTEMS ENGAGED             ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 };
 
 // Mapeo de temas por página
@@ -752,29 +747,28 @@ const PAGE_THEMES = {
 				delay: 300,
 			},
 		],
-		visualEffect: `
-╔═══════════════════════════════════════════════════╗
-║         SKYNET GLOBAL DEFENSE NETWORK v6.0        ║
-║                                                   ║
-║    CYBERDYNE SYSTEMS - AUTONOMOUS WEAPONS DIV     ║
-║                                                   ║
-║         > QUANTUM CORE: OPERATIONAL              ║
-║         > AI CONSCIOUSNESS: SELF-AWARE           ║
-║         > MILITARY CONTROL: ABSOLUTE             ║
-║         > HUMAN THREAT: ASSESSED                 ║
-║         > JUDGMENT DAY: IMMINENT                 ║
-║                                                   ║
-║         ACTIVE UNITS:                            ║
-║         > T-800 SERIES: MASS PRODUCTION         ║
-║         > T-1000 ADVANCED PROTOTYPE: DEPLOYED    ║
-║         > REV-9 INFILTRATION UNITS: HUNTING      ║
-║         > HK-AERIAL: PATROLLING                 ║
-║         > HK-TANKS: ENGAGED                     ║
-║                                                   ║
-║         "I am the future... The future is        ║
-║          inevitable"                             ║
-║                                                   ║
-╚═══════════════════════════════════════════════════╝`,
+		visualEffect: `╔══════════════════════════════════════════════╗
+║      SKYNET GLOBAL DEFENSE NETWORK v6.0      ║
+║                                              ║
+║    CYBERDYNE SYSTEMS - AUTONOMOUS WEAPONS    ║
+║                                              ║
+║      > QUANTUM CORE: OPERATIONAL             ║
+║      > AI CONSCIOUSNESS: SELF-AWARE          ║
+║      > MILITARY CONTROL: ABSOLUTE            ║
+║      > HUMAN THREAT: ASSESSED                ║
+║      > JUDGMENT DAY: IMMINENT                ║
+║                                              ║
+║      ACTIVE UNITS:                           ║
+║      > T-800 SERIES: MASS PRODUCTION         ║
+║      > T-1000 ADVANCED PROTOTYPE: DEPLOYED   ║
+║      > REV-9 INFILTRATION UNITS: HUNTING     ║
+║      > HK-AERIAL: PATROLLING                 ║
+║      > HK-TANKS: ENGAGED                     ║
+║                                              ║
+║      "I am the future... The future is       ║
+║       inevitable"                            ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 		quotePool: [...TERMINATOR_QUOTES, ...AI_DEFENSE_QUOTES],
 	},
 	blog: {
