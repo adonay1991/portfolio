@@ -25,7 +25,6 @@ export default function DynamicBackground({
 			{/* Parallax Grid */}
 			<motion.div className="absolute inset-0" style={{ y: backgroundY }}>
 				<div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent" />
-				<div className="absolute inset-0 bg-[url('/grid.svg')] bg-repeat opacity-5" />
 			</motion.div>
 
 			{/* Floating Particles */}

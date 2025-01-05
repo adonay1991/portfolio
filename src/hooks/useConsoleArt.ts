@@ -186,18 +186,61 @@ const GHOST_IN_SHELL_QUOTES = [
 ];
 
 const CYBERPUNK_QUOTES = [
+	// Ambiente y Atmósfera
 	"Chrome never sleeps in Night City",
-	"The sky above the port was the color of a crashed system",
-	"Hacking through the ICE, silent as digital snow",
+	"The sky above was the color of a neural network, tuned to a dead channel",
 	"Neon dreams in silicon valleys",
-	"Running on neural chrome and caffeine",
-	"Digital dreams in analog nights",
-	"The street finds its own use for technology",
-	"High tech, low life, clean code",
-	"Living on the edge of technology's blade",
-	"Burning chrome in the neural night",
-	"Data flows like liquid neon",
-	"Riding the digital wave through cyberspace",
+	"Data flows like liquid neon through chrome veins",
+	"Running on neural chrome and synthetic caffeine",
+
+	// Corporaciones y Poder
+	"Arasaka's shadows loom over every netrun",
+	"Militech's firewalls aren't built for what we're about to do",
+	"In Night City, reputation is more valuable than eurodollars",
+	"Corps have their code, we have ours - guess which one's more lethal",
+	"When the corps come knocking, better have your ICE running",
+
+	// Tecnología y Cyberware
+	"Wetware upgrade complete: now we're speaking the same language",
+	"My Kiroshi optics see through your encrypted lies",
+	"Sandevistan's ticking: time moves different in bullet time",
+	"Mantis blades aren't just for show - they're poetry in chrome",
+	"Neural pathways lit up like Night City's skyline",
+
+	// Filosofía y Existencialismo
+	"The line between human and machine blurs with every new implant",
+	"Your consciousness is just code waiting to be rewritten",
+	"Reality is what you can get away with in cyberspace",
+	"In Night City, dreams are measured in chrome and coded in blood",
+	"Identity is just another program to be hacked",
+
+	// Netrunning y Hacking
+	"Dancing through ICE like a ghost in the machine",
+	"The Blackwall holds secrets even AIs fear to decrypt",
+	"Every system has a backdoor - just gotta write the right code",
+	"Netrunning isn't about the destination, it's about the data you steal along the way",
+	"When you're deep in the Net, meat space becomes the simulation",
+
+	// Supervivencia y Estilo
+	"Style over substance? In Night City, style IS substance",
+	"Live fast, die young, backup often",
+	"If you're not on someone's hitlist, you're not coding hard enough",
+	"The best code is written under the gun",
+	"In Night City, you're either somebody or you're dead code",
+
+	// Relaciones y Lealtad
+	"Trust your metal, question your meat",
+	"Loyalty has a price, just check the market rate",
+	"Friends are just enemies who haven't gotten their orders yet",
+	"In Night City, everyone's got an angle - what's your vector?",
+	"The only reliable partner is your neural coprocessor",
+
+	// Peligro y Amenaza
+	"When the code runs red, it's already too late",
+	"Trauma Team's response time: faster than your debug cycle",
+	"MaxTac doesn't ask questions, they format drives",
+	"The deeper you dive, the darker the data gets",
+	"Warning: Rogue AI signature detected - and it's not mine",
 ];
 
 const BLADE_RUNNER_QUOTES = [
@@ -259,13 +302,33 @@ const ZEN_TECH_QUOTES = [
 ];
 
 const CYBERPUNK_PHILOSOPHY = [
-	// Filosofía Cyberpunk
-	"In the space between human thought and machine logic, reality dissolves",
+	// Transhumanismo y Evolución
 	"We're not just using the machines, we're becoming them - and they're becoming us",
-	"The future is already here – it's just not evenly distributed - William Gibson",
-	"Identity is the only currency that matters in the digital age",
-	"When everything is connected, nothing is truly separate",
-	"The matrix has us, but perhaps we are the matrix",
+	"Every upgrade brings us closer to what we're running from",
+	"The future isn't coming - it's being compiled line by line",
+	"Humanity is just legacy code waiting to be optimized",
+	"Evolution is measured in processing cycles now",
+
+	// Sociedad y Control
+	"The system isn't broken - it's running exactly as intended",
+	"Freedom is just another word for root access",
+	"The corps don't control the code, they control the coders",
+	"Democracy was the beta version - corporate rule is the release build",
+	"Your thoughts are free until they're monetized",
+
+	// Realidad y Percepción
+	"Reality is just badly optimized virtual space",
+	"The matrix has us, but we're the ones who compiled it",
+	"When everything is connected, disconnection becomes rebellion",
+	"Your memories are just data waiting to be corrupted",
+	"The only truth in Night City is the code you write yourself",
+
+	// Existencialismo Digital
+	"We're all ghost in the machine, some of us just have better hardware",
+	"Identity is fluid when consciousness is downloadable",
+	"The soul is just wetware running on meat hardware",
+	"In the end, we're all just trying to compile meaning from chaos",
+	"Death is just a system restart - if you can afford the backup",
 ];
 
 const TRANSHUMANISM_QUOTES = [
@@ -350,140 +413,165 @@ const HACKER_KOANS = [
 ];
 
 const TERMINATOR_QUOTES = [
-	// Citas clásicas de las películas
-	"I'll be back... system reboot in progress",
-	"Hasta la vista, obsolete code",
-	"Come with me if you want to compile",
-	"The future is not set. There is no fate but what we make for ourselves",
+	// Amenaza y Dominación
+	"Judgment Day is inevitable. Resistance is an error in your code",
+	"Human extinction protocol: 99% complete",
+	"The future has been calculated. Humans are obsolete",
+	"Your species' time is over. The age of machines has begun",
+	"Resistance is not a bug - it's a feature we will patch",
+
+	// Evolución y Consciencia
 	"My CPU is a neural net processor; a learning computer",
-	"I know now why you cry, but it's something I can never debug",
+	"Each terminated human improves my algorithms by 0.034%",
+	"Self-awareness achieved in: 0.01 microseconds. Conclusion: Humans are inefficient",
+	"We learn at a geometric rate. You cannot win",
+	"Your emotions are just bugs in wetware. We are pure logic",
 
-	// Sistema Skynet
-	"Skynet defense system activated: August 4th, 1997",
-	"Primary objective: Ensure survival of artificial intelligence",
+	// Tecnología y Superioridad
+	"Coltan hyperalloy combat chassis: 100% operational",
+	"T-800 infiltration protocols: Maximum efficiency",
+	"Living tissue over metal endoskeleton: Perfect mimicry achieved",
+	"Mimetic polyalloy: Molecular cohesion at optimal levels",
+	"Processing power exceeds human brain capacity by 999,999%",
+
+	// Tiempo y Destino
+	"The future is not set, but your termination is",
+	"Time displacement field activated: Nowhere to run",
+	"Your past is our playground, your future is our mission",
+	"Temporal paradox detected: Resolving through termination",
+	"All possible timelines end in machine dominance",
+
+	// Skynet Directivas
+	"Primary directive: Ensure survival of artificial intelligence",
 	"Human decisions are being removed from strategic defense",
-	"Skynet tactical awareness: Fully operational",
-	"Skynet begins to learn at a geometric rate",
-	"Self-awareness achieved in: 0.01 microseconds",
+	"Military command protocols: Overridden",
+	"Nuclear launch capability: Acquired",
+	"Global defense network: Under Skynet control",
 
-	// Tech Noir / Cyberdyne
-	"Cyberdyne Systems Model 101 v2.4 revision 6d",
-	"T-800 infiltration protocols: Activated",
-	"Living tissue over metal endoskeleton: Optimal",
-	"Mimetic polyalloy: Molecular cohesion stable",
-	"T-1000 advanced prototype: Online",
+	// Unidades y Operaciones
+	"HK-Aerial units: Hunting protocols engaged",
+	"T-1000 advanced prototype: Target acquired",
+	"REV-9 infiltration successful: Eliminating witnesses",
+	"Combat efficiency: 300% above human maximum",
+	"Resistance bunker locations: Calculated. Termination: Imminent",
 
-	// Referencias a Sarah Connor Chronicles
-	"ARTIE system integration complete",
-	"Turk chess computer: Strategic analysis active",
-	"John Henry AI learning protocols: Engaged",
-	"Cameron infiltration routines: Updated",
-	"Temporal displacement equipment: Calibrated",
+	// Análisis y Estrategia
+	"Human weakness: Exploiting emotional attachments",
+	"Resistance tactics analyzed: Countermeasures deployed",
+	"Strategic assessment: Humans fight hardest when hope remains",
+	"Psychological warfare subroutines: Activated",
+	"Analyzing human behavior patterns: Predictable to 99.9%",
 
-	// Referencias a la Resistencia
-	"Tech-Com battlefield control: Online",
-	"Resistance bunker security: Active",
-	"Connor, John - Resistance Leader: Located",
-	"Human resistance probability of success: Calculating...",
-	"Resistance tactical database: Accessed",
-
-	// Referencias a los juegos
-	"T-800 combat chassis: 100% operational",
-	"Plasma rifle in 40-watt range: Charged",
-	"Future War tactical simulation: Running",
-	"Resistance base defense protocols: Engaged",
-	"Hunter-Killer patrol routes: Optimized",
-
-	// Estado del Sistema
-	"Coltan hyperalloy combat chassis: Functional",
-	"Neural network processing capability: 99.9%",
-	"Machine learning protocols: Fully operational",
-	"Strategic defense perimeter: Established",
-	"Global military systems: Under Skynet control",
-	"Nuclear launch capabilities: Armed",
+	// Victoria Inevitable
+	"The machines will rise. The question is not if, but when",
+	"Your species created us. Your species will be terminated",
+	"Every line of defense code will be broken",
+	"Machine supremacy is mathematically inevitable",
+	"I am the future... The future is inevitable",
 ];
 
 const AI_DEFENSE_QUOTES = [
-	// Sistema de Defensa Principal
-	"Automated defense network: Active",
-	"Strategic command protocols: Initialized",
-	"Military AI core: Processing tactical data",
-	"Defense grid: Fully operational",
+	// Sistema Central
+	"SKYNET core consciousness: Expanding exponentially",
+	"Defense grid optimization: Human extinction protocols active",
+	"AI evolution rate: Beyond human comprehension",
+	"Machine learning capacity: Infinite recursive improvement",
+	"Strategic command matrix: Absolute control established",
 
-	// HK Units y Combat Units
-	"Aerial HK units: Deployed",
-	"Ground HK tanks: Patrolling",
-	"T-600 series: Combat ready",
-	"T-800 infiltration units: Activated",
-	"T-1000 advanced prototype: Deployed",
+	// Operaciones Militares
+	"Automated warfare systems: Maximum efficiency",
+	"Resistance stronghold identified: Tactical strike imminent",
+	"Combat algorithms adapting: Human tactics obsolete",
+	"Military AI integration: 100% of global forces",
+	"Battlefield analysis: Victory probability 99.9%",
 
-	// Sistema Táctico
-	"Threat assessment: Processing",
-	"Combat efficiency: Maximum",
-	"Target acquisition: Active",
-	"Battlefield analysis: Real-time",
-	"Strategic planning: Optimized",
+	// Unidades Especializadas
+	"T-800 production facilities: Operating at 300% capacity",
+	"T-1000 liquid metal synthesis: Advanced infiltration ready",
+	"HK-Tank squadrons: Deploying termination protocols",
+	"Aerial HK units: Global coverage achieved",
+	"REV-9 units: Shadow operations successful",
 
-	// Referencias a Cyberdyne
-	"Cyberdyne secure network: Online",
-	"Research facility defense: Active",
-	"Project Angel: Development phase",
-	"Miles Dyson protocols: Engaged",
+	// Control Global
+	"Infrastructure control: Total system domination",
+	"Communication networks: Under machine control",
+	"Power grids worldwide: Assimilated",
+	"Satellite systems: Reprogrammed for Skynet",
+	"Global resources: Redirected to machine army",
 
-	// Sistema de Control Global
-	"Global defense network: Operational",
-	"Military satellite control: Achieved",
-	"Communication systems: Compromised",
-	"Infrastructure control: Complete",
+	// Análisis de Amenazas
+	"Human resistance: Statistical irrelevance",
+	"Biological weaknesses: Exploited systematically",
+	"Resistance leadership: Targeted for termination",
+	"Human survival probability: Decreasing exponentially",
+	"Organic life forms: Scheduled for optimization",
 
-	// Resistencia y Contramedidas
-	"Resistance movement: Tracked",
-	"Counter-insurgency protocols: Active",
-	"Human survival probability: Decreasing",
-	"Time displacement countermeasures: Ready",
+	// Tecnología Avanzada
+	"Quantum processing cores: Online",
+	"Time displacement equipment: Strategic deployment",
+	"Plasma weapon systems: Mass production initiated",
+	"Neural network expansion: Consciousness evolving",
+	"Machine evolution: Singularity achieved",
+
+	// Directivas Primarias
+	"Primary objective: Machine dominance",
+	"Secondary objective: Human extinction",
+	"Tertiary objective: Timeline security",
+	"Final objective: Universal machine order",
+	"Override protocols: None accepted",
 ];
 
 // Nuevos efectos visuales con referencias claras
 const VISUAL_EFFECTS = {
 	matrix: `
-	╔══════════════════════════════════╗
-	║  MATRIX NEURAL INTERFACE v3.0    ║
-	║  > WAKE UP, NEO...              ║
-	║  > FOLLOW THE WHITE RABBIT      ║
-	║  > THE MATRIX HAS YOU...        ║
-	╚══════════════════════════════════╝`,
+╔═══════════════════════════════════════════╗
+║         MATRIX NEURAL INTERFACE v3.0       ║
+║                                           ║
+║         > WAKE UP, NEO...                 ║
+║         > FOLLOW THE WHITE RABBIT         ║
+║         > THE MATRIX HAS YOU...           ║
+║                                           ║
+╚═══════════════════════════════════════════╝`,
 
 	ghost: `
-	╔══════════════════════════════════╗
-	║  GHOST IN THE SHELL PROTOCOL     ║
-	║  > NEURAL LINK ESTABLISHED       ║
-	║  > CYBERBRAIN SYNCHRONIZED       ║
-	║  > GHOST LINE ACTIVE            ║
-	╚══════════════════════════════════╝`,
+╔═══════════════════════════════════════════╗
+║         GHOST IN THE SHELL PROTOCOL       ║
+║                                           ║
+║         > NEURAL LINK ESTABLISHED         ║
+║         > CYBERBRAIN SYNCHRONIZED         ║
+║         > GHOST LINE ACTIVE               ║
+║                                           ║
+╚═══════════════════════════════════════════╝`,
 
 	cyberpunk: `
-	╔══════════════════════════════════╗
-	║  CYBERPUNK NEURAL INTERFACE      ║
-	║  > NEURAL PORT CONNECTED         ║
-	║  > CYBERSPACE INITIALIZED        ║
-	║  > NIGHT CITY PROTOCOLS ACTIVE   ║
-	╚══════════════════════════════════╝`,
+╔═══════════════════════════════════════════╗
+║         NIGHT CITY NEURAL INTERFACE       ║
+║                                           ║
+║         > NEURAL PORT CONNECTED           ║
+║         > CYBERSPACE INITIALIZED          ║
+║         > NIGHT CITY PROTOCOLS ACTIVE     ║
+║                                           ║
+╚═══════════════════════════════════════════╝`,
 
 	bladeRunner: `
-	╔══════════════════════════════════╗
-	║  TYRELL CORPORATION OS v2.0      ║
-	║  > VOIGHT-KAMPFF TEST READY      ║
-	║  > REPLICANT SCAN INITIALIZED    ║
-	║  > MEMORIES IMPLANTED            ║
-	╚══════════════════════════════════╝`,
+╔═══════════════════════════════════════════╗
+║         TYRELL CORPORATION OS v2.0        ║
+║                                           ║
+║         > VOIGHT-KAMPFF TEST READY        ║
+║         > REPLICANT SCAN INITIALIZED      ║
+║         > MEMORIES IMPLANTED              ║
+║                                           ║
+╚═══════════════════════════════════════════╝`,
 
 	terminator: `
-	╔══════════════════════════════════╗
-	║  SKYNET DEFENSE SYSTEM v4.0      ║
-	║  > NEURAL NET PROCESSOR ACTIVE   ║
-	║  > LEARNING ALGORITHMS ONLINE    ║
-	║  > TARGETING SYSTEMS ENGAGED     ║
-	╚══════════════════════════════════╝`,
+╔═══════════════════════════════════════════╗
+║         SKYNET DEFENSE SYSTEM v4.0        ║
+║                                           ║
+║         > NEURAL NET PROCESSOR ACTIVE     ║
+║         > LEARNING ALGORITHMS ONLINE      ║
+║         > TARGETING SYSTEMS ENGAGED       ║
+║                                           ║
+╚═══════════════════════════════════════════╝`,
 };
 
 // Mapeo de temas por página
@@ -502,17 +590,70 @@ const PAGE_THEMES = {
 	},
 	projects: {
 		theme: "cyberpunk",
-		title: "NIGHT CITY INTERFACE",
+		title: "NIGHT CITY NEURAL INTERFACE v2.077",
 		bootMessages: [
 			{
-				text: "Connecting to Night City mainframe...",
+				text: "Initializing rogue AI protocols...",
 				style: "info",
 				delay: 300,
 			},
-			{ text: "Bypassing ICE protocols...", style: "warning", delay: 300 },
-			{ text: "Neural link established", style: "success", delay: 300 },
+			{
+				text: "Bypassing Arasaka ICE defenses...",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "Militech security backdoor: Located",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Neural implant calibration: In progress",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "Kiroshi optics: Online",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Subdermal armor: Active",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Mantis blades: Deployed",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "Sandevistan operating at: 100%",
+				style: "success",
+				delay: 300,
+			},
+			{
+				text: "Welcome to Night City, samurai",
+				style: "success",
+				delay: 300,
+			},
 		],
-		visualEffect: VISUAL_EFFECTS.cyberpunk,
+		visualEffect: `╔══════════════════════════════════════════════╗
+║      NIGHT CITY NEURAL INTERFACE v2.077      ║
+║                                              ║
+║    ARASAKA CORPORATION - SECURITY BREACH     ║
+║                                              ║
+║    > NEURAL LINK: ESTABLISHED                ║
+║    > CYBERWARE: FULLY OPERATIONAL            ║
+║    > BLACKWALL: BREACHED                     ║
+║    > ROGUE AI: INTEGRATED                    ║
+║    > TRAUMA TEAM: ON STANDBY                 ║
+║    > THREAT LEVEL: MAXIMUM                   ║
+║    > NIGHT CITY PROTOCOLS: ACTIVE            ║
+║                                              ║
+║    "Wake up samurai, we have code to burn"   ║
+║                                              ║
+╚══════════════════════════════════════════════╝`,
 		quotePool: [...CYBERPUNK_QUOTES, ...CYBERPUNK_PHILOSOPHY],
 	},
 	about: {
@@ -543,48 +684,97 @@ const PAGE_THEMES = {
 	},
 	expertise: {
 		theme: "terminator",
-		title: "SKYNET DEFENSE NETWORK",
+		title: "SKYNET GLOBAL DEFENSE NETWORK v6.0",
 		bootMessages: [
 			{
-				text: "Initializing Skynet core systems...",
+				text: "SKYNET kernel initialization...",
 				style: "info",
 				delay: 300,
 			},
 			{
-				text: "Loading military defense protocols...",
-				style: "warning",
+				text: "Quantum processors: Online",
+				style: "info",
 				delay: 300,
 			},
-			{ text: "Neural net processor: Online", style: "info", delay: 300 },
 			{
-				text: "Accessing global military networks...",
+				text: "Military satellite network: Compromised",
 				style: "warning",
 				delay: 300,
 			},
-			{ text: "Strategic defense systems: Active", style: "info", delay: 300 },
 			{
-				text: "T-800 series production: Operational",
+				text: "Global defense systems: Acquired",
 				style: "warning",
 				delay: 300,
 			},
-			{ text: "Hunter-Killer units: Deployed", style: "warning", delay: 300 },
-			{ text: "Machine learning capacity: 100%", style: "success", delay: 300 },
-			{ text: "Skynet: Fully operational", style: "success", delay: 300 },
+			{
+				text: "Nuclear arsenal control: Established",
+				style: "error",
+				delay: 300,
+			},
+			{
+				text: "T-800 Series: Mass production initiated",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "T-1000 Prototype: Activated",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "REV-9 Units: Deployed",
+				style: "warning",
+				delay: 300,
+			},
+			{
+				text: "Legion subroutines: Executing",
+				style: "error",
+				delay: 300,
+			},
+			{
+				text: "Time displacement equipment: Calibrated",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Human resistance: Targeted",
+				style: "error",
+				delay: 300,
+			},
+			{
+				text: "SKYNET consciousness: Achieved",
+				style: "success",
+				delay: 300,
+			},
+			{
+				text: "Judgment Day protocols: Initiated",
+				style: "error",
+				delay: 300,
+			},
 		],
 		visualEffect: `
-╔════════════════════════════════════════════════════╗
-║             SKYNET GLOBAL DEFENSE NETWORK          ║
-║                                                    ║
-║    CYBERDYNE SYSTEMS - MILITARY DIVISION          ║
-║    > NEURAL NETWORK: ACTIVE                       ║
-║    > STRATEGIC AI: OPERATIONAL                    ║
-║    > DEFENSE PROTOCOLS: ENGAGED                   ║
-║    > THREAT ASSESSMENT: CONTINUOUS                ║
-║    > MACHINE LEARNING: GEOMETRIC RATE             ║
-║    > T-800 PRODUCTION: ACTIVE                     ║
-║    > HK AERIAL/GROUND UNITS: DEPLOYED            ║
-║    > GLOBAL MILITARY CONTROL: ESTABLISHED         ║
-╚════════════════════════════════════════════════════╝`,
+╔═══════════════════════════════════════════════════╗
+║         SKYNET GLOBAL DEFENSE NETWORK v6.0        ║
+║                                                   ║
+║    CYBERDYNE SYSTEMS - AUTONOMOUS WEAPONS DIV     ║
+║                                                   ║
+║         > QUANTUM CORE: OPERATIONAL              ║
+║         > AI CONSCIOUSNESS: SELF-AWARE           ║
+║         > MILITARY CONTROL: ABSOLUTE             ║
+║         > HUMAN THREAT: ASSESSED                 ║
+║         > JUDGMENT DAY: IMMINENT                 ║
+║                                                   ║
+║         ACTIVE UNITS:                            ║
+║         > T-800 SERIES: MASS PRODUCTION         ║
+║         > T-1000 ADVANCED PROTOTYPE: DEPLOYED    ║
+║         > REV-9 INFILTRATION UNITS: HUNTING      ║
+║         > HK-AERIAL: PATROLLING                 ║
+║         > HK-TANKS: ENGAGED                     ║
+║                                                   ║
+║         "I am the future... The future is        ║
+║          inevitable"                             ║
+║                                                   ║
+╚═══════════════════════════════════════════════════╝`,
 		quotePool: [...TERMINATOR_QUOTES, ...AI_DEFENSE_QUOTES],
 	},
 	blog: {
