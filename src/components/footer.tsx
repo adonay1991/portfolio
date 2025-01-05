@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 
 export default function Footer() {
 	return (
-		<footer className="bg-[#0A0A0A] py-24 relative">
-			<div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+		<footer className="relative py-24">
+			<div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50" />
 			<div className="container relative">
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 					<div className="space-y-6">
@@ -14,7 +14,7 @@ export default function Footer() {
 							</span>
 							<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
 						</Link>
-						<p className="text-gray-400 text-sm font-light max-w-xs">
+						<p className="text-gray-400 text-sm font-light max-w-xs leading-relaxed">
 							Bridging enterprise systems with advanced AI architectures.
 							Specialized in multi-agent systems and RAG solutions since 2015.
 						</p>
@@ -71,18 +71,18 @@ export default function Footer() {
 
 					<div className="space-y-6">
 						<h3 className="text-white font-display text-lg">AI Insights</h3>
-						<p className="text-gray-400 text-sm font-light">
+						<p className="text-gray-400 text-sm font-light leading-relaxed">
 							Exploring the intersection of enterprise systems and AI
 							innovation. From RAG architectures to multi-agent systems,
 							discover practical insights for your AI journey.
 						</p>
 						<Link
 							href="/blog"
-							className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
+							className="group inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
 						>
 							<span className="text-sm">Read Latest Articles</span>
 							<svg
-								className="w-4 h-4"
+								className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
@@ -100,7 +100,7 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<div className="mt-16 pt-8 border-t border-gray-800">
+				<div className="mt-16 pt-8 border-t border-white/10">
 					<div className="flex flex-col md:flex-row justify-between items-center gap-4">
 						<p className="text-gray-400 text-sm">
 							© {new Date().getFullYear()} Petru Arakiss. All rights reserved.
@@ -108,15 +108,17 @@ export default function Footer() {
 						<div className="flex items-center gap-6">
 							<Link
 								href="/privacy"
-								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm"
+								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative"
 							>
-								Privacy Policy
+								<span>Privacy Policy</span>
+								<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
 							</Link>
 							<Link
 								href="/terms"
-								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm"
+								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative"
 							>
-								Terms of Service
+								<span>Terms of Service</span>
+								<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
 							</Link>
 						</div>
 					</div>
