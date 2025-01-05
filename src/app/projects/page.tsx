@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import DynamicBackground from "@/components/ui/dynamic-background";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 const projects = [
 	{
@@ -204,6 +205,7 @@ const projects = [
 export default function ProjectsPage() {
 	const { scrollY } = useScroll();
 	const backgroundY = useTransform(scrollY, [0, 1000], [0, 200]);
+	useConsoleArt("projects");
 
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">

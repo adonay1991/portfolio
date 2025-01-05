@@ -9,9 +9,11 @@ import FeaturedPosts from "@/components/featured-posts";
 import NewsletterSection from "@/components/newsletter-section";
 import CTASection from "@/components/cta-section";
 import ScrollToTop from "@/components/scroll-to-top";
+import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 export default function Home() {
 	const containerRef = useRef<HTMLDivElement>(null);
+	useConsoleArt("home");
 
 	return (
 		<main ref={containerRef}>

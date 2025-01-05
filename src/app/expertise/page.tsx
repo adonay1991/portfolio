@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import MetricCard from "@/components/ui/metric-card";
 import CapabilityList from "@/components/ui/capability-list";
+import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 const expertiseAreas = [
 	{
@@ -208,6 +209,7 @@ const expertiseAreas = [
 export default function ExpertisePage() {
 	const { scrollY } = useScroll();
 	const backgroundY = useTransform(scrollY, [0, 1000], [0, 200]);
+	useConsoleArt("expertise");
 
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">
