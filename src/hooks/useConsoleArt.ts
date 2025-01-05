@@ -23,6 +23,13 @@ export type ConsoleConfig = {
 	enableGlitch?: boolean;
 	enableTypeWriter?: boolean;
 	enableMatrixRain?: boolean;
+	// Nuevos controles de duración
+	duration?: {
+		maxMessages?: number; // Número máximo de mensajes (por defecto 15)
+		maxRuntime?: number; // Tiempo máximo en milisegundos (por defecto 5 minutos)
+		stopAfterBoot?: boolean; // Parar después de la secuencia de inicio
+		showFinalMessage?: boolean; // Mostrar mensaje de finalización
+	};
 };
 
 // Theme por defecto
@@ -355,44 +362,69 @@ const TERMINATOR_QUOTES = [
 	"My CPU is a neural net processor; a learning computer",
 ];
 
-// Nuevos efectos visuales
+// Nuevos efectos visuales con referencias claras
 const VISUAL_EFFECTS = {
 	matrix: `
-░█▀▄░█▀█░▀█▀░█▀█░░░█▀▄░█▀█░▀█▀░█▀█
-░█░█░█▀█░░█░░█▀█░░░█░█░█▀█░░█░░█▀█
-░▀▀░░▀░▀░░▀░░▀░▀░░░▀▀░░▀░▀░▀▀▀░▀░▀`,
+	╔══════════════════════════════════╗
+	║  MATRIX NEURAL INTERFACE v3.0    ║
+	║  > WAKE UP, NEO...              ║
+	║  > FOLLOW THE WHITE RABBIT      ║
+	║  > THE MATRIX HAS YOU...        ║
+	╚══════════════════════════════════╝`,
+
 	ghost: `
-╔══╗╔═══╗╔╗─╔╗╔═══╗╔═══╗╔════╗
-║╔╗║║╔═╗║║║─║║║╔═╗║║╔═╗║║╔╗╔╗║
-║╚╝║║║─║║║║─║║║║─║║║╚══╗╚╝║║╚╝
-║╔╗║║║─║║║║─║║║╚═╝║╚══╗║──║║──
-║║║║║╚═╝║║╚═╝║║╔═╗║║╚═╝║──║║──
-╚╝╚╝╚═══╝╚═══╝╚╝─╚╝╚═══╝──╚╝──`,
+	╔══════════════════════════════════╗
+	║  GHOST IN THE SHELL PROTOCOL     ║
+	║  > NEURAL LINK ESTABLISHED       ║
+	║  > CYBERBRAIN SYNCHRONIZED       ║
+	║  > GHOST LINE ACTIVE            ║
+	╚══════════════════════════════════╝`,
+
 	cyberpunk: `
-┌─┐┬ ┬┌┐ ┌─┐┬─┐┌─┐┬ ┬┌┐┌┬┌─
-│  └┬┘├┴┐├┤ ├┬┘├─┘│ ││││├┴┐
-└─┘ ┴ └─┘└─┘┴└─┴  └─┘┘└┘┴ ┴`,
+	╔══════════════════════════════════╗
+	║  CYBERPUNK NEURAL INTERFACE      ║
+	║  > NEURAL PORT CONNECTED         ║
+	║  > CYBERSPACE INITIALIZED        ║
+	║  > NIGHT CITY PROTOCOLS ACTIVE   ║
+	╚══════════════════════════════════╝`,
+
 	bladeRunner: `
-╔══╗╔═══╗╔═══╗╔╗───╔══╗╔═══╗╔═══╗╔════╗╔══╗╔═══╗╔╗─╔╗
-║╔╗║║╔═╗║║╔═╗║║║───║╔╗║║╔═╗║║╔═╗║║╔╗╔╗║║╔╗║║╔═╗║║║─║║
-║╚╝║║║─║║║║─║║║║───║╚╝║║║─║║║║─║║╚╝║║╚╝║╚╝║║║─║║║║─║║
-║╔╗║║║─║║║║─║║║║─╔╗║╔╗║║║─║║║║─║║──║║──║╔╗║║║─║║║║─║║
-║║║║║╚═╝║║╚═╝║║╚═╝║║║║║║╚═╝║║╚═╝║──║║──║║║║║╚═╝║║╚═╝║
-╚╝╚╝╚═══╝╚═══╝╚═══╝╚╝╚╝╚═══╝╚═══╝──╚╝──╚╝╚╝╚═══╝╚═══╝`,
+	╔══════════════════════════════════╗
+	║  TYRELL CORPORATION OS v2.0      ║
+	║  > VOIGHT-KAMPFF TEST READY      ║
+	║  > REPLICANT SCAN INITIALIZED    ║
+	║  > MEMORIES IMPLANTED            ║
+	╚══════════════════════════════════╝`,
+
+	terminator: `
+	╔══════════════════════════════════╗
+	║  SKYNET DEFENSE SYSTEM v4.0      ║
+	║  > NEURAL NET PROCESSOR ACTIVE   ║
+	║  > LEARNING ALGORITHMS ONLINE    ║
+	║  > TARGETING SYSTEMS ENGAGED     ║
+	╚══════════════════════════════════╝`,
 };
 
-// Función para mostrar efectos visuales aleatorios
+// Función para mostrar efectos visuales aleatorios con mejor control
 const showRandomVisualEffect = async (
 	styles: ReturnType<typeof createConsoleStyles>,
 ) => {
-	const effects = Object.values(VISUAL_EFFECTS);
-	const effect = effects[Math.floor(Math.random() * effects.length)];
+	const effects = Object.entries(VISUAL_EFFECTS);
+	const [name, effect] = effects[Math.floor(Math.random() * effects.length)];
 
-	// Efecto glitch antes de mostrar el arte ASCII
-	await glitchText(effect, styles, 3);
+	// Mensaje de transición
+	console.log(`%cInitializing ${name.toUpperCase()} interface...`, styles.info);
+	await new Promise((resolve) => setTimeout(resolve, 300));
 
-	// Mostrar el arte ASCII final
+	// Efecto glitch suave
+	await glitchText(effect, styles, 2);
+
+	// Mostrar el arte ASCII final con estilo apropiado
 	console.log(`%c${effect}`, styles.ascii);
+
+	// Mensaje de confirmación
+	await new Promise((resolve) => setTimeout(resolve, 300));
+	console.log(`%c${name.toUpperCase()} interface activated`, styles.success);
 };
 
 // Función para obtener citas aleatorias mezcladas
@@ -589,12 +621,18 @@ const systemStatus = () => {
 	return status.join(" | ");
 };
 
+// Añadir constantes de control
+const MAX_MESSAGES = 15; // Máximo número de mensajes totales
+const MAX_RUNTIME = 5 * 60 * 1000; // 5 minutos máximo de ejecución
+
 export const useConsoleArt = (
 	page: keyof typeof ASCII_ART,
 	config: ConsoleConfig = {},
 ) => {
 	const isInitializedRef = useRef(false);
 	const cleanupRef = useRef<(() => void) | null>(null);
+	const messageCountRef = useRef(0);
+	const startTimeRef = useRef(0);
 
 	// Memoize config to prevent unnecessary re-renders
 	const finalConfig = useMemo(
@@ -606,6 +644,12 @@ export const useConsoleArt = (
 			enableGlitch: config.enableGlitch ?? true,
 			enableTypeWriter: config.enableTypeWriter ?? true,
 			enableMatrixRain: config.enableMatrixRain ?? true,
+			duration: {
+				maxMessages: config.duration?.maxMessages ?? MAX_MESSAGES,
+				maxRuntime: config.duration?.maxRuntime ?? MAX_RUNTIME,
+				stopAfterBoot: config.duration?.stopAfterBoot ?? false,
+				showFinalMessage: config.duration?.showFinalMessage ?? true,
+			},
 		}),
 		[
 			config.theme,
@@ -615,6 +659,10 @@ export const useConsoleArt = (
 			config.enableGlitch,
 			config.enableTypeWriter,
 			config.enableMatrixRain,
+			config.duration?.maxMessages,
+			config.duration?.maxRuntime,
+			config.duration?.stopAfterBoot,
+			config.duration?.showFinalMessage,
 		],
 	);
 
@@ -630,6 +678,8 @@ export const useConsoleArt = (
 		}
 
 		isInitializedRef.current = true;
+		startTimeRef.current = Date.now();
+		messageCountRef.current = 0;
 
 		const initializeConsole = async () => {
 			console.clear();
@@ -668,6 +718,17 @@ export const useConsoleArt = (
 				);
 			}
 
+			// Si está configurado para parar después del boot, terminamos aquí
+			if (finalConfig.duration.stopAfterBoot) {
+				if (finalConfig.duration.showFinalMessage) {
+					console.log(
+						`%cNeural Interface Boot Sequence Completed`,
+						styles.info,
+					);
+				}
+				return;
+			}
+
 			// Mostrar un Easter egg inicial después de un breve retraso
 			await new Promise((resolve) => setTimeout(resolve, 1000));
 			const initialEasterEgg = getEasterEgg(page);
@@ -685,12 +746,34 @@ export const useConsoleArt = (
 
 			// Easter eggs y efectos periódicos
 			const interval = setInterval(async () => {
-				if (Math.random() > 0.7) {
-					// 30% de probabilidad de mostrar efecto visual
+				// Comprobar límites
+				const runTime = Date.now() - startTimeRef.current;
+				if (
+					messageCountRef.current >= finalConfig.duration.maxMessages ||
+					runTime >= finalConfig.duration.maxRuntime
+				) {
+					if (cleanupRef.current) {
+						cleanupRef.current();
+					}
+					return;
+				}
+
+				// Incrementar contador de mensajes
+				messageCountRef.current++;
+
+				// Mostrar efectos con probabilidades controladas
+				if (
+					Math.random() > 0.7 &&
+					messageCountRef.current < finalConfig.duration.maxMessages
+				) {
 					await showRandomVisualEffect(styles);
 				}
 
-				if (finalConfig.enableMatrixRain && Math.random() > 0.6) {
+				if (
+					finalConfig.enableMatrixRain &&
+					Math.random() > 0.6 &&
+					messageCountRef.current < finalConfig.duration.maxMessages
+				) {
 					if (finalConfig.enableGlitch && Math.random() > 0.7) {
 						await glitchText(createMatrixRain(), styles);
 					} else {
@@ -699,10 +782,19 @@ export const useConsoleArt = (
 				}
 
 				const newEasterEgg = getEasterEgg(page);
-				if (finalConfig.enableTypeWriter && Math.random() > 0.5) {
-					await typeWriter(newEasterEgg, styles, "subtitle", 70);
-				} else {
-					console.log(`%c${newEasterEgg}`, styles.subtitle);
+				if (messageCountRef.current < finalConfig.duration.maxMessages) {
+					if (finalConfig.enableTypeWriter && Math.random() > 0.5) {
+						await typeWriter(newEasterEgg, styles, "subtitle", 70);
+					} else {
+						console.log(`%c${newEasterEgg}`, styles.subtitle);
+					}
+				}
+
+				// Si alcanzamos el límite, limpiamos
+				if (messageCountRef.current >= finalConfig.duration.maxMessages) {
+					if (cleanupRef.current) {
+						cleanupRef.current();
+					}
 				}
 			}, finalConfig.updateInterval);
 
@@ -712,6 +804,14 @@ export const useConsoleArt = (
 					createMatrixRain.cache.clear();
 				}
 				isInitializedRef.current = false;
+				if (finalConfig.duration.showFinalMessage) {
+					console.log(
+						`%cNeural Interface Session Completed - Runtime: ${
+							(Date.now() - startTimeRef.current) / 1000
+						}s`,
+						styles.info,
+					);
+				}
 			};
 
 			return cleanupRef.current;
