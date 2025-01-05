@@ -1,3 +1,4 @@
+@import '../styles/syntax-highlight.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -102,12 +103,12 @@ html {
 }
 
 .mdx-content {
-	@apply text-gray-400;
+	@apply text-gray-400 max-w-4xl mx-auto;
 }
 
 /* Estilos para bloques de código */
 .mdx-content pre {
-	@apply relative p-6 rounded-lg bg-[#0A0A0A] border border-accent/20 overflow-x-auto my-8;
+	@apply relative my-8 overflow-x-auto;
 	background: linear-gradient(
 		180deg,
 		rgba(10, 10, 10, 0.95) 0%,
@@ -116,7 +117,7 @@ html {
 }
 
 .mdx-content pre > code {
-	@apply block text-sm font-mono text-gray-300;
+	@apply block font-mono text-gray-300;
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
@@ -125,50 +126,89 @@ html {
 	@apply bg-accent/10 text-accent px-1.5 py-0.5 rounded-md font-mono text-sm;
 }
 
-/* Estilos para títulos */
+/* Estilos para títulos con animación */
 .mdx-content h1 {
-	@apply text-4xl lg:text-5xl font-display font-light text-white mt-16 mb-8;
+	@apply text-4xl lg:text-5xl font-display font-light text-white mt-16 mb-8 animate-fade-in;
 	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .mdx-content h2 {
-	@apply text-3xl font-display font-light text-white mt-12 mb-6;
+	@apply text-3xl font-display font-light text-white mt-12 mb-6 animate-fade-in;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .mdx-content h3 {
-	@apply text-2xl font-display font-light text-white mt-8 mb-4;
+	@apply text-2xl font-display font-light text-white mt-8 mb-4 animate-fade-in;
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-/* Estilos para texto y listas */
+/* Estilos para texto y listas con mejor legibilidad */
 .mdx-content p {
-	@apply text-gray-400 leading-relaxed mb-6;
+	@apply text-gray-400 leading-relaxed mb-6 animate-fade-in;
 }
 
 .mdx-content ul {
-	@apply list-disc list-inside text-gray-400 mb-6 space-y-2;
+	@apply list-disc list-inside text-gray-400 mb-6 space-y-2 animate-fade-in;
 }
 
 .mdx-content ol {
-	@apply list-decimal list-inside text-gray-400 mb-6 space-y-2;
+	@apply list-decimal list-inside text-gray-400 mb-6 space-y-2 animate-fade-in;
 }
 
 .mdx-content li {
 	@apply text-gray-400 leading-relaxed pl-2;
 }
 
-/* Estilos para enlaces */
+/* Estilos para enlaces con hover effect */
 .mdx-content a {
 	@apply text-accent hover:text-accent/80 transition-colors duration-200 underline decoration-accent/30 hover:decoration-accent/60;
 }
 
-/* Estilos para citas */
+/* Estilos para citas con gradiente */
 .mdx-content blockquote {
-	@apply border-l-4 border-accent/20 pl-6 my-8 text-gray-400 italic;
+	@apply border-l-4 border-accent/20 pl-6 my-8 text-gray-400 italic animate-fade-in;
 	background: linear-gradient(
 		90deg,
 		rgba(255, 255, 255, 0.03) 0%,
 		transparent 100%
 	);
+}
+
+/* Animaciones */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-in {
+	animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Estilos para tablas */
+.mdx-content table {
+	@apply w-full my-8 border-collapse animate-fade-in;
+}
+
+.mdx-content th {
+	@apply bg-gray-900/50 text-white px-4 py-2 text-left font-semibold border-b border-accent/20;
+}
+
+.mdx-content td {
+	@apply px-4 py-2 border-b border-gray-800;
+}
+
+/* Estilos para imágenes */
+.mdx-content img {
+	@apply rounded-lg shadow-lg my-8 w-full animate-fade-in;
+	transition: transform 0.3s ease;
+}
+
+.mdx-content img:hover {
+	transform: scale(1.02);
 }
