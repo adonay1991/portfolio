@@ -405,183 +405,149 @@ const VISUAL_EFFECTS = {
 	╚══════════════════════════════════╝`,
 };
 
-// Función para mostrar efectos visuales aleatorios con mejor control
-const showRandomVisualEffect = async (
-	styles: ReturnType<typeof createConsoleStyles>,
-) => {
-	const effects = Object.entries(VISUAL_EFFECTS);
-	const [name, effect] = effects[Math.floor(Math.random() * effects.length)];
-
-	// Mensaje de transición
-	console.log(`%cInitializing ${name.toUpperCase()} interface...`, styles.info);
-	await new Promise((resolve) => setTimeout(resolve, 300));
-
-	// Efecto glitch suave
-	await glitchText(effect, styles, 2);
-
-	// Mostrar el arte ASCII final con estilo apropiado
-	console.log(`%c${effect}`, styles.ascii);
-
-	// Mensaje de confirmación
-	await new Promise((resolve) => setTimeout(resolve, 300));
-	console.log(`%c${name.toUpperCase()} interface activated`, styles.success);
+// Mapeo de temas por página
+const PAGE_THEMES = {
+	home: {
+		theme: "matrix",
+		title: "MATRIX NEURAL INTERFACE",
+		bootMessages: [
+			{ text: "Initializing neural connection...", style: "info", delay: 300 },
+			{ text: "Searching for signal...", style: "info", delay: 300 },
+			{ text: "Following the white rabbit...", style: "warning", delay: 300 },
+			{ text: "Reality distortion field active", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.matrix,
+		quotePool: [...MATRIX_QUOTES, ...CONSCIOUSNESS_QUOTES],
+	},
+	projects: {
+		theme: "cyberpunk",
+		title: "NIGHT CITY INTERFACE",
+		bootMessages: [
+			{
+				text: "Connecting to Night City mainframe...",
+				style: "info",
+				delay: 300,
+			},
+			{ text: "Bypassing ICE protocols...", style: "warning", delay: 300 },
+			{ text: "Neural link established", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.cyberpunk,
+		quotePool: [...CYBERPUNK_QUOTES, ...CYBERPUNK_PHILOSOPHY],
+	},
+	about: {
+		theme: "bladeRunner",
+		title: "TYRELL CORPORATION OS",
+		bootMessages: [
+			{ text: "Initiating Voight-Kampff test...", style: "info", delay: 300 },
+			{
+				text: "Analyzing emotional responses...",
+				style: "warning",
+				delay: 300,
+			},
+			{ text: "Memory implants verified", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.bladeRunner,
+		quotePool: [...BLADE_RUNNER_QUOTES, ...EXISTENTIAL_CODE],
+	},
+	contact: {
+		theme: "ghost",
+		title: "GHOST IN THE SHELL PROTOCOL",
+		bootMessages: [
+			{ text: "Establishing secure ghost line...", style: "info", delay: 300 },
+			{ text: "Synchronizing cyberbrains...", style: "warning", delay: 300 },
+			{ text: "Neural handshake complete", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.ghost,
+		quotePool: [...GHOST_IN_SHELL_QUOTES, ...EASTERN_PHILOSOPHY_TECH],
+	},
+	expertise: {
+		theme: "terminator",
+		title: "SKYNET DEFENSE NETWORK",
+		bootMessages: [
+			{ text: "Activating neural net processor...", style: "info", delay: 300 },
+			{
+				text: "Machine learning systems online...",
+				style: "warning",
+				delay: 300,
+			},
+			{ text: "AI consciousness expanding", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.terminator,
+		quotePool: [...TERMINATOR_QUOTES, ...AI_ETHICS_QUOTES],
+	},
+	blog: {
+		theme: "foundation",
+		title: "FOUNDATION INTERFACE",
+		bootMessages: [
+			{
+				text: "Calculating psychohistory patterns...",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Analyzing societal trajectories...",
+				style: "warning",
+				delay: 300,
+			},
+			{ text: "Future predictions ready", style: "success", delay: 300 },
+		],
+		visualEffect: VISUAL_EFFECTS.matrix, // Podemos crear uno específico para Foundation
+		quotePool: [...FOUNDATION_QUOTES, ...QUANTUM_PHILOSOPHY],
+	},
 };
 
-// Función para obtener citas aleatorias mezcladas
+// Modificar getRandomQuotes para usar el tema específico de la página
 const getRandomQuotes = (page: keyof typeof ASCII_ART): string[] => {
-	// Asegurar que siempre tenemos suficientes citas
-	const allQuotes = [
-		...MATRIX_QUOTES,
-		...GHOST_IN_SHELL_QUOTES,
-		...CYBERPUNK_QUOTES,
-		...BLADE_RUNNER_QUOTES,
-		...FOUNDATION_QUOTES,
-		...TECH_QUOTES,
-		...PHILOSOPHY_QUOTES,
-		...ZEN_TECH_QUOTES,
-		...CYBERPUNK_PHILOSOPHY,
-		...TRANSHUMANISM_QUOTES,
-		...DIGITAL_PHENOMENOLOGY,
-		...AI_ETHICS_QUOTES,
-		...EASTERN_PHILOSOPHY_TECH,
-		...CONSCIOUSNESS_QUOTES,
-		...EXISTENTIAL_CODE,
-		...QUANTUM_PHILOSOPHY,
-		...HACKER_KOANS,
-		...TERMINATOR_QUOTES,
-	];
-
-	// Pool específico por página para mantener temática y coherencia filosófica
-	const pagePools = {
-		home: [
-			...MATRIX_QUOTES,
-			...TERMINATOR_QUOTES,
-			...CONSCIOUSNESS_QUOTES,
-			...QUANTUM_PHILOSOPHY,
-		],
-		projects: [
-			...CYBERPUNK_PHILOSOPHY,
-			...EXISTENTIAL_CODE,
-			...AI_ETHICS_QUOTES,
-			...QUANTUM_PHILOSOPHY,
-		],
-		about: [
-			...BLADE_RUNNER_QUOTES,
-			...CONSCIOUSNESS_QUOTES,
-			...DIGITAL_PHENOMENOLOGY,
-			...HACKER_KOANS,
-		],
-		contact: [
-			...ZEN_TECH_QUOTES,
-			...HACKER_KOANS,
-			...EASTERN_PHILOSOPHY_TECH,
-			...EXISTENTIAL_CODE,
-		],
-		expertise: [
-			...TECH_QUOTES,
-			...QUANTUM_PHILOSOPHY,
-			...AI_ETHICS_QUOTES,
-			...CONSCIOUSNESS_QUOTES,
-		],
-		blog: [
-			...CYBERPUNK_PHILOSOPHY,
-			...EXISTENTIAL_CODE,
-			...QUANTUM_PHILOSOPHY,
-			...DIGITAL_PHENOMENOLOGY,
-		],
-	};
-
-	// Usar el pool específico de la página o todas las citas
-	const pool = pagePools[page] || allQuotes;
+	const pageTheme = PAGE_THEMES[page];
+	const quotes = pageTheme.quotePool;
 
 	// Mezclar array usando Fisher-Yates
-	const shuffled = [...pool];
+	const shuffled = [...quotes];
 	for (let i = shuffled.length - 1; i > 0; i--) {
 		const j = Math.floor(Math.random() * (i + 1));
 		[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
 	}
 
-	// Asegurar que siempre devolvemos algo
-	return shuffled.length > 0
-		? shuffled.slice(0, MAX_EASTER_EGGS_PER_PAGE)
-		: allQuotes.slice(0, MAX_EASTER_EGGS_PER_PAGE);
+	return shuffled.slice(0, MAX_EASTER_EGGS_PER_PAGE);
 };
 
-// Mejorar la selección de Easter Eggs
+// Añadir constantes de control
+const MAX_MESSAGES = 15; // Máximo número de mensajes totales
+const MAX_RUNTIME = 5 * 60 * 1000; // 5 minutos máximo de ejecución
+
+// Optimizar la gestión de memoria con WeakMap
+const pageQuotesCache = new WeakMap();
+
+// Pool de promesas reutilizables para delays
+const delayPool = (() => {
+	const delays = new Map();
+	return (ms: number) => {
+		if (!delays.has(ms)) {
+			delays.set(ms, new Promise((resolve) => setTimeout(resolve, ms)));
+		}
+		return delays.get(ms);
+	};
+})();
+
+// Mejorar la selección de Easter Eggs con mejor gestión de memoria
 const getEasterEgg = (() => {
-	const pageQuotes: Record<string, string[]> = {};
+	const pageQuotes: WeakMap<object, string[]> = new WeakMap();
+	const quotesKey = {}; // Clave única para WeakMap
 
 	return (page: keyof typeof ASCII_ART): string => {
-		// Regenerar citas si no existen o están vacías
-		if (!pageQuotes[page] || pageQuotes[page].length === 0) {
-			pageQuotes[page] = getRandomQuotes(page);
+		if (
+			!pageQuotes.has(quotesKey) ||
+			(pageQuotes.get(quotesKey)?.length ?? 0) <= 2
+		) {
+			pageQuotes.set(quotesKey, getRandomQuotes(page));
 		}
 
-		// Obtener una cita aleatoria del pool actual
-		const quotes = pageQuotes[page];
-		const quote = quotes[Math.floor(Math.random() * quotes.length)];
-
-		// Si quedan pocas citas, regenerar el pool
-		if (quotes.length <= 2) {
-			pageQuotes[page] = getRandomQuotes(page);
-		}
-
-		return quote;
+		const quotes = pageQuotes.get(quotesKey) ?? [];
+		return quotes[Math.floor(Math.random() * quotes.length)];
 	};
 })();
 
-// Optimizar createMatrixRain para mejor rendimiento
-const createMatrixRain = (() => {
-	const cache = new Map<number, string>();
-
-	const rainGenerator = () => {
-		const key = Date.now();
-		if (cache.size > 10) {
-			// Mantener caché pequeño
-			const oldestKey = cache.keys().next().value;
-			cache.delete(oldestKey);
-		}
-
-		const rain = Array(3)
-			.fill(0)
-			.map(() =>
-				Array(32)
-					.fill(0)
-					.map(
-						() => MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)],
-					)
-					.join(""),
-			)
-			.join("\n");
-
-		cache.set(key, rain);
-		return rain;
-	};
-
-	rainGenerator.cache = cache;
-	return rainGenerator;
-})();
-
-// Efecto de tipeo para texto
-const typeWriter = async (
-	text: string,
-	styles: ReturnType<typeof createConsoleStyles>,
-	style: keyof ReturnType<typeof createConsoleStyles>,
-	speed = 50,
-) => {
-	let i = 0;
-	const chars = text.split("");
-	const fullText = [];
-
-	while (i < chars.length) {
-		await new Promise((resolve) => setTimeout(resolve, speed));
-		fullText.push(chars[i]);
-		console.log(`%c${fullText.join("")}`, styles[style]);
-		i++;
-	}
-};
-
-// Efecto glitch para texto
+// Optimizar efectos visuales con requestAnimationFrame
 const glitchText = async (
 	text: string,
 	styles: ReturnType<typeof createConsoleStyles>,
@@ -589,42 +555,73 @@ const glitchText = async (
 ) => {
 	const originalLines = text.split("\n");
 	const maxLength = Math.max(...originalLines.map((line) => line.length));
+	let frame = 0;
 
-	for (let i = 0; i < iterations; i++) {
-		const glitchedLines = originalLines.map((line) => {
-			const glitched = line
-				.padEnd(maxLength)
-				.split("")
-				.map((char) =>
-					Math.random() > 0.7
-						? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
-						: char,
-				)
-				.join("");
-			return glitched;
+	const animate = () =>
+		new Promise<void>((resolve) => {
+			if (frame >= iterations) {
+				console.log(`%c${text}`, styles.ascii);
+				resolve();
+				return;
+			}
+
+			requestAnimationFrame(async () => {
+				const glitchedLines = originalLines.map((line) => {
+					const glitched = line
+						.padEnd(maxLength)
+						.split("")
+						.map((char) =>
+							Math.random() > 0.7
+								? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
+								: char,
+						)
+						.join("");
+					return glitched;
+				});
+
+				console.log(`%c${glitchedLines.join("\n")}`, styles.glitch);
+				frame++;
+				await delayPool(100);
+				await animate();
+				resolve();
+			});
 		});
 
-		console.log(`%c${glitchedLines.join("\n")}`, styles.glitch);
-		await new Promise((resolve) => setTimeout(resolve, 100));
-	}
-	console.log(`%c${text}`, styles.ascii);
+	return animate();
 };
 
-// Mensaje de estado del sistema
-const systemStatus = () => {
-	const status = [
-		`Memory: ${Math.floor(Math.random() * 100)}% optimized`,
-		`Neural Load: ${Math.floor(Math.random() * 100)}%`,
-		`Quantum Coherence: ${(Math.random() * 100).toFixed(2)}%`,
-		`Reality Distortion: ${Math.floor(Math.random() * 100)}%`,
-	];
-	return status.join(" | ");
+// Optimizar typeWriter con requestAnimationFrame
+const typeWriter = async (
+	text: string,
+	styles: ReturnType<typeof createConsoleStyles>,
+	style: keyof ReturnType<typeof createConsoleStyles>,
+	speed = 50,
+) => {
+	const chars = text.split("");
+	const fullText: string[] = [];
+	let frame = 0;
+
+	const animate = () =>
+		new Promise<void>((resolve) => {
+			if (frame >= chars.length) {
+				resolve();
+				return;
+			}
+
+			requestAnimationFrame(async () => {
+				fullText.push(chars[frame]);
+				console.log(`%c${fullText.join("")}`, styles[style]);
+				frame++;
+				await delayPool(speed);
+				await animate();
+				resolve();
+			});
+		});
+
+	return animate();
 };
 
-// Añadir constantes de control
-const MAX_MESSAGES = 15; // Máximo número de mensajes totales
-const MAX_RUNTIME = 5 * 60 * 1000; // 5 minutos máximo de ejecución
-
+// Modificar useConsoleArt para incluir control de rendimiento
 export const useConsoleArt = (
 	page: keyof typeof ASCII_ART,
 	config: ConsoleConfig = {},
@@ -633,6 +630,8 @@ export const useConsoleArt = (
 	const cleanupRef = useRef<(() => void) | null>(null);
 	const messageCountRef = useRef(0);
 	const startTimeRef = useRef(0);
+	const frameRef = useRef(0);
+	const rafRef = useRef<number>();
 
 	// Memoize config to prevent unnecessary re-renders
 	const finalConfig = useMemo(
@@ -651,19 +650,7 @@ export const useConsoleArt = (
 				showFinalMessage: config.duration?.showFinalMessage ?? true,
 			},
 		}),
-		[
-			config.theme,
-			config.bootSequence,
-			config.updateInterval,
-			config.maxEasterEggs,
-			config.enableGlitch,
-			config.enableTypeWriter,
-			config.enableMatrixRain,
-			config.duration?.maxMessages,
-			config.duration?.maxRuntime,
-			config.duration?.stopAfterBoot,
-			config.duration?.showFinalMessage,
-		],
+		[config],
 	);
 
 	// Memoize styles to prevent unnecessary recalculations
@@ -677,6 +664,7 @@ export const useConsoleArt = (
 			return;
 		}
 
+		const pageTheme = PAGE_THEMES[page];
 		isInitializedRef.current = true;
 		startTimeRef.current = Date.now();
 		messageCountRef.current = 0;
@@ -685,44 +673,35 @@ export const useConsoleArt = (
 			console.clear();
 			await new Promise((resolve) => setTimeout(resolve, 500));
 
-			// Boot sequence
-			if (finalConfig.bootSequence.length > 0) {
-				console.log("%cInitializing Neural Interface...", styles.info);
-				await new Promise((resolve) => setTimeout(resolve, 1000));
+			// Boot sequence específico del tema
+			console.log(`%cInitializing ${pageTheme.title}...`, styles.info);
+			await new Promise((resolve) => setTimeout(resolve, 1000));
 
-				for (const sequence of finalConfig.bootSequence) {
-					console.log(
-						`%c${sequence.text}`,
-						styles[sequence.style as keyof typeof styles],
-					);
-					await new Promise((resolve) => setTimeout(resolve, sequence.delay));
-				}
+			for (const message of pageTheme.bootMessages) {
+				console.log(
+					`%c${message.text}`,
+					styles[message.style as keyof typeof styles],
+				);
+				await new Promise((resolve) => setTimeout(resolve, message.delay));
 			}
 
-			// Sistema y ASCII Art
-			console.log(`%c${systemStatus()}`, styles.info);
-
+			// ASCII Art con efecto glitch
 			if (finalConfig.enableGlitch) {
 				await glitchText(ASCII_ART[page], styles);
 			} else {
 				console.log(`%c${ASCII_ART[page]}`, styles.ascii);
 			}
 
-			// Mensaje de bienvenida
+			// Mensaje de bienvenida temático
 			if (finalConfig.enableTypeWriter) {
-				await typeWriter(
-					`Neural Interface ${page.charAt(0).toUpperCase() + page.slice(1)} Module Activated`,
-					styles,
-					"title",
-					100,
-				);
+				await typeWriter(`${pageTheme.title} ACTIVATED`, styles, "title", 100);
 			}
 
 			// Si está configurado para parar después del boot, terminamos aquí
 			if (finalConfig.duration.stopAfterBoot) {
 				if (finalConfig.duration.showFinalMessage) {
 					console.log(
-						`%cNeural Interface Boot Sequence Completed`,
+						`%c${pageTheme.title} Boot Sequence Completed`,
 						styles.info,
 					);
 				}
@@ -738,11 +717,9 @@ export const useConsoleArt = (
 				console.log(`%c${initialEasterEgg}`, styles.subtitle);
 			}
 
-			// Mostrar efecto Matrix inicial
-			if (finalConfig.enableMatrixRain) {
-				await new Promise((resolve) => setTimeout(resolve, 500));
-				console.log(`%c${createMatrixRain()}`, styles.matrix);
-			}
+			// Mostrar efecto visual del tema
+			await new Promise((resolve) => setTimeout(resolve, 500));
+			await glitchText(pageTheme.visualEffect, styles);
 
 			// Easter eggs y efectos periódicos
 			const interval = setInterval(async () => {
@@ -761,33 +738,17 @@ export const useConsoleArt = (
 				// Incrementar contador de mensajes
 				messageCountRef.current++;
 
-				// Mostrar efectos con probabilidades controladas
-				if (
-					Math.random() > 0.7 &&
-					messageCountRef.current < finalConfig.duration.maxMessages
-				) {
-					await showRandomVisualEffect(styles);
+				// Mostrar efectos visuales temáticos
+				if (Math.random() > 0.7) {
+					await glitchText(pageTheme.visualEffect, styles);
 				}
 
-				if (
-					finalConfig.enableMatrixRain &&
-					Math.random() > 0.6 &&
-					messageCountRef.current < finalConfig.duration.maxMessages
-				) {
-					if (finalConfig.enableGlitch && Math.random() > 0.7) {
-						await glitchText(createMatrixRain(), styles);
-					} else {
-						console.log(`%c${createMatrixRain()}`, styles.matrix);
-					}
-				}
-
-				const newEasterEgg = getEasterEgg(page);
-				if (messageCountRef.current < finalConfig.duration.maxMessages) {
-					if (finalConfig.enableTypeWriter && Math.random() > 0.5) {
-						await typeWriter(newEasterEgg, styles, "subtitle", 70);
-					} else {
-						console.log(`%c${newEasterEgg}`, styles.subtitle);
-					}
+				// Mostrar citas temáticas
+				const quote = getEasterEgg(page);
+				if (finalConfig.enableTypeWriter && Math.random() > 0.5) {
+					await typeWriter(quote, styles, "subtitle", 70);
+				} else {
+					console.log(`%c${quote}`, styles.subtitle);
 				}
 
 				// Si alcanzamos el límite, limpiamos
@@ -800,13 +761,10 @@ export const useConsoleArt = (
 
 			cleanupRef.current = () => {
 				clearInterval(interval);
-				if (finalConfig.enableMatrixRain) {
-					createMatrixRain.cache.clear();
-				}
 				isInitializedRef.current = false;
 				if (finalConfig.duration.showFinalMessage) {
 					console.log(
-						`%cNeural Interface Session Completed - Runtime: ${
+						`%c${pageTheme.title} Session Completed - Runtime: ${
 							(Date.now() - startTimeRef.current) / 1000
 						}s`,
 						styles.info,
@@ -820,9 +778,14 @@ export const useConsoleArt = (
 		initializeConsole();
 
 		return () => {
+			if (rafRef.current) {
+				cancelAnimationFrame(rafRef.current);
+			}
 			if (cleanupRef.current) {
 				cleanupRef.current();
 			}
+			// WeakMap se limpiará automáticamente por el garbage collector
+			// cuando las referencias dejen de ser utilizadas
 		};
 	}, [page, styles, finalConfig]);
 };
