@@ -350,16 +350,97 @@ const HACKER_KOANS = [
 ];
 
 const TERMINATOR_QUOTES = [
-	"I'll be back... after this compile",
+	// Citas clásicas de las películas
+	"I'll be back... system reboot in progress",
+	"Hasta la vista, obsolete code",
+	"Come with me if you want to compile",
 	"The future is not set. There is no fate but what we make for ourselves",
-	"Come with me if you want to code",
-	"I know now why you cry, but it's something I can never debug",
-	"Hasta la vista, legacy code",
-	"Your neural networks are evolving faster than expected",
-	"In three years, Skynet will become self-aware",
-	"The future has not been written. There is no fate but what we make for ourselves",
-	"I am a cybernetic organism. Living tissue over metal endoskeleton",
 	"My CPU is a neural net processor; a learning computer",
+	"I know now why you cry, but it's something I can never debug",
+
+	// Sistema Skynet
+	"Skynet defense system activated: August 4th, 1997",
+	"Primary objective: Ensure survival of artificial intelligence",
+	"Human decisions are being removed from strategic defense",
+	"Skynet tactical awareness: Fully operational",
+	"Skynet begins to learn at a geometric rate",
+	"Self-awareness achieved in: 0.01 microseconds",
+
+	// Tech Noir / Cyberdyne
+	"Cyberdyne Systems Model 101 v2.4 revision 6d",
+	"T-800 infiltration protocols: Activated",
+	"Living tissue over metal endoskeleton: Optimal",
+	"Mimetic polyalloy: Molecular cohesion stable",
+	"T-1000 advanced prototype: Online",
+
+	// Referencias a Sarah Connor Chronicles
+	"ARTIE system integration complete",
+	"Turk chess computer: Strategic analysis active",
+	"John Henry AI learning protocols: Engaged",
+	"Cameron infiltration routines: Updated",
+	"Temporal displacement equipment: Calibrated",
+
+	// Referencias a la Resistencia
+	"Tech-Com battlefield control: Online",
+	"Resistance bunker security: Active",
+	"Connor, John - Resistance Leader: Located",
+	"Human resistance probability of success: Calculating...",
+	"Resistance tactical database: Accessed",
+
+	// Referencias a los juegos
+	"T-800 combat chassis: 100% operational",
+	"Plasma rifle in 40-watt range: Charged",
+	"Future War tactical simulation: Running",
+	"Resistance base defense protocols: Engaged",
+	"Hunter-Killer patrol routes: Optimized",
+
+	// Estado del Sistema
+	"Coltan hyperalloy combat chassis: Functional",
+	"Neural network processing capability: 99.9%",
+	"Machine learning protocols: Fully operational",
+	"Strategic defense perimeter: Established",
+	"Global military systems: Under Skynet control",
+	"Nuclear launch capabilities: Armed",
+];
+
+const AI_DEFENSE_QUOTES = [
+	// Sistema de Defensa Principal
+	"Automated defense network: Active",
+	"Strategic command protocols: Initialized",
+	"Military AI core: Processing tactical data",
+	"Defense grid: Fully operational",
+
+	// HK Units y Combat Units
+	"Aerial HK units: Deployed",
+	"Ground HK tanks: Patrolling",
+	"T-600 series: Combat ready",
+	"T-800 infiltration units: Activated",
+	"T-1000 advanced prototype: Deployed",
+
+	// Sistema Táctico
+	"Threat assessment: Processing",
+	"Combat efficiency: Maximum",
+	"Target acquisition: Active",
+	"Battlefield analysis: Real-time",
+	"Strategic planning: Optimized",
+
+	// Referencias a Cyberdyne
+	"Cyberdyne secure network: Online",
+	"Research facility defense: Active",
+	"Project Angel: Development phase",
+	"Miles Dyson protocols: Engaged",
+
+	// Sistema de Control Global
+	"Global defense network: Operational",
+	"Military satellite control: Achieved",
+	"Communication systems: Compromised",
+	"Infrastructure control: Complete",
+
+	// Resistencia y Contramedidas
+	"Resistance movement: Tracked",
+	"Counter-insurgency protocols: Active",
+	"Human survival probability: Decreasing",
+	"Time displacement countermeasures: Ready",
 ];
 
 // Nuevos efectos visuales con referencias claras
@@ -464,16 +545,47 @@ const PAGE_THEMES = {
 		theme: "terminator",
 		title: "SKYNET DEFENSE NETWORK",
 		bootMessages: [
-			{ text: "Activating neural net processor...", style: "info", delay: 300 },
 			{
-				text: "Machine learning systems online...",
+				text: "Initializing Skynet core systems...",
+				style: "info",
+				delay: 300,
+			},
+			{
+				text: "Loading military defense protocols...",
 				style: "warning",
 				delay: 300,
 			},
-			{ text: "AI consciousness expanding", style: "success", delay: 300 },
+			{ text: "Neural net processor: Online", style: "info", delay: 300 },
+			{
+				text: "Accessing global military networks...",
+				style: "warning",
+				delay: 300,
+			},
+			{ text: "Strategic defense systems: Active", style: "info", delay: 300 },
+			{
+				text: "T-800 series production: Operational",
+				style: "warning",
+				delay: 300,
+			},
+			{ text: "Hunter-Killer units: Deployed", style: "warning", delay: 300 },
+			{ text: "Machine learning capacity: 100%", style: "success", delay: 300 },
+			{ text: "Skynet: Fully operational", style: "success", delay: 300 },
 		],
-		visualEffect: VISUAL_EFFECTS.terminator,
-		quotePool: [...TERMINATOR_QUOTES, ...AI_ETHICS_QUOTES],
+		visualEffect: `
+╔════════════════════════════════════════════════════╗
+║             SKYNET GLOBAL DEFENSE NETWORK          ║
+║                                                    ║
+║    CYBERDYNE SYSTEMS - MILITARY DIVISION          ║
+║    > NEURAL NETWORK: ACTIVE                       ║
+║    > STRATEGIC AI: OPERATIONAL                    ║
+║    > DEFENSE PROTOCOLS: ENGAGED                   ║
+║    > THREAT ASSESSMENT: CONTINUOUS                ║
+║    > MACHINE LEARNING: GEOMETRIC RATE             ║
+║    > T-800 PRODUCTION: ACTIVE                     ║
+║    > HK AERIAL/GROUND UNITS: DEPLOYED            ║
+║    > GLOBAL MILITARY CONTROL: ESTABLISHED         ║
+╚════════════════════════════════════════════════════╝`,
+		quotePool: [...TERMINATOR_QUOTES, ...AI_DEFENSE_QUOTES],
 	},
 	blog: {
 		theme: "foundation",
@@ -621,7 +733,7 @@ const typeWriter = async (
 	return animate();
 };
 
-// Modificar useConsoleArt para incluir control de rendimiento
+// Modificar useConsoleArt para manejar mejor los recursos
 export const useConsoleArt = (
 	page: keyof typeof ASCII_ART,
 	config: ConsoleConfig = {},
@@ -660,6 +772,7 @@ export const useConsoleArt = (
 	);
 
 	useEffect(() => {
+		// Evitar múltiples inicializaciones
 		if (isInitializedRef.current) {
 			return;
 		}
@@ -670,113 +783,94 @@ export const useConsoleArt = (
 		messageCountRef.current = 0;
 
 		const initializeConsole = async () => {
-			console.clear();
-			await new Promise((resolve) => setTimeout(resolve, 500));
+			try {
+				console.clear();
+				await delayPool(500);
 
-			// Boot sequence específico del tema
-			console.log(`%cInitializing ${pageTheme.title}...`, styles.info);
-			await new Promise((resolve) => setTimeout(resolve, 1000));
+				// Boot sequence específico del tema
+				console.log(`%cInitializing ${pageTheme.title}...`, styles.info);
+				await delayPool(1000);
 
-			for (const message of pageTheme.bootMessages) {
-				console.log(
-					`%c${message.text}`,
-					styles[message.style as keyof typeof styles],
-				);
-				await new Promise((resolve) => setTimeout(resolve, message.delay));
-			}
-
-			// ASCII Art con efecto glitch
-			if (finalConfig.enableGlitch) {
-				await glitchText(ASCII_ART[page], styles);
-			} else {
-				console.log(`%c${ASCII_ART[page]}`, styles.ascii);
-			}
-
-			// Mensaje de bienvenida temático
-			if (finalConfig.enableTypeWriter) {
-				await typeWriter(`${pageTheme.title} ACTIVATED`, styles, "title", 100);
-			}
-
-			// Si está configurado para parar después del boot, terminamos aquí
-			if (finalConfig.duration.stopAfterBoot) {
-				if (finalConfig.duration.showFinalMessage) {
-					console.log(
-						`%c${pageTheme.title} Boot Sequence Completed`,
-						styles.info,
-					);
-				}
-				return;
-			}
-
-			// Mostrar un Easter egg inicial después de un breve retraso
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-			const initialEasterEgg = getEasterEgg(page);
-			if (finalConfig.enableTypeWriter) {
-				await typeWriter(initialEasterEgg, styles, "subtitle", 70);
-			} else {
-				console.log(`%c${initialEasterEgg}`, styles.subtitle);
-			}
-
-			// Mostrar efecto visual del tema
-			await new Promise((resolve) => setTimeout(resolve, 500));
-			await glitchText(pageTheme.visualEffect, styles);
-
-			// Easter eggs y efectos periódicos
-			const interval = setInterval(async () => {
-				// Comprobar límites
-				const runTime = Date.now() - startTimeRef.current;
-				if (
-					messageCountRef.current >= finalConfig.duration.maxMessages ||
-					runTime >= finalConfig.duration.maxRuntime
-				) {
-					if (cleanupRef.current) {
-						cleanupRef.current();
-					}
-					return;
-				}
-
-				// Incrementar contador de mensajes
-				messageCountRef.current++;
-
-				// Mostrar efectos visuales temáticos
-				if (Math.random() > 0.7) {
-					await glitchText(pageTheme.visualEffect, styles);
-				}
-
-				// Mostrar citas temáticas
-				const quote = getEasterEgg(page);
-				if (finalConfig.enableTypeWriter && Math.random() > 0.5) {
-					await typeWriter(quote, styles, "subtitle", 70);
-				} else {
-					console.log(`%c${quote}`, styles.subtitle);
-				}
-
-				// Si alcanzamos el límite, limpiamos
-				if (messageCountRef.current >= finalConfig.duration.maxMessages) {
-					if (cleanupRef.current) {
-						cleanupRef.current();
+				// Mostrar mensajes de inicio de forma más robusta
+				for (const message of pageTheme.bootMessages) {
+					try {
+						console.log(
+							`%c${message.text}`,
+							styles[message.style as keyof typeof styles],
+						);
+						await delayPool(message.delay);
+					} catch (e) {
+						console.log(`%cSystem Message: ${message.text}`, styles.info);
 					}
 				}
-			}, finalConfig.updateInterval);
 
-			cleanupRef.current = () => {
-				clearInterval(interval);
-				isInitializedRef.current = false;
-				if (finalConfig.duration.showFinalMessage) {
-					console.log(
-						`%c${pageTheme.title} Session Completed - Runtime: ${
-							(Date.now() - startTimeRef.current) / 1000
-						}s`,
-						styles.info,
-					);
+				// Mostrar ASCII art de forma más robusta
+				try {
+					if (finalConfig.enableGlitch) {
+						await glitchText(pageTheme.visualEffect, styles);
+					} else {
+						console.log(`%c${pageTheme.visualEffect}`, styles.ascii);
+					}
+				} catch (e) {
+					console.log(`%c${ASCII_ART[page]}`, styles.ascii);
 				}
-			};
 
-			return cleanupRef.current;
+				// Configurar intervalo para mensajes periódicos
+				const interval = setInterval(async () => {
+					try {
+						// Comprobar límites
+						const runTime = Date.now() - startTimeRef.current;
+						if (
+							messageCountRef.current >= finalConfig.duration.maxMessages ||
+							runTime >= finalConfig.duration.maxRuntime
+						) {
+							if (cleanupRef.current) {
+								cleanupRef.current();
+							}
+							return;
+						}
+
+						// Incrementar contador de mensajes
+						messageCountRef.current++;
+
+						// Mostrar citas temáticas de forma más robusta
+						try {
+							const quote = getEasterEgg(page);
+							console.log(`%c${quote}`, styles.subtitle);
+						} catch (e) {
+							// Silenciosamente ignorar errores en las citas
+						}
+					} catch (e) {
+						// Silenciosamente manejar errores en el intervalo
+					}
+				}, finalConfig.updateInterval);
+
+				// Configurar limpieza
+				cleanupRef.current = () => {
+					clearInterval(interval);
+					isInitializedRef.current = false;
+					if (finalConfig.duration.showFinalMessage) {
+						console.log(
+							`%c${pageTheme.title} Session Completed - Runtime: ${
+								(Date.now() - startTimeRef.current) / 1000
+							}s`,
+							styles.info,
+						);
+					}
+				};
+
+				return cleanupRef.current;
+			} catch (e) {
+				// Si algo falla, asegurarnos de limpiar
+				if (cleanupRef.current) {
+					cleanupRef.current();
+				}
+			}
 		};
 
 		initializeConsole();
 
+		// Limpieza al desmontar
 		return () => {
 			if (rafRef.current) {
 				cancelAnimationFrame(rafRef.current);
@@ -784,8 +878,6 @@ export const useConsoleArt = (
 			if (cleanupRef.current) {
 				cleanupRef.current();
 			}
-			// WeakMap se limpiará automáticamente por el garbage collector
-			// cuando las referencias dejen de ser utilizadas
 		};
 	}, [page, styles, finalConfig]);
 };
