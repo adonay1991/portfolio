@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import NewsletterSection from "@/components/newsletter-section";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import type { ReactNode } from "react";
 
 interface Post {
@@ -105,11 +106,12 @@ const posts: Post[] = [
 	},
 ];
 
-const categories = ["All", "AI Architecture", "MLOps", "Knowledge Systems"];
-
 export default function BlogPage() {
 	useConsoleArt("blog");
-	const [selectedCategory, setSelectedCategory] = useState("All");
+	const { blog } = useSiteContent();
+	const [selectedCategory, setSelectedCategory] = useState(
+		blog.filters.categories[0],
+	);
 	const [searchQuery, setSearchQuery] = useState("");
 
 	const filteredPosts = posts.filter((post) => {
@@ -142,7 +144,7 @@ export default function BlogPage() {
 							className="mb-16"
 						>
 							<span className="inline-block bg-black/80 px-3 py-1.5 text-accent text-xs font-mono tracking-[0.3em] uppercase">
-								Blog & Insights
+								{blog.hero.title}
 							</span>
 						</motion.div>
 
@@ -154,7 +156,7 @@ export default function BlogPage() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-4xl sm:text-5xl lg:text-6xl font-display font-light tracking-tight text-white mb-6"
 							>
-								AI Implementation <span className="text-accent">Insights</span>
+								{blog.hero.heading}
 							</motion.h1>
 							<motion.div
 								initial={{ opacity: 0, y: 20 }}
@@ -162,8 +164,7 @@ export default function BlogPage() {
 								transition={{ duration: 0.6, delay: 0.4 }}
 								className="text-lg text-gray-400 max-w-2xl"
 							>
-								Deep dives into AI architecture, implementation patterns, and
-								practical solutions for enterprise environments.
+								{blog.hero.description}
 							</motion.div>
 						</div>
 
@@ -176,7 +177,7 @@ export default function BlogPage() {
 								className="flex flex-col sm:flex-row gap-8 items-center bg-[#0F0F0F] rounded-lg p-6"
 							>
 								<div className="flex gap-6 overflow-x-auto w-full sm:w-auto">
-									{categories.map((category: string) => (
+									{blog.filters.categories.map((category: string) => (
 										<button
 											key={category}
 											type="button"
@@ -195,7 +196,7 @@ export default function BlogPage() {
 								<div className="relative w-full sm:w-64">
 									<input
 										type="text"
-										placeholder="Search posts..."
+										placeholder={blog.filters.searchPlaceholder}
 										value={searchQuery}
 										onChange={(e) => setSearchQuery(e.target.value)}
 										className="w-full px-4 py-2 bg-black/40 rounded border border-white/5 text-white placeholder-gray-500 focus:outline-none focus:border-accent"
@@ -242,16 +243,18 @@ export default function BlogPage() {
 								animate={{ opacity: 1 }}
 								className="text-center py-20 bg-[#0F0F0F] rounded-lg"
 							>
-								<div className="text-gray-400 mb-4">No posts found</div>
+								<div className="text-gray-400 mb-4">
+									{blog.filters.noResultsText}
+								</div>
 								<button
 									onClick={() => {
-										setSelectedCategory("All");
+										setSelectedCategory(blog.filters.categories[0]);
 										setSearchQuery("");
 									}}
 									type="button"
 									className="text-accent hover:text-accent/80"
 								>
-									Clear filters
+									{blog.filters.clearFiltersText}
 								</button>
 							</motion.div>
 						)}

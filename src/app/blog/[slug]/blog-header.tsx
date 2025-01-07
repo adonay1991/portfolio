@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 interface PostMetadata {
 	title: string;
@@ -17,6 +18,7 @@ interface BlogHeaderProps {
 }
 
 export default function BlogHeader({ metadata }: BlogHeaderProps) {
+	const { blog } = useSiteContent();
 	return (
 		<header className="mb-16">
 			<motion.div
@@ -34,9 +36,9 @@ export default function BlogHeader({ metadata }: BlogHeaderProps) {
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
-						aria-label="Back to blog"
+						aria-label={blog.navigation.backAriaLabel}
 					>
-						<title>Back to blog</title>
+						<title>{blog.navigation.backToText}</title>
 						<path
 							strokeLinecap="round"
 							strokeLinejoin="round"
@@ -44,7 +46,7 @@ export default function BlogHeader({ metadata }: BlogHeaderProps) {
 							d="M7 16l-4-4m0 0l4-4m-4 4h18"
 						/>
 					</svg>
-					<span>Back to blog</span>
+					<span>{blog.navigation.backToText}</span>
 				</Link>
 				<span className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20">
 					{metadata.category}
@@ -76,9 +78,9 @@ export default function BlogHeader({ metadata }: BlogHeaderProps) {
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
-						aria-label="Read time"
+						aria-label={blog.navigation.readTimeAriaLabel}
 					>
-						<title>Read time</title>
+						<title>{blog.navigation.readTimeAriaLabel}</title>
 						<path
 							strokeLinecap="round"
 							strokeLinejoin="round"

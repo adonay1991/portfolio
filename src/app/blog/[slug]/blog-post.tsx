@@ -7,6 +7,7 @@ import BlogNewsletterSection from "@/components/blog-newsletter-section";
 import Link from "next/link";
 import { ArrowLeft, Clock, Share2 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 interface FrontMatter {
 	title: string;
@@ -23,6 +24,7 @@ interface BlogPostProps {
 }
 
 function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
+	const { blog } = useSiteContent();
 	const [isShareVisible, setIsShareVisible] = useState(false);
 
 	useEffect(() => {
@@ -49,7 +51,7 @@ function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
 						className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors duration-300 group"
 					>
 						<ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-						<span>Back to blog</span>
+						<span>{blog.navigation.backToText}</span>
 					</Link>
 				</motion.div>
 
@@ -120,11 +122,12 @@ function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
 					y: isShareVisible ? 0 : 20,
 				}}
 				className="fixed right-8 top-24 bg-accent/10 hover:bg-accent/20 border border-accent/20 hover:border-accent/30 rounded-full p-3 transition-all duration-300 z-50"
+				title={blog.share.title}
 				onClick={() => {
 					if (navigator.share) {
 						navigator.share({
-							title: frontmatter.title,
-							text: frontmatter.description,
+							title: `${blog.share.shareData.titlePrefix}${frontmatter.title}`,
+							text: `${blog.share.shareData.textPrefix}${frontmatter.description}`,
 							url: window.location.href,
 						});
 					}
