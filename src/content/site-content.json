@@ -1,0 +1,542 @@
+{
+	"metadata": {
+		"siteTitle": "Petru Arakiss",
+		"siteDescription": "AI Solutions Architect & Technical Leader",
+		"siteKeywords": [
+			"AI",
+			"Solutions Architect",
+			"Technical Leader",
+			"Software Development"
+		]
+	},
+	"home": {
+		"hero": {
+			"badge": "AI Solutions Architect & Technical Leader",
+			"title": "Building Production-Ready AI Systems that Scale",
+			"subtitle": "AI Solutions Architect & Technical Leader",
+			"description": "Helping tech leaders build scalable AI systems through structured async collaboration. From LLM orchestration to RAG architectures, I architect solutions that deliver measurable ROI while ensuring clear communication and comprehensive documentation for teams worldwide.",
+			"cta": {
+				"primary": "Schedule a consultation",
+				"secondary": "View my work process"
+			}
+		},
+		"brands": {
+			"title": "Trusted by Industry Leaders",
+			"companies": [
+				{
+					"name": "Google",
+					"logo": "google"
+				},
+				{
+					"name": "BBVA",
+					"logo": "bbva"
+				},
+				{
+					"name": "Santander",
+					"logo": "santander"
+				},
+				{
+					"name": "Bankinter",
+					"logo": "bankinter"
+				},
+				{
+					"name": "Sanitas",
+					"logo": "sanitas"
+				},
+				{
+					"name": "Decathlon",
+					"logo": "decathlon"
+				},
+				{
+					"name": "Telepizza",
+					"logo": "telepizza"
+				},
+				{
+					"name": "Sanytol",
+					"logo": "sanytol"
+				}
+			]
+		},
+		"expertise": {
+			"title": "AI Architecture & Engineering Excellence",
+			"mainDescription": "With 18+ years in software engineering and specializing in AI since 2015, I bridge enterprise systems expertise with advanced AI architectures. Starting with TensorFlow and traditional ML, I've evolved to designing intelligent multi-agent systems and RAG architectures. My focus is on building production-ready AI platforms that deliver measurable impact while ensuring security, scalability, and cost-effectiveness.",
+			"areas": [
+				{
+					"number": "1",
+					"title": "LLM Integration & Fine-tuning",
+					"description": "Practical implementation of LLMs in production environments, with proven track record of reducing costs by up to 40% through efficient prompt engineering. Recent projects include customer service automation achieving 85% accurate responses and document processing systems handling 100K+ documents monthly."
+				},
+				{
+					"number": "2",
+					"title": "RAG Systems & Knowledge Management",
+					"description": "Specialized in building retrieval systems that actually work in real-world scenarios. Recent implementations include legal document analysis systems processing 1M+ documents with 92% accuracy and enterprise knowledge bases reducing query time from hours to seconds."
+				},
+				{
+					"number": "3",
+					"title": "Autonomous Agent Systems",
+					"description": "From concept to production: building practical autonomous systems that deliver real business value. Successfully implemented workflow automation reducing processing time by 60% and security monitoring systems capable of handling 10K+ events daily with 95% accuracy in threat detection."
+				},
+				{
+					"number": "4",
+					"title": "Production MLOps & Infrastructure",
+					"description": "Hands-on experience in building and scaling AI infrastructure. Implemented CI/CD pipelines reducing deployment time by 70% and monitoring systems that cut incident response time from hours to minutes. Expertise in cost-efficient scaling from PoC to production."
+				}
+			],
+			"conclusion": "I believe in transparent, results-driven development. My methodology combines technical expertise with practical business sense, ensuring every solution delivers measurable impact. Whether you're starting your AI journey or scaling existing systems, I provide clear documentation, proven implementation patterns, and sustainable architectural decisions."
+		},
+		"valueProposition": {
+			"title": "Why Work With Me?",
+			"items": [
+				{
+					"title": "Structured Collaboration",
+					"description": "Dedicated development blocks with clear async communication. Reserved consultation hours and comprehensive documentation ensure efficient progress tracking and decision-making."
+				},
+				{
+					"title": "AI Implementation Focus",
+					"description": "Specialized in practical AI solutions that deliver real value. From LLMs to ML systems, I help organizations implement AI effectively within their capabilities."
+				},
+				{
+					"title": "Clear Documentation",
+					"description": "Every decision, implementation step, and technical detail is thoroughly documented. This ensures smooth knowledge transfer and enables effective async collaboration."
+				},
+				{
+					"title": "Measurable Progress",
+					"description": "Weekly progress reports and clear milestone tracking ensure you always know the status and impact of your AI implementation, with metrics that matter to your business."
+				}
+			]
+		},
+		"newsletter": {
+			"badge": "Stay Updated",
+			"title": "AI Insights & Implementation Strategies",
+			"description": "Join tech leaders receiving monthly insights on AI architecture, practical implementation guides, and emerging patterns in enterprise AI systems.",
+			"emailPlaceholder": "your@email.com",
+			"buttonText": "Subscribe",
+			"features": ["Monthly digest", "Practical insights", "No spam"]
+		},
+		"featuredPosts": {
+			"badge": "Blog & Insights",
+			"title": "Latest Insights",
+			"description": "Deep dives into AI implementation, architecture patterns, and practical solutions for enterprise environments.",
+			"posts": [
+				{
+					"title": "Building Production-Grade LLM Systems: Architecture & Best Practices",
+					"description": "A comprehensive guide to architecting robust LLM systems that scale, from RAG implementation to performance optimization and cost management.",
+					"date": "2024-01-15",
+					"readTime": "12 min read",
+					"category": "AI Architecture",
+					"tags": ["LLM", "Architecture", "RAG", "Production"],
+					"slug": "llm-systems-guide"
+				},
+				{
+					"title": "Scaling AI Infrastructure: From PoC to Enterprise",
+					"description": "Learn how to build scalable AI infrastructure that supports rapid experimentation while maintaining production-grade reliability and security.",
+					"date": "2024-01-10",
+					"readTime": "10 min read",
+					"category": "MLOps",
+					"tags": ["MLOps", "Infrastructure", "Cloud"],
+					"slug": "ai-infrastructure-guide"
+				},
+				{
+					"title": "Advanced RAG Patterns for Enterprise Knowledge Systems",
+					"description": "Deep dive into advanced RAG architectures, hybrid retrieval strategies, and optimization techniques for building enterprise knowledge systems.",
+					"date": "2024-01-05",
+					"readTime": "15 min read",
+					"category": "Knowledge Systems",
+					"tags": ["RAG", "Knowledge Systems", "Vector DBs"],
+					"slug": "advanced-rag-patterns"
+				}
+			]
+		},
+		"cta": {
+			"title": "Ready to Build Your AI Solution",
+			"description": "Let's discuss your AI implementation needs through structured async collaboration. Book a consultation to explore how we can work together.",
+			"buttonText": "Schedule Free Consultation",
+			"secondaryText": "View Collaboration Process"
+		},
+		"projects": {
+			"title": "Featured Projects",
+			"description": "A selection of recent enterprise AI projects showcasing my expertise in building scalable, production-ready systems that deliver measurable business impact.",
+			"viewAllText": "View all projects",
+			"items": [
+				{
+					"title": "Enterprise LLM Platform",
+					"description": "Designed and implemented a production-ready LLM orchestration system for financial document analysis, with async processing and comprehensive monitoring.",
+					"impact": "65% reduction in processing costs",
+					"tags": ["LLMs", "RAG", "Async Processing", "MLOps"],
+					"date": "2024-01"
+				},
+				{
+					"title": "Knowledge Management System",
+					"description": "Built a scalable RAG-based knowledge retrieval system with async-first architecture, enabling efficient information access across multiple departments.",
+					"impact": "40% improvement in response accuracy",
+					"tags": ["Vector DBs", "RAG", "Enterprise Search"],
+					"date": "2023-12"
+				},
+				{
+					"title": "AI Training Pipeline",
+					"description": "Developed an automated data processing and model training pipeline with comprehensive documentation and async workflows for efficient collaboration.",
+					"impact": "75% reduction in training time",
+					"tags": ["MLOps", "Training", "Documentation"],
+					"date": "2023-11"
+				}
+			]
+		}
+	},
+	"footer": {
+		"logo": {
+			"text": "petruarakiss",
+			"description": "Bridging enterprise systems with advanced AI architectures. Specialized in multi-agent systems and RAG solutions since 2015."
+		},
+		"navigation": {
+			"title": "Navigation",
+			"links": [
+				{ "name": "Home", "href": "/" },
+				{ "name": "Expertise", "href": "/expertise" },
+				{ "name": "Projects", "href": "/projects" },
+				{ "name": "About", "href": "/about" },
+				{ "name": "Blog", "href": "/blog" },
+				{ "name": "Contact", "href": "/contact" }
+			]
+		},
+		"connect": {
+			"title": "Connect",
+			"links": [
+				{ "name": "LinkedIn", "href": "https://linkedin.com/in/petruarakiss" },
+				{ "name": "GitHub", "href": "https://github.com/petruarakiss" },
+				{ "name": "Twitter", "href": "https://twitter.com/petruarakiss" },
+				{ "name": "Email", "href": "mailto:contact@petruarakiss.com" }
+			]
+		},
+		"insights": {
+			"title": "AI Insights",
+			"description": "Exploring the intersection of enterprise systems and AI innovation. From RAG architectures to multi-agent systems, discover practical insights for your AI journey.",
+			"cta": {
+				"text": "Read Latest Articles",
+				"href": "/blog"
+			}
+		},
+		"legal": {
+			"copyright": "© 2024 Petru Arakiss. All rights reserved.",
+			"links": [
+				{ "name": "Privacy Policy", "href": "/privacy" },
+				{ "name": "Terms of Service", "href": "/terms" }
+			]
+		}
+	},
+	"about": {
+		"hero": {
+			"title": "About Me",
+			"subtitle": "Building the Future with AI"
+		},
+		"content": {
+			"introduction": "AI Solutions Architect with a passion for innovation",
+			"mission": "Helping businesses leverage AI technology effectively"
+		}
+	},
+	"expertise": {
+		"hero": {
+			"title": "AI Expertise",
+			"subtitle": "Specialized Knowledge & Skills"
+		},
+		"areas": [
+			{
+				"title": "Multi-Agent Systems & RAG",
+				"description": "Specialized in designing intelligent systems where autonomous agents collaborate through RAG architectures, combining enterprise knowledge with advanced reasoning capabilities.",
+				"capabilities": [
+					{
+						"name": "Agent orchestration frameworks",
+						"description": "Design and implementation of scalable frameworks for managing multiple AI agents in production environments."
+					},
+					{
+						"name": "RAG-enhanced decision making",
+						"description": "Integration of Retrieval Augmented Generation to improve agent decision-making with enterprise knowledge."
+					},
+					{
+						"name": "Secure agent communication",
+						"description": "Implementation of secure protocols for inter-agent communication and data exchange."
+					},
+					{
+						"name": "Knowledge integration pipelines",
+						"description": "Development of efficient pipelines for integrating and updating enterprise knowledge bases."
+					},
+					{
+						"name": "Real-time reasoning systems",
+						"description": "Building systems capable of real-time reasoning and decision-making with minimal latency."
+					}
+				],
+				"metrics": [
+					{
+						"label": "efficiency",
+						"value": "60% faster",
+						"description": "Measured improvement in processing time compared to traditional approaches"
+					},
+					{
+						"label": "accuracy",
+						"value": "95%",
+						"description": "Decision accuracy in production environments"
+					},
+					{
+						"label": "scale",
+						"value": "10K+ daily",
+						"description": "Number of events processed daily in production"
+					}
+				]
+			},
+			{
+				"title": "Large Language Models (LLMs)",
+				"description": "Production-focused LLM implementations that balance performance, cost, and reliability. Specialized in enterprise-grade deployments with measurable ROI.",
+				"capabilities": [
+					{
+						"name": "Hybrid deployment architectures",
+						"description": "Optimized deployment strategies combining cloud and on-premise resources for maximum efficiency."
+					},
+					{
+						"name": "Advanced prompt engineering",
+						"description": "Sophisticated prompt design techniques to achieve consistent and reliable model outputs."
+					},
+					{
+						"name": "Custom model fine-tuning",
+						"description": "Specialized model adaptation for specific domain requirements and use cases."
+					},
+					{
+						"name": "Cost optimization strategies",
+						"description": "Implementation of efficient resource utilization and caching strategies to minimize operational costs."
+					},
+					{
+						"name": "Enterprise security compliance",
+						"description": "Ensuring LLM deployments meet strict enterprise security and privacy requirements."
+					}
+				],
+				"metrics": [
+					{
+						"label": "uptime",
+						"value": "99.9%",
+						"description": "System availability in production environments"
+					},
+					{
+						"label": "cost",
+						"value": "-40%",
+						"description": "Average cost reduction compared to baseline implementations"
+					},
+					{
+						"label": "latency",
+						"value": "<1s",
+						"description": "Average response time for model inference"
+					}
+				]
+			},
+			{
+				"title": "Enterprise AI Integration",
+				"description": "Bridging traditional enterprise systems with modern AI capabilities. Focused on secure, scalable, and maintainable integrations.",
+				"capabilities": [
+					{
+						"name": "Legacy system compatibility",
+						"description": "Seamless integration with existing enterprise infrastructure and legacy systems."
+					},
+					{
+						"name": "Distributed architectures",
+						"description": "Design of robust distributed systems for scalable AI deployments."
+					},
+					{
+						"name": "Real-time data processing",
+						"description": "High-performance data processing pipelines for real-time AI applications."
+					},
+					{
+						"name": "Security & compliance",
+						"description": "Implementation of enterprise-grade security measures and compliance protocols."
+					},
+					{
+						"name": "Scalable infrastructure",
+						"description": "Design of infrastructure that scales efficiently with growing demands."
+					}
+				],
+				"metrics": [
+					{
+						"label": "integration",
+						"value": "100%",
+						"description": "Complete legacy system support and compatibility"
+					},
+					{
+						"label": "security",
+						"value": "0",
+						"description": "Zero security incidents in production"
+					},
+					{
+						"label": "reliability",
+						"value": "99.9%",
+						"description": "System availability and reliability rate"
+					}
+				]
+			},
+			{
+				"title": "MLOps & Infrastructure",
+				"description": "Building and maintaining production AI systems with focus on reliability, monitoring, and operational excellence.",
+				"capabilities": [
+					{
+						"name": "Automated deployment pipelines",
+						"description": "Implementation of efficient CI/CD pipelines for AI model deployment."
+					},
+					{
+						"name": "Performance monitoring",
+						"description": "Comprehensive monitoring systems for AI model performance and health."
+					},
+					{
+						"name": "Resource optimization",
+						"description": "Efficient resource allocation and utilization strategies."
+					},
+					{
+						"name": "Scaling strategies",
+						"description": "Implementation of effective scaling solutions for growing workloads."
+					},
+					{
+						"name": "Incident response systems",
+						"description": "Robust systems for quick detection and resolution of production issues."
+					}
+				],
+				"metrics": [
+					{
+						"label": "deployment",
+						"value": "70% faster",
+						"description": "Improvement in deployment speed with automated pipelines"
+					},
+					{
+						"label": "efficiency",
+						"value": "+45%",
+						"description": "Resource utilization optimization achieved"
+					},
+					{
+						"label": "uptime",
+						"value": "99.99%",
+						"description": "System availability in production"
+					}
+				]
+			}
+		]
+	},
+	"projects": {
+		"hero": {
+			"title": "Featured Projects",
+			"subtitle": "Recent Work & Achievements"
+		},
+		"featured": [
+			{
+				"title": "AI Implementation",
+				"description": "Large-scale AI system deployment",
+				"tags": ["AI", "Architecture", "Implementation"]
+			}
+		]
+	},
+	"contact": {
+		"hero": {
+			"title": "Get in Touch",
+			"subtitle": "Let's Discuss Your Project"
+		},
+		"form": {
+			"title": "Contact Form",
+			"description": "Send me a message and I'll get back to you",
+			"submitButton": "Send Message"
+		}
+	},
+	"blog": {
+		"hero": {
+			"title": "Blog & Insights",
+			"subtitle": "Thoughts on AI & Technology"
+		},
+		"newsletter": {
+			"badge": "Newsletter",
+			"title": "Get AI Implementation Insights",
+			"description": "Join our newsletter for exclusive insights on AI implementation, architecture patterns, and practical solutions. No spam, unsubscribe at any time.",
+			"emailPlaceholder": "Enter your email",
+			"buttonText": "Subscribe",
+			"loadingText": "Subscribing...",
+			"successText": "Subscribed!",
+			"errorText": "Try Again",
+			"socialProof": "Join over 2,000+ developers and AI enthusiasts"
+		}
+	},
+	"common": {
+		"navigation": {
+			"home": "Home",
+			"about": "About",
+			"expertise": "Expertise",
+			"projects": "Projects",
+			"blog": "Blog",
+			"contact": "Contact"
+		},
+		"footer": {
+			"copyright": "© 2024 Petru Arakiss. All rights reserved.",
+			"socialLinks": {
+				"linkedin": "LinkedIn",
+				"github": "GitHub",
+				"twitter": "Twitter"
+			}
+		}
+	},
+	"solutions": {
+		"title": "Enterprise AI Solutions",
+		"introduction": "With 18+ years in the industry, I've evolved from traditional machine learning frameworks to advanced language models and autonomous systems. I've helped industry leaders like Google, BBVA, and Santander transform their AI capabilities, combining deep technical expertise with a focus on building secure, scalable, and cost-efficient production systems.",
+		"areas": [
+			{
+				"title": "LLM Solutions & RAG Systems",
+				"items": [
+					"Custom LLM framework integration with efficient prompt engineering",
+					"Enterprise-grade RAG architectures with vector databases",
+					"Cost optimization and performance tuning for production"
+				]
+			},
+			{
+				"title": "AI Infrastructure & MLOps",
+				"items": [
+					"Production-grade MLOps implementation and monitoring",
+					"Scalable data processing pipelines for AI training",
+					"Secure and efficient model deployment strategies"
+				]
+			},
+			{
+				"title": "Autonomous Systems",
+				"items": [
+					"Autonomous agent architectures for workflow automation",
+					"Intelligent decision-making systems with LLM integration",
+					"Multi-agent systems for complex business processes"
+				]
+			},
+			{
+				"title": "Custom AI Development",
+				"items": [
+					"Tailored AI models for specific business needs",
+					"Integration with existing enterprise systems",
+					"Performance optimization and system maintenance"
+				]
+			}
+		],
+		"conclusion": "My expertise extends to designing architectures where autonomous agents process workflows, analyze security events, and make intelligent decisions. I integrate RAG pipelines and advanced LLM capabilities to create robust solutions for enterprise environments, always focusing on measurable business impact and long-term scalability."
+	},
+	"projects": {
+		"title": "Featured Projects",
+		"description": "A selection of recent enterprise AI projects showcasing my expertise in building scalable, production-ready systems that deliver measurable business impact.",
+		"viewAllText": "View all projects",
+		"items": [
+			{
+				"title": "Enterprise LLM Platform",
+				"description": "Designed and implemented a production-ready LLM orchestration system for financial document analysis, with async processing and comprehensive monitoring.",
+				"impact": "65% reduction in processing costs",
+				"tags": ["LLMs", "RAG", "Async Processing", "MLOps"],
+				"date": "2024-01"
+			},
+			{
+				"title": "Knowledge Management System",
+				"description": "Built a scalable RAG-based knowledge retrieval system with async-first architecture, enabling efficient information access across multiple departments.",
+				"impact": "40% improvement in response accuracy",
+				"tags": ["Vector DBs", "RAG", "Enterprise Search"],
+				"date": "2023-12"
+			},
+			{
+				"title": "AI Training Pipeline",
+				"description": "Developed an automated data processing and model training pipeline with comprehensive documentation and async workflows for efficient collaboration.",
+				"impact": "75% reduction in training time",
+				"tags": ["MLOps", "Training", "Documentation"],
+				"date": "2023-11"
+			}
+		]
+	}
+}
