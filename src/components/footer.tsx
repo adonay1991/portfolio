@@ -8,8 +8,8 @@ export default function Footer() {
 	const footer = useFooterContent();
 
 	return (
-		<footer className="relative py-24">
-			<div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50" />
+		<footer className="relative py-24 bg-[#0A0A0A]">
+			<div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-50" />
 			<div className="container relative">
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 					<div className="space-y-6">

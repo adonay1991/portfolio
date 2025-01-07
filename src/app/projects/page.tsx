@@ -1,217 +1,18 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import DynamicBackground from "@/components/ui/dynamic-background";
+import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
-
-const projects = [
-	{
-		id: "ai-architecture-consulting",
-		period: "2024-P1",
-		title: "AI Architecture Consulting",
-		subtitle: "LLM Implementation and Process Optimization Framework",
-		client: "Global Financial Institution",
-		duration: "4 months",
-		challenge:
-			"The client needed to process and analyze vast amounts of financial documents and research papers, associate insights, and train sector-wise manual analysts while computing.",
-		solution: [
-			"Implemented LLM+RAG+Chain for document processing pipeline",
-			"Integrated model orchestration for efficient resource usage",
-			"Developed custom LLM prompting strategies",
-			"Built real-time data processing workflow",
-		],
-		impact: [
-			{
-				metric: "Efficiency",
-				value: "65%",
-				description: "Improvement in Data Processing Efficiency",
-			},
-			{
-				metric: "Cost",
-				value: "40%",
-				description: "Reduction in Operational Costs",
-			},
-			{
-				metric: "Speed",
-				value: "50x",
-				description: "Improvement in Data Extraction",
-			},
-			{
-				metric: "Accuracy",
-				value: "95%",
-				description: "Accuracy in Data Extraction",
-			},
-		],
-		methodology: [
-			"Agile development with continuous documentation",
-			"Weekly iteration reviews",
-		],
-		technologies: [
-			{ name: "LangChain", color: "emerald" },
-			{ name: "OpenAI", color: "sky" },
-			{ name: "Vector DB", color: "violet" },
-			{ name: "FastAPI", color: "rose" },
-			{ name: "Observability", color: "amber" },
-		],
-	},
-	{
-		id: "ai-research-development",
-		period: "2023-Q4",
-		title: "AI Research & Development",
-		subtitle: "Advanced AI Integration in CAD/CAE Systems",
-		client: "Leading Engineering Software Company",
-		duration: "6 months",
-		challenge:
-			"The client wanted to integrate AI capabilities into their CAD/CAE software to automate design optimization and validation processes.",
-		solution: [
-			"Developed custom ML models for design optimization",
-			"Implemented parallel processing architecture",
-			"Created automated testing framework",
-			"Built real-time optimization pipeline",
-			"Integrated with existing CAD/CAE systems",
-		],
-		impact: [
-			{
-				metric: "Optimization",
-				value: "40%",
-				description: "Improvement in Design Optimization",
-			},
-			{
-				metric: "Speed",
-				value: "50%",
-				description: "Faster Design Iterations",
-			},
-			{
-				metric: "Resources",
-				value: "30%",
-				description: "Reduction in Computational Resources",
-			},
-			{
-				metric: "Adoption",
-				value: "85%",
-				description: "User Adoption Rate",
-			},
-		],
-		methodology: [
-			"Research-driven development",
-			"Continuous performance monitoring",
-		],
-		technologies: [
-			{ name: "PyTorch", color: "orange" },
-			{ name: "TensorFlow", color: "yellow" },
-			{ name: "CUDA", color: "green" },
-			{ name: "C++", color: "blue" },
-			{ name: "Python", color: "red" },
-		],
-	},
-	{
-		id: "etl-solutions",
-		period: "2023-Q3",
-		title: "ETL Solutions Architecture",
-		subtitle: "Enterprise-Scale Data Processing Pipeline",
-		client: "Enterprise Data Analytics Firm",
-		duration: "5 months",
-		challenge:
-			"The client needed to process millions of documents in various formats for AI training, but struggled with scalability and accuracy.",
-		solution: [
-			"Designed distributed ETL architecture",
-			"Implemented data validation pipelines",
-			"Created custom data transformations",
-			"Built automated quality checks",
-			"Developed monitoring dashboard",
-		],
-		impact: [
-			{
-				metric: "Time",
-				value: "75%",
-				description: "Reduction in Processing Time",
-			},
-			{
-				metric: "Quality",
-				value: "99%",
-				description: "Data Quality Score",
-			},
-			{
-				metric: "Volume",
-				value: "5M+",
-				description: "Documents Processed Daily",
-			},
-			{
-				metric: "Savings",
-				value: "60%",
-				description: "Cost Savings in Data Preparation",
-			},
-		],
-		methodology: ["Agile development with weekly written updates"],
-		technologies: [
-			{ name: "Apache Spark", color: "orange" },
-			{ name: "Airflow", color: "sky" },
-			{ name: "PostgreSQL", color: "blue" },
-			{ name: "Python", color: "yellow" },
-			{ name: "Elasticsearch", color: "emerald" },
-		],
-	},
-	{
-		id: "ai-systems-architecture",
-		period: "2023-Q2",
-		title: "AI Systems Architecture",
-		subtitle: "Autonomous Agent System Implementation",
-		client: "Technology Consulting Firm",
-		duration: "3 months",
-		challenge:
-			"The client needed to implement autonomous agents for business process automation but needed guidance on scalability and best practices.",
-		solution: [
-			"Designed scalable agent architecture",
-			"Implemented communication protocols",
-			"Created monitoring systems",
-			"Developed testing framework",
-			"Built deployment pipeline",
-		],
-		impact: [
-			{
-				metric: "Efficiency",
-				value: "60%",
-				description: "Workflow Optimization",
-			},
-			{
-				metric: "Automation",
-				value: "85%",
-				description: "Process Automation",
-			},
-			{
-				metric: "Reliability",
-				value: "99.9%",
-				description: "System Uptime",
-			},
-			{
-				metric: "Scalability",
-				value: "1000+",
-				description: "Concurrent Agents",
-			},
-		],
-		methodology: ["Documentation-driven development"],
-		technologies: [
-			{ name: "LangChain", color: "emerald" },
-			{ name: "FastAPI", color: "sky" },
-			{ name: "Redis", color: "red" },
-			{ name: "PostgreSQL", color: "blue" },
-			{ name: "Docker", color: "cyan" },
-		],
-	},
-];
+import { useProjectsContent } from "@/hooks/useSiteContent";
+import type { Project } from "@/types/content";
 
 export default function ProjectsPage() {
-	const { scrollY } = useScroll();
-	const backgroundY = useTransform(scrollY, [0, 1000], [0, 200]);
+	const { hero, items: projects, cta } = useProjectsContent();
 	useConsoleArt("projects");
 
 	return (
 		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">
-			{/* Dynamic Background */}
-			<DynamicBackground className="opacity-30" />
-
 			<section className="py-24 relative">
 				<div className="container">
 					<motion.div
@@ -251,14 +52,13 @@ export default function ProjectsPage() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-lg text-gray-400 max-w-3xl"
 							>
-								A detailed look at selected enterprise AI implementations,
-								showcasing measurable impact and production-ready solutions.
+								{hero.subtitle}
 							</motion.p>
 						</div>
 
 						{/* Project Cards */}
 						<div className="space-y-12">
-							{projects.map((project, index) => (
+							{projects.map((project: Project, index: number) => (
 								<motion.div
 									key={project.id}
 									initial={{ opacity: 0, y: 20 }}
@@ -326,7 +126,7 @@ export default function ProjectsPage() {
 											<div>
 												<h3 className="text-lg text-white mb-4">Solution</h3>
 												<ul className="space-y-3">
-													{project.solution.map((item) => (
+													{project.solution.map((item: string) => (
 														<motion.li
 															key={`${project.id}-solution-${item}`}
 															initial={{ opacity: 0, x: -20 }}
@@ -397,7 +197,7 @@ export default function ProjectsPage() {
 													Methodology
 												</h3>
 												<ul className="space-y-1">
-													{project.methodology.map((item) => (
+													{project.methodology.map((item: string) => (
 														<li key={item} className="text-gray-400">
 															{item}
 														</li>
@@ -458,17 +258,14 @@ export default function ProjectsPage() {
 							className="glass p-8 rounded-2xl text-center mt-16 border border-transparent hover:border-accent/30 transition-all duration-300 relative group"
 						>
 							<h2 className="text-2xl font-display font-light text-white mb-4 group-hover:text-accent transition-colors duration-300">
-								Looking for Enterprise AI Solutions?
+								{cta.title}
 							</h2>
-							<p className="text-lg text-gray-400 mb-8">
-								Let's discuss how we can implement production-ready AI systems
-								that deliver measurable results for your organization.
-							</p>
+							<p className="text-lg text-gray-400 mb-8">{cta.description}</p>
 							<a
-								href="/contact"
+								href={cta.buttonHref}
 								className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300 group-hover:gap-3"
 							>
-								Start a Conversation
+								{cta.buttonText}
 								<svg
 									className="w-4 h-4"
 									fill="none"
