@@ -256,7 +256,28 @@ type ContactContent = {
 };
 
 type BlogContent = {
-	hero: Hero;
+	navigation: {
+		backToText: string;
+		backAriaLabel: string;
+		readTimeAriaLabel: string;
+	};
+	share: {
+		title: string;
+		shareData: {
+			titlePrefix: string;
+			textPrefix: string;
+		};
+	};
+	hero: Hero & {
+		heading: string;
+		description: string;
+	};
+	filters: {
+		categories: string[];
+		searchPlaceholder: string;
+		clearFiltersText: string;
+		noResultsText: string;
+	};
 	newsletter: {
 		badge: string;
 		title: string;

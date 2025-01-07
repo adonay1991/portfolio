@@ -485,9 +485,29 @@
 		}
 	},
 	"blog": {
+		"navigation": {
+			"backToText": "Back to blog",
+			"backAriaLabel": "Back to blog",
+			"readTimeAriaLabel": "Read time"
+		},
+		"share": {
+			"title": "Share article",
+			"shareData": {
+				"titlePrefix": "",
+				"textPrefix": ""
+			}
+		},
 		"hero": {
 			"title": "Blog & Insights",
-			"subtitle": "Thoughts on AI & Technology"
+			"subtitle": "Thoughts on AI & Technology",
+			"heading": "AI Implementation Insights",
+			"description": "Deep dives into AI architecture, implementation patterns, and practical solutions for enterprise environments."
+		},
+		"filters": {
+			"categories": ["All", "AI Architecture", "MLOps", "Knowledge Systems"],
+			"searchPlaceholder": "Search posts...",
+			"clearFiltersText": "Clear filters",
+			"noResultsText": "No posts found"
 		},
 		"newsletter": {
 			"badge": "Newsletter",
