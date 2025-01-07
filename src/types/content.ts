@@ -170,9 +170,17 @@ type AboutContent = {
 	hero: Hero & {
 		subtitle: string;
 	};
-	content: {
-		introduction: string;
-		mission: string;
+	sections: {
+		id: string;
+		title: string;
+		content?: string[];
+		achievements?: string[];
+	}[];
+	cta: {
+		title: string;
+		description: string;
+		buttonText: string;
+		buttonHref: string;
 	};
 };
 
