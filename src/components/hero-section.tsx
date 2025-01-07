@@ -1,11 +1,15 @@
+"use client";
+
 import type { MotionValue } from "framer-motion";
 import { motion, useScroll, useTransform } from "framer-motion";
 import ParticlesBackground from "./particles-background";
 import HeroButton from "./hero-button";
 import ScrollIndicator from "./scroll-indicator";
 import { useState, useEffect } from "react";
+import { useHomeContent } from "@/hooks/useSiteContent";
 
 export default function HeroSection() {
+	const { hero } = useHomeContent();
 	const { scrollY } = useScroll();
 	const titleY = useTransform(scrollY, [0, 200], [0, 50]);
 	const opacityHero = useTransform(scrollY, [0, 200], [1, 0]);
@@ -46,9 +50,7 @@ export default function HeroSection() {
 						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
 						className="inline-block text-accent font-mono text-[0.7rem] xs:text-xs sm:text-sm tracking-widest uppercase relative"
 					>
-						<span className="relative z-10 px-2 py-1">
-							AI Solutions Architect & Technical Leader
-						</span>
+						<span className="relative z-10 px-2 py-1">{hero.badge}</span>
 						<motion.div
 							className="absolute inset-0 bg-accent/10 -z-10 rounded-md"
 							initial={{ scaleX: 0 }}
@@ -266,30 +268,20 @@ export default function HeroSection() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-						className="text-base xs:text-lg sm:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
+						className="text-gray-400 text-lg sm:text-xl"
 					>
-						Helping tech leaders build scalable AI systems through structured
-						async collaboration. From LLM orchestration to RAG architectures, I
-						architect solutions that deliver measurable ROI while ensuring clear
-						communication and comprehensive documentation for teams worldwide.
+						{hero.description}
 					</motion.p>
-
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-						className="flex flex-col sm:flex-row gap-2 sm:gap-4 pt-2 sm:pt-4"
+						className="flex flex-col sm:flex-row gap-4 pt-4"
 					>
-						<HeroButton
-							href="/contact"
-							variant="primary"
-							text="Schedule a consultation"
-						/>
-						<HeroButton
-							href="/expertise"
-							variant="secondary"
-							text="View my work process"
-						/>
+						<HeroButton href="/contact" primary>
+							{hero.cta.primary}
+						</HeroButton>
+						<HeroButton href="/expertise">{hero.cta.secondary}</HeroButton>
 					</motion.div>
 				</div>
 			</motion.div>
