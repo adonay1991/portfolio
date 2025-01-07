@@ -4,211 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import MetricCard from "@/components/ui/metric-card";
 import CapabilityList from "@/components/ui/capability-list";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
-
-const expertiseAreas = [
-	{
-		title: "Multi-Agent Systems & RAG",
-		description:
-			"Specialized in designing intelligent systems where autonomous agents collaborate through RAG architectures, combining enterprise knowledge with advanced reasoning capabilities.",
-		capabilities: [
-			{
-				name: "Agent orchestration frameworks",
-				description:
-					"Design and implementation of scalable frameworks for managing multiple AI agents in production environments.",
-			},
-			{
-				name: "RAG-enhanced decision making",
-				description:
-					"Integration of Retrieval Augmented Generation to improve agent decision-making with enterprise knowledge.",
-			},
-			{
-				name: "Secure agent communication",
-				description:
-					"Implementation of secure protocols for inter-agent communication and data exchange.",
-			},
-			{
-				name: "Knowledge integration pipelines",
-				description:
-					"Development of efficient pipelines for integrating and updating enterprise knowledge bases.",
-			},
-			{
-				name: "Real-time reasoning systems",
-				description:
-					"Building systems capable of real-time reasoning and decision-making with minimal latency.",
-			},
-		],
-		metrics: [
-			{
-				label: "efficiency",
-				value: "60% faster",
-				description:
-					"Measured improvement in processing time compared to traditional approaches",
-			},
-			{
-				label: "accuracy",
-				value: "95%",
-				description: "Decision accuracy in production environments",
-			},
-			{
-				label: "scale",
-				value: "10K+ daily",
-				description: "Number of events processed daily in production",
-			},
-		],
-	},
-	{
-		title: "Large Language Models (LLMs)",
-		description:
-			"Production-focused LLM implementations that balance performance, cost, and reliability. Specialized in enterprise-grade deployments with measurable ROI.",
-		capabilities: [
-			{
-				name: "Hybrid deployment architectures",
-				description:
-					"Optimized deployment strategies combining cloud and on-premise resources for maximum efficiency.",
-			},
-			{
-				name: "Advanced prompt engineering",
-				description:
-					"Sophisticated prompt design techniques to achieve consistent and reliable model outputs.",
-			},
-			{
-				name: "Custom model fine-tuning",
-				description:
-					"Specialized model adaptation for specific domain requirements and use cases.",
-			},
-			{
-				name: "Cost optimization strategies",
-				description:
-					"Implementation of efficient resource utilization and caching strategies to minimize operational costs.",
-			},
-			{
-				name: "Enterprise security compliance",
-				description:
-					"Ensuring LLM deployments meet strict enterprise security and privacy requirements.",
-			},
-		],
-		metrics: [
-			{
-				label: "uptime",
-				value: "99.9%",
-				description: "System availability in production environments",
-			},
-			{
-				label: "cost",
-				value: "-40%",
-				description:
-					"Average cost reduction compared to baseline implementations",
-			},
-			{
-				label: "latency",
-				value: "<1s",
-				description: "Average response time for model inference",
-			},
-		],
-	},
-	{
-		title: "Enterprise AI Integration",
-		description:
-			"Bridging traditional enterprise systems with modern AI capabilities. Focused on secure, scalable, and maintainable integrations.",
-		capabilities: [
-			{
-				name: "Legacy system compatibility",
-				description:
-					"Seamless integration with existing enterprise infrastructure and legacy systems.",
-			},
-			{
-				name: "Distributed architectures",
-				description:
-					"Design of robust distributed systems for scalable AI deployments.",
-			},
-			{
-				name: "Real-time data processing",
-				description:
-					"High-performance data processing pipelines for real-time AI applications.",
-			},
-			{
-				name: "Security & compliance",
-				description:
-					"Implementation of enterprise-grade security measures and compliance protocols.",
-			},
-			{
-				name: "Scalable infrastructure",
-				description:
-					"Design of infrastructure that scales efficiently with growing demands.",
-			},
-		],
-		metrics: [
-			{
-				label: "integration",
-				value: "100%",
-				description: "Complete legacy system support and compatibility",
-			},
-			{
-				label: "security",
-				value: "0",
-				description: "Zero security incidents in production",
-			},
-			{
-				label: "reliability",
-				value: "99.9%",
-				description: "System availability and reliability rate",
-			},
-		],
-	},
-	{
-		title: "MLOps & Infrastructure",
-		description:
-			"Building and maintaining production AI systems with focus on reliability, monitoring, and operational excellence.",
-		capabilities: [
-			{
-				name: "Automated deployment pipelines",
-				description:
-					"Implementation of efficient CI/CD pipelines for AI model deployment.",
-			},
-			{
-				name: "Performance monitoring",
-				description:
-					"Comprehensive monitoring systems for AI model performance and health.",
-			},
-			{
-				name: "Resource optimization",
-				description:
-					"Efficient resource allocation and utilization strategies.",
-			},
-			{
-				name: "Scaling strategies",
-				description:
-					"Implementation of effective scaling solutions for growing workloads.",
-			},
-			{
-				name: "Incident response systems",
-				description:
-					"Robust systems for quick detection and resolution of production issues.",
-			},
-		],
-		metrics: [
-			{
-				label: "deployment",
-				value: "70% faster",
-				description: "Improvement in deployment speed with automated pipelines",
-			},
-			{
-				label: "efficiency",
-				value: "+45%",
-				description: "Resource utilization optimization achieved",
-			},
-			{
-				label: "uptime",
-				value: "99.99%",
-				description: "System availability in production",
-			},
-		],
-	},
-];
+import { useExpertiseContent } from "@/hooks/useSiteContent";
 
 export default function ExpertisePage() {
 	const { scrollY } = useScroll();
 	const backgroundY = useTransform(scrollY, [0, 1000], [0, 200]);
+	const { hero, areas } = useExpertiseContent();
 	useConsoleArt("expertise");
 
 	return (
@@ -269,7 +70,7 @@ export default function ExpertisePage() {
 						{/* Enhanced Expertise Areas */}
 						<div className="space-y-16">
 							<div className="grid gap-8">
-								{expertiseAreas.map((area, index) => (
+								{areas.map((area, index) => (
 									<motion.div
 										key={area.title}
 										initial={{ opacity: 0, y: 20 }}
@@ -306,7 +107,7 @@ export default function ExpertisePage() {
 														Capabilities
 													</h3>
 													<CapabilityList
-														items={area.capabilities}
+														capabilities={area.capabilities}
 														baseDelay={0.8 + index * 0.1}
 													/>
 												</div>
@@ -319,7 +120,9 @@ export default function ExpertisePage() {
 														{area.metrics.map((metric, metricIndex) => (
 															<MetricCard
 																key={metric.label}
-																{...metric}
+																label={metric.label}
+																value={metric.value}
+																description={metric.description}
 																delay={0.8 + index * 0.1 + metricIndex * 0.1}
 															/>
 														))}

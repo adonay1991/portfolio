@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Send, CheckCircle2, XCircle } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 export default function BlogNewsletterSection() {
+	const { blog } = useSiteContent();
 	const [email, setEmail] = useState("");
 	const [status, setStatus] = useState<
 		"idle" | "loading" | "success" | "error"
@@ -55,7 +57,7 @@ export default function BlogNewsletterSection() {
 				>
 					<Sparkles className="w-5 h-5 text-accent" />
 					<span className="text-accent font-mono text-sm tracking-wider uppercase">
-						Newsletter
+						{blog.newsletter.badge}
 					</span>
 				</motion.div>
 
@@ -66,7 +68,7 @@ export default function BlogNewsletterSection() {
 					viewport={{ once: true }}
 					className="text-2xl sm:text-3xl font-display text-white mb-4"
 				>
-					Get AI Implementation Insights
+					{blog.newsletter.title}
 				</motion.h3>
 
 				<motion.p
@@ -76,9 +78,7 @@ export default function BlogNewsletterSection() {
 					viewport={{ once: true }}
 					className="text-gray-400 mb-8 max-w-2xl"
 				>
-					Join our newsletter for exclusive insights on AI implementation,
-					architecture patterns, and practical solutions. No spam, unsubscribe
-					at any time.
+					{blog.newsletter.description}
 				</motion.p>
 
 				<motion.form
@@ -94,7 +94,7 @@ export default function BlogNewsletterSection() {
 							type="email"
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
-							placeholder="Enter your email"
+							placeholder={blog.newsletter.emailPlaceholder}
 							className="w-full px-4 py-3 bg-black/50 rounded-lg border border-accent/20 text-white placeholder:text-gray-500 focus:outline-none focus:border-accent/50 transition-colors duration-300"
 							disabled={status === "loading" || status === "success"}
 						/>
@@ -148,12 +148,12 @@ export default function BlogNewsletterSection() {
 								<Send className="w-5 h-5" />
 							</motion.div>
 						) : status === "success" ? (
-							"Subscribed!"
+							blog.newsletter.successText
 						) : status === "error" ? (
-							"Try Again"
+							blog.newsletter.errorText
 						) : (
 							<>
-								<span>Subscribe</span>
+								<span>{blog.newsletter.buttonText}</span>
 								<Send className="w-4 h-4" />
 							</>
 						)}
@@ -168,7 +168,7 @@ export default function BlogNewsletterSection() {
 					viewport={{ once: true }}
 					className="mt-6 text-sm text-gray-500"
 				>
-					Join over 2,000+ developers and AI enthusiasts
+					{blog.newsletter.socialProof}
 				</motion.div>
 			</div>
 		</motion.div>

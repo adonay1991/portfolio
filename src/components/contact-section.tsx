@@ -1,8 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 export default function ContactSection() {
+	const { home } = useSiteContent();
+	const { contact } = home;
+
 	return (
 		<section id="contact" className="py-24 bg-[#0A0A0A]">
 			<div className="container">
@@ -14,11 +18,14 @@ export default function ContactSection() {
 					className="text-center max-w-3xl mx-auto mb-16"
 				>
 					<h2 className="font-display text-4xl lg:text-5xl font-light tracking-tight text-white mb-6">
-						Let's <span className="text-accent">Connect</span>
+						{contact.title.split(" ").map((word, index) => (
+							<span key={index} className={index === 1 ? "text-accent" : ""}>
+								{word}{" "}
+							</span>
+						))}
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
-						I'm always interested in hearing about new projects and
-						opportunities. Let's discuss how we can work together.
+						{contact.description}
 					</p>
 				</motion.div>
 
@@ -31,11 +38,11 @@ export default function ContactSection() {
 						className="glass p-8 rounded-2xl"
 					>
 						<h3 className="text-2xl font-display font-light text-white mb-6">
-							Get in Touch
+							{contact.getInTouch.title}
 						</h3>
 						<div className="space-y-4">
 							<a
-								href="mailto:petruarakiss@gmail.com"
+								href={contact.getInTouch.email.href}
 								className="group flex items-center text-gray-400 hover:text-accent transition-colors duration-300"
 							>
 								<svg
@@ -52,10 +59,12 @@ export default function ContactSection() {
 										d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
 									/>
 								</svg>
-								<span className="font-light">petruarakiss@gmail.com</span>
+								<span className="font-light">
+									{contact.getInTouch.email.text}
+								</span>
 							</a>
 							<a
-								href="https://linkedin.com/in/petruarakiss"
+								href={contact.getInTouch.linkedin.href}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="group flex items-center text-gray-400 hover:text-accent transition-colors duration-300"
@@ -74,7 +83,9 @@ export default function ContactSection() {
 										d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
 									/>
 								</svg>
-								<span className="font-light">LinkedIn Profile</span>
+								<span className="font-light">
+									{contact.getInTouch.linkedin.text}
+								</span>
 							</a>
 						</div>
 					</motion.div>
@@ -87,15 +98,10 @@ export default function ContactSection() {
 						className="glass p-8 rounded-2xl"
 					>
 						<h3 className="text-2xl font-display font-light text-white mb-6">
-							Available For
+							{contact.availableFor.title}
 						</h3>
 						<ul className="space-y-4">
-							{[
-								"AI/ML Consulting",
-								"System Architecture Design",
-								"Technical Leadership",
-								"Project Development",
-							].map((item) => (
+							{contact.availableFor.services.map((item) => (
 								<li
 									key={item}
 									className="flex items-center text-gray-400 font-light"
