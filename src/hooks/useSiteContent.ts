@@ -26,7 +26,11 @@ const transformedContent: SiteContent = {
 		featuredProjects: siteContent.home.featuredProjects
 	},
 	footer: siteContent.footer,
-	about: siteContent.about,
+	about: {
+		hero: siteContent.about.hero,
+		sections: siteContent.about.sections,
+		cta: siteContent.about.cta
+	},
 	expertise: siteContent.expertise,
 	projects: siteContent.projects,
 	contact: siteContent.contact,
