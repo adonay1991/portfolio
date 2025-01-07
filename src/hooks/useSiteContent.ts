@@ -1,4 +1,4 @@
-import siteContent from "@/content/site-content.json";
+import siteContent from "../content/site-content.json";
 import type {
 	SiteContent,
 	HomeContent,
@@ -9,10 +9,34 @@ import type {
 	ContactContent,
 	BlogContent,
 	CommonContent,
-} from "@/types/content";
+} from "../types/content";
+
+// Validate and transform the JSON to match our types
+const transformedContent: SiteContent = {
+	metadata: siteContent.metadata,
+	home: {
+		hero: siteContent.home.hero,
+		brands: siteContent.home.brands,
+		expertise: siteContent.home.expertise,
+		valueProposition: siteContent.home.valueProposition,
+		newsletter: siteContent.home.newsletter,
+		featuredPosts: siteContent.home.featuredPosts,
+		cta: siteContent.home.cta,
+		contact: siteContent.home.contact,
+		featuredProjects: siteContent.home.featuredProjects
+	},
+	footer: siteContent.footer,
+	about: siteContent.about,
+	expertise: siteContent.expertise,
+	projects: siteContent.projects,
+	contact: siteContent.contact,
+	blog: siteContent.blog,
+	common: siteContent.common,
+	solutions: siteContent.solutions
+};
 
 export const useSiteContent = () => {
-	return siteContent as SiteContent;
+	return transformedContent;
 };
 
 // Utility hooks for specific sections

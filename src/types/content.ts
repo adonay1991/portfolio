@@ -81,15 +81,18 @@ type ContactSection = {
 	description: string;
 	getInTouch: {
 		title: string;
-		description: string;
-		items: {
-			title: string;
-			description: string;
-		}[];
+		email: {
+			text: string;
+			href: string;
+		};
+		linkedin: {
+			text: string;
+			href: string;
+		};
 	};
 	availableFor: {
 		title: string;
-		items: string[];
+		services: string[];
 	};
 };
 
@@ -109,7 +112,8 @@ type HomeContent = {
 	newsletter: Newsletter;
 	featuredPosts: FeaturedPosts;
 	cta: CTA;
-	projects: {
+	contact: ContactSection;
+	featuredProjects: {
 		title: string;
 		description: string;
 		viewAllText: string;
