@@ -153,7 +153,31 @@
 			"buttonText": "Schedule Free Consultation",
 			"secondaryText": "View Collaboration Process"
 		},
-		"projects": {
+		"contact": {
+			"title": "Get in Touch Today",
+			"description": "Let's discuss how we can implement production-ready AI systems that deliver measurable results for your organization.",
+			"getInTouch": {
+				"title": "Contact Information",
+				"email": {
+					"text": "contact@petruarakiss.com",
+					"href": "mailto:contact@petruarakiss.com"
+				},
+				"linkedin": {
+					"text": "Connect on LinkedIn",
+					"href": "https://linkedin.com/in/petruarakiss"
+				}
+			},
+			"availableFor": {
+				"title": "Available For",
+				"services": [
+					"AI Architecture Consulting",
+					"LLM Implementation",
+					"RAG System Design",
+					"MLOps Setup & Optimization"
+				]
+			}
+		},
+		"featuredProjects": {
 			"title": "Featured Projects",
 			"description": "A selection of recent enterprise AI projects showcasing my expertise in building scalable, production-ready systems that deliver measurable business impact.",
 			"viewAllText": "View all projects",
@@ -410,19 +434,6 @@
 						"description": "System availability in production"
 					}
 				]
-			}
-		]
-	},
-	"projects": {
-		"hero": {
-			"title": "Featured Projects",
-			"subtitle": "Recent Work & Achievements"
-		},
-		"featured": [
-			{
-				"title": "AI Implementation",
-				"description": "Large-scale AI system deployment",
-				"tags": ["AI", "Architecture", "Implementation"]
 			}
 		]
 	},

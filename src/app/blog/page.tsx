@@ -5,8 +5,21 @@ import Link from "next/link";
 import { useState } from "react";
 import NewsletterSection from "@/components/newsletter-section";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
+import type { ReactNode } from "react";
 
-const posts = [
+interface Post {
+	title: string;
+	description: string;
+	date: string;
+	readTime: string;
+	category: string;
+	tags: string[];
+	slug: string;
+	featured?: boolean;
+	icon: ReactNode;
+}
+
+const posts: Post[] = [
 	{
 		title:
 			"Building Production-Grade LLM Systems: Architecture & Best Practices",
@@ -163,7 +176,7 @@ export default function BlogPage() {
 								className="flex flex-col sm:flex-row gap-8 items-center bg-[#0F0F0F] rounded-lg p-6"
 							>
 								<div className="flex gap-6 overflow-x-auto w-full sm:w-auto">
-									{categories.map((category) => (
+									{categories.map((category: string) => (
 										<button
 											key={category}
 											type="button"
@@ -216,7 +229,7 @@ export default function BlogPage() {
 								transition={{ duration: 0.5 }}
 								className="grid gap-6"
 							>
-								{filteredPosts.map((post, index) => (
+								{filteredPosts.map((post: Post, index: number) => (
 									<PostCard key={post.slug} post={post} index={index} />
 								))}
 							</motion.div>
@@ -251,7 +264,12 @@ export default function BlogPage() {
 }
 
 // Post Card Component
-function PostCard({ post, index }) {
+interface PostCardProps {
+	post: Post;
+	index: number;
+}
+
+function PostCard({ post, index }: PostCardProps) {
 	return (
 		<motion.div
 			initial={{ opacity: 0, y: 20 }}
@@ -277,7 +295,7 @@ function PostCard({ post, index }) {
 									{post.description}
 								</p>
 								<div className="flex flex-wrap gap-2">
-									{post.tags.map((tag) => (
+									{post.tags.map((tag: string) => (
 										<span
 											key={tag}
 											className="px-2 py-0.5 text-xs font-medium bg-black/40 text-accent/80 rounded font-mono"

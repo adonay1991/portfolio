@@ -7,6 +7,12 @@ export default function ContactSection() {
 	const { home } = useSiteContent();
 	const { contact } = home;
 
+	// Split title into parts for styling
+	const titleParts = contact.title.split(" ");
+	const firstWord = titleParts[0];
+	const secondWord = titleParts[1];
+	const restOfTitle = titleParts.slice(2).join(" ");
+
 	return (
 		<section id="contact" className="py-24 bg-[#0A0A0A]">
 			<div className="container">
@@ -18,11 +24,9 @@ export default function ContactSection() {
 					className="text-center max-w-3xl mx-auto mb-16"
 				>
 					<h2 className="font-display text-4xl lg:text-5xl font-light tracking-tight text-white mb-6">
-						{contact.title.split(" ").map((word, index) => (
-							<span key={index} className={index === 1 ? "text-accent" : ""}>
-								{word}{" "}
-							</span>
-						))}
+						<span>{firstWord} </span>
+						<span className="text-accent">{secondWord} </span>
+						<span>{restOfTitle}</span>
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
 						{contact.description}
@@ -101,9 +105,9 @@ export default function ContactSection() {
 							{contact.availableFor.title}
 						</h3>
 						<ul className="space-y-4">
-							{contact.availableFor.services.map((item) => (
+							{contact.availableFor.services.map((service: string) => (
 								<li
-									key={item}
+									key={service}
 									className="flex items-center text-gray-400 font-light"
 								>
 									<svg
@@ -120,7 +124,7 @@ export default function ContactSection() {
 											d="M9 12l2 2 4-4"
 										/>
 									</svg>
-									{item}
+									{service}
 								</li>
 							))}
 						</ul>
