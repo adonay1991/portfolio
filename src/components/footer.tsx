@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useFooterContent } from "@/hooks/useSiteContent";
 
 export default function Footer() {
+	const footer = useFooterContent();
+
 	return (
 		<footer className="relative py-24">
 			<div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50" />
@@ -10,29 +15,24 @@ export default function Footer() {
 					<div className="space-y-6">
 						<Link href="/" className="group relative inline-flex items-center">
 							<span className="font-logo text-xl font-medium tracking-tight bg-gradient-to-r from-accent to-white bg-clip-text text-transparent hover:from-white hover:to-accent transition-all duration-500 ease-out">
-								petruarakiss
+								{footer.logo.text}
 							</span>
 							<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
 						</Link>
 						<p className="text-gray-400 text-sm font-light max-w-xs leading-relaxed">
-							Bridging enterprise systems with advanced AI architectures.
-							Specialized in multi-agent systems and RAG solutions since 2015.
+							{footer.logo.description}
 						</p>
 					</div>
 
 					<div className="space-y-6">
-						<h3 className="text-white font-display text-lg">Navigation</h3>
+						<h3 className="text-white font-display text-lg">
+							{footer.navigation.title}
+						</h3>
 						<nav className="flex flex-col space-y-3">
-							{[
-								{ name: "Expertise", href: "/expertise" },
-								{ name: "Projects", href: "/projects" },
-								{ name: "About", href: "/about" },
-								{ name: "Blog", href: "/blog" },
-								{ name: "Contact", href: "/contact" },
-							].map((item) => (
+							{footer.navigation.links.map((item) => (
 								<Link
 									key={item.name}
-									href={item.href}
+									href={item.href || "#"}
 									className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative w-fit"
 								>
 									<span>{item.name}</span>
@@ -43,21 +43,18 @@ export default function Footer() {
 					</div>
 
 					<div className="space-y-6">
-						<h3 className="text-white font-display text-lg">Connect</h3>
+						<h3 className="text-white font-display text-lg">
+							{footer.connect.title}
+						</h3>
 						<nav className="flex flex-col space-y-3">
-							{[
-								{ name: "LinkedIn", href: "https://linkedin.com" },
-								{ name: "GitHub", href: "https://github.com" },
-								{ name: "Twitter", href: "https://twitter.com" },
-								{ name: "Email", href: "mailto:contact@petruarakiss.com" },
-							].map((item) => (
+							{footer.connect.links.map((item) => (
 								<Link
 									key={item.name}
-									href={item.href}
+									href={item.href || "#"}
 									className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative w-fit"
-									target={item.href.startsWith("http") ? "_blank" : undefined}
+									target={item.href?.startsWith("http") ? "_blank" : undefined}
 									rel={
-										item.href.startsWith("http")
+										item.href?.startsWith("http")
 											? "noopener noreferrer"
 											: undefined
 									}
@@ -70,17 +67,17 @@ export default function Footer() {
 					</div>
 
 					<div className="space-y-6">
-						<h3 className="text-white font-display text-lg">AI Insights</h3>
+						<h3 className="text-white font-display text-lg">
+							{footer.insights.title}
+						</h3>
 						<p className="text-gray-400 text-sm font-light leading-relaxed">
-							Exploring the intersection of enterprise systems and AI
-							innovation. From RAG architectures to multi-agent systems,
-							discover practical insights for your AI journey.
+							{footer.insights.description}
 						</p>
 						<Link
-							href="/blog"
+							href={footer.insights.cta.href || "#"}
 							className="group inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
 						>
-							<span className="text-sm">Read Latest Articles</span>
+							<span className="text-sm">{footer.insights.cta.text}</span>
 							<svg
 								className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
 								fill="none"
@@ -102,24 +99,18 @@ export default function Footer() {
 
 				<div className="mt-16 pt-8 border-t border-white/10">
 					<div className="flex flex-col md:flex-row justify-between items-center gap-4">
-						<p className="text-gray-400 text-sm">
-							© {new Date().getFullYear()} Petru Arakiss. All rights reserved.
-						</p>
+						<p className="text-gray-400 text-sm">{footer.legal.copyright}</p>
 						<div className="flex items-center gap-6">
-							<Link
-								href="/privacy"
-								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative"
-							>
-								<span>Privacy Policy</span>
-								<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
-							</Link>
-							<Link
-								href="/terms"
-								className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative"
-							>
-								<span>Terms of Service</span>
-								<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
-							</Link>
+							{footer.legal.links.map((item) => (
+								<Link
+									key={item.name}
+									href={item.href || "#"}
+									className="text-gray-400 hover:text-accent transition-colors duration-300 text-sm group relative"
+								>
+									<span>{item.name}</span>
+									<span className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-300 ease-out group-hover:w-full" />
+								</Link>
+							))}
 						</div>
 					</div>
 				</div>
