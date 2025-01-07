@@ -21,7 +21,7 @@ type HomeHero = {
 	};
 };
 
-type ExpertiseArea = {
+type HomeExpertiseArea = {
 	number: string;
 	title: string;
 	description: string;
@@ -30,7 +30,7 @@ type ExpertiseArea = {
 type HomeExpertise = {
 	title: string;
 	mainDescription: string;
-	areas: ExpertiseArea[];
+	areas: HomeExpertiseArea[];
 	conclusion: string;
 };
 
@@ -76,13 +76,51 @@ type CTA = {
 	buttonText: string;
 };
 
+type ContactSection = {
+	title: string;
+	description: string;
+	getInTouch: {
+		title: string;
+		description: string;
+		items: {
+			title: string;
+			description: string;
+		}[];
+	};
+	availableFor: {
+		title: string;
+		items: string[];
+	};
+};
+
+type BrandsSection = {
+	title: string;
+	companies: {
+		name: string;
+		logo: string;
+	}[];
+};
+
 type HomeContent = {
 	hero: HomeHero;
+	brands: BrandsSection;
 	expertise: HomeExpertise;
 	valueProposition: ValueProposition;
 	newsletter: Newsletter;
 	featuredPosts: FeaturedPosts;
 	cta: CTA;
+	projects: {
+		title: string;
+		description: string;
+		viewAllText: string;
+		items: {
+			title: string;
+			description: string;
+			impact: string;
+			tags: string[];
+			date: string;
+		}[];
+	};
 };
 
 // Footer Types
@@ -134,21 +172,66 @@ type AboutContent = {
 	};
 };
 
+type ExpertiseCapability = {
+	name: string;
+	description: string;
+};
+
+type ExpertiseMetric = {
+	label: string;
+	value: string;
+	description: string;
+};
+
+type ExpertiseArea = {
+	title: string;
+	description: string;
+	capabilities: ExpertiseCapability[];
+	metrics: ExpertiseMetric[];
+};
+
 type ExpertiseContent = {
 	hero: Hero;
-	areas: {
-		title: string;
-		description: string;
-	}[];
+	areas: ExpertiseArea[];
+};
+
+type ProjectTechnology = {
+	name: string;
+	color: string;
+};
+
+type ProjectImpact = {
+	metric: string;
+	value: string;
+	description: string;
+};
+
+type Project = {
+	id: string;
+	period: string;
+	title: string;
+	subtitle: string;
+	client: string;
+	duration: string;
+	challenge: string;
+	solution: string[];
+	impact: ProjectImpact[];
+	methodology: string[];
+	technologies: ProjectTechnology[];
 };
 
 type ProjectsContent = {
-	hero: Hero;
-	featured: {
+	hero: {
+		title: string;
+		subtitle: string;
+	};
+	items: Project[];
+	cta: {
 		title: string;
 		description: string;
-		tags: string[];
-	}[];
+		buttonText: string;
+		buttonHref: string;
+	};
 };
 
 type ContactContent = {
@@ -162,6 +245,17 @@ type ContactContent = {
 
 type BlogContent = {
 	hero: Hero;
+	newsletter: {
+		badge: string;
+		title: string;
+		description: string;
+		emailPlaceholder: string;
+		buttonText: string;
+		loadingText: string;
+		successText: string;
+		errorText: string;
+		socialProof: string;
+	};
 };
 
 type CommonContent = {
@@ -174,6 +268,16 @@ type CommonContent = {
 			[key: string]: string;
 		};
 	};
+};
+
+type SolutionsContent = {
+	title: string;
+	introduction: string;
+	areas: {
+		title: string;
+		items: string[];
+	}[];
+	conclusion: string;
 };
 
 // Main Site Content Type
@@ -191,6 +295,7 @@ export type SiteContent = {
 	contact: ContactContent;
 	blog: BlogContent;
 	common: CommonContent;
+	solutions: SolutionsContent;
 };
 
 // Export specific section types
@@ -203,10 +308,16 @@ export type {
 	ContactContent,
 	BlogContent,
 	CommonContent,
+	SolutionsContent,
 	// Utility types
 	Link,
 	Hero,
 	BlogPost,
-	ExpertiseArea,
+	HomeExpertiseArea,
 	ValuePropositionItem,
+	ExpertiseCapability,
+	ExpertiseMetric,
+	Project,
+	ProjectTechnology,
+	ProjectImpact
 };
