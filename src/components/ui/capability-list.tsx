@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/tooltip";
 
 interface CapabilityListProps {
-	items: Array<{
+	capabilities: Array<{
 		name: string;
 		description?: string;
 	}>;
@@ -16,14 +16,14 @@ interface CapabilityListProps {
 }
 
 export default function CapabilityList({
-	items,
+	capabilities,
 	baseDelay = 0,
 }: CapabilityListProps) {
 	return (
 		<div className="space-y-4">
-			{items.map((item, index) => (
+			{capabilities.map((capability, index) => (
 				<motion.div
-					key={item.name}
+					key={capability.name}
 					initial={{ opacity: 0, x: -20 }}
 					whileInView={{ opacity: 1, x: 0 }}
 					viewport={{ once: true }}
@@ -41,18 +41,18 @@ export default function CapabilityList({
 										<span className="relative inline-flex rounded-full h-2 w-2 bg-accent group-hover:bg-accent/80" />
 									</div>
 									<span className="group-hover:text-white transition-colors duration-300">
-										{item.name}
+										{capability.name}
 									</span>
 								</div>
 							</TooltipTrigger>
-							{item.description && (
+							{capability.description && (
 								<TooltipContent side="right" className="max-w-xs">
-									<p>{item.description}</p>
+									<p>{capability.description}</p>
 								</TooltipContent>
 							)}
 						</Tooltip>
 					</TooltipProvider>
-					{index < items.length - 1 && (
+					{index < capabilities.length - 1 && (
 						<Separator className="my-4 bg-accent/10" />
 					)}
 				</motion.div>
