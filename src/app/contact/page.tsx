@@ -32,6 +32,7 @@ import {
 	Loader2,
 	ArrowLeft,
 	ArrowRight,
+	Check,
 } from "lucide-react";
 import {
 	Tooltip,
@@ -243,7 +244,7 @@ export default function ContactPage() {
 	const renderServiceSelection = () => (
 		<div className="space-y-16">
 			{/* Trust Indicators */}
-			<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+			<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
 				{[
 					{
 						icon: Shield,
@@ -266,21 +267,24 @@ export default function ContactPage() {
 						description: "Enterprise-grade security",
 					},
 				].map(({ icon: Icon, label, description }) => (
-					<motion.div
+					<motion.button
 						key={label}
-						initial={{ opacity: 0, y: 20 }}
+						initial={{ opacity: 0, y: 10 }}
 						animate={{ opacity: 1, y: 0 }}
-						whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-						className="flex flex-col items-center justify-center p-3 bg-white/[0.02] border border-accent/5 rounded-lg hover:border-accent/20 transition-colors duration-200"
+						whileHover={{ scale: 1.01, transition: { duration: 0.2 } }}
+						className="focus-within:ring-2 focus-within:ring-accent/20 outline-none group"
+						aria-label={label}
 					>
-						<Icon className="w-5 h-5 text-accent/80 mb-2" />
-						<span className="text-xs font-medium text-white/80 mb-1">
-							{label}
-						</span>
-						<span className="text-[10px] text-center text-gray-500">
-							{description}
-						</span>
-					</motion.div>
+						<div className="flex flex-col items-center justify-center p-3 bg-white/[0.02] border border-accent/5 rounded-lg hover:border-accent/20 transition-all duration-300">
+							<Icon className="w-5 h-5 text-accent/70 group-hover:text-accent/90 transition-colors duration-300 mb-2" />
+							<span className="text-xs font-medium text-white/70 group-hover:text-white/90 transition-colors duration-300 mb-1">
+								{label}
+							</span>
+							<span className="text-[10px] text-center text-gray-500 group-hover:text-gray-400 transition-colors duration-300">
+								{description}
+							</span>
+						</div>
+					</motion.button>
 				))}
 			</div>
 
@@ -290,31 +294,39 @@ export default function ContactPage() {
 					Select Your Service Package
 				</h3>
 				<div className="space-y-16">
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
 						{serviceOptions.slice(0, 2).map((service) => (
-							<motion.div
+							<motion.button
 								key={service.value}
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
-								whileHover={{ scale: 1.02 }}
-								whileTap={{ scale: 0.98 }}
+								whileHover={{ scale: 1.01 }}
+								whileTap={{ scale: 0.99 }}
+								className="focus-within:ring-2 focus-within:ring-accent/20 rounded-xl outline-none"
+								aria-label={`Select ${service.label}`}
+								onClick={() => {
+									form.setValue("serviceType", service.value);
+									// Haptic feedback if available
+									if (window.navigator.vibrate) {
+										window.navigator.vibrate(50);
+									}
+								}}
 							>
 								<Card
 									className={cn(
-										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full",
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full rounded-xl will-change-transform",
 										form.watch("serviceType") === service.value
 											? "border-accent bg-gradient-to-br from-accent/20 via-accent/10 to-transparent shadow-lg shadow-accent/20"
 											: "border-gray-800 hover:border-accent bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent hover:shadow-lg hover:shadow-accent/10",
 									)}
-									onClick={() => form.setValue("serviceType", service.value)}
 								>
 									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
 										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
 									</div>
 
 									<CardHeader className="pb-6">
-										<div className="flex items-start justify-between">
-											<div>
+										<div className="flex items-start justify-between gap-4">
+											<div className="flex-1">
 												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
@@ -339,7 +351,7 @@ export default function ContactPage() {
 													opacity:
 														form.watch("serviceType") === service.value ? 1 : 0,
 												}}
-												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
+												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center shrink-0"
 											>
 												<CheckCircle2 className="w-6 h-6 text-black" />
 											</motion.div>
@@ -363,7 +375,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															LLM integration & RAG architecture design
@@ -376,7 +388,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Production-ready implementation patterns
@@ -393,7 +405,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Multi-agent system development
@@ -406,7 +418,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Scalable RAG implementation
@@ -423,7 +435,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Practical LLM implementation workshops
@@ -436,7 +448,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															RAG & vector database optimization
@@ -453,7 +465,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Architecture & performance review
@@ -466,7 +478,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Implementation roadmap planning
@@ -477,35 +489,43 @@ export default function ContactPage() {
 										</div>
 									</CardContent>
 								</Card>
-							</motion.div>
+							</motion.button>
 						))}
 					</div>
 
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
 						{serviceOptions.slice(2).map((service) => (
-							<motion.div
+							<motion.button
 								key={service.value}
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
-								whileHover={{ scale: 1.02 }}
-								whileTap={{ scale: 0.98 }}
+								whileHover={{ scale: 1.01 }}
+								whileTap={{ scale: 0.99 }}
+								className="focus-within:ring-2 focus-within:ring-accent/20 rounded-xl outline-none"
+								aria-label={`Select ${service.label}`}
+								onClick={() => {
+									form.setValue("serviceType", service.value);
+									// Haptic feedback if available
+									if (window.navigator.vibrate) {
+										window.navigator.vibrate(50);
+									}
+								}}
 							>
 								<Card
 									className={cn(
-										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full",
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full rounded-xl will-change-transform",
 										form.watch("serviceType") === service.value
 											? "border-accent bg-gradient-to-br from-accent/20 via-accent/10 to-transparent shadow-lg shadow-accent/20"
 											: "border-gray-800 hover:border-accent bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent hover:shadow-lg hover:shadow-accent/10",
 									)}
-									onClick={() => form.setValue("serviceType", service.value)}
 								>
 									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
 										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
 									</div>
 
 									<CardHeader className="pb-6">
-										<div className="flex items-start justify-between">
-											<div>
+										<div className="flex items-start justify-between gap-4">
+											<div className="flex-1">
 												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
@@ -530,7 +550,7 @@ export default function ContactPage() {
 													opacity:
 														form.watch("serviceType") === service.value ? 1 : 0,
 												}}
-												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
+												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center shrink-0"
 											>
 												<CheckCircle2 className="w-6 h-6 text-black" />
 											</motion.div>
@@ -554,7 +574,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															LLM integration & RAG architecture design
@@ -567,7 +587,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Production-ready implementation patterns
@@ -584,7 +604,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Multi-agent system development
@@ -597,7 +617,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Scalable RAG implementation
@@ -614,7 +634,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Practical LLM implementation workshops
@@ -627,7 +647,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															RAG & vector database optimization
@@ -644,7 +664,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.1 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Architecture & performance review
@@ -657,7 +677,7 @@ export default function ContactPage() {
 														transition={{ delay: 0.2 }}
 													>
 														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<CheckCircle2 className="w-4 h-4 text-accent" />
+															<Check className="w-4 h-4 text-accent" />
 														</div>
 														<span className="group-hover:text-gray-300 transition-colors duration-200">
 															Implementation roadmap planning
@@ -668,32 +688,11 @@ export default function ContactPage() {
 										</div>
 									</CardContent>
 								</Card>
-							</motion.div>
+							</motion.button>
 						))}
 					</div>
 				</div>
 			</div>
-
-			<motion.div
-				className="text-center space-y-4"
-				initial={{ opacity: 0, y: 20 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ delay: 0.3 }}
-			>
-				<p className="text-sm text-gray-400">
-					Trusted by innovative teams at{" "}
-					<span className="text-gray-300 font-medium">Fortune 500</span>{" "}
-					companies and fast-growing{" "}
-					<span className="text-gray-300 font-medium">AI-first startups</span>
-				</p>
-				<div className="flex items-center justify-center space-x-2">
-					<span className="text-xs text-gray-500">
-						Average project success rate:
-					</span>
-					<span className="text-sm text-accent font-medium">95%</span>
-				</div>
-			</motion.div>
-			<FormMessage />
 		</div>
 	);
 
@@ -1173,12 +1172,15 @@ export default function ContactPage() {
 					</motion.div>
 
 					<Form {...form}>
-						<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+						<form
+							onSubmit={form.handleSubmit(onSubmit)}
+							className="space-y-6 max-w-[95vw] mx-auto"
+						>
 							<motion.div
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.5, delay: 0.3 }}
-								className="bg-white/5 border border-accent/20 rounded-xl sm:rounded-2xl p-4 sm:p-8"
+								className="bg-white/5 border border-accent/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8"
 							>
 								<AnimatePresence mode="wait">
 									<motion.div
