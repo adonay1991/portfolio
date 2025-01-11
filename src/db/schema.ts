@@ -10,7 +10,6 @@ import {
 	decimal,
 } from "drizzle-orm/pg-core";
 
-// Tabla para leads/usuarios
 export const leads = pgTable("leads", {
 	id: uuid("id").defaultRandom().primaryKey(),
 	email: varchar("email", { length: 255 }).unique(),
@@ -23,7 +22,6 @@ export const leads = pgTable("leads", {
 	status: varchar("status", { length: 50 }).default("new"),
 });
 
-// Tabla para eventos de tracking
 export const events = pgTable("events", {
 	id: uuid("id").defaultRandom().primaryKey(),
 	leadId: uuid("lead_id").references(() => leads.id),
@@ -34,7 +32,6 @@ export const events = pgTable("events", {
 	sessionId: uuid("session_id"),
 });
 
-// Tabla para submissions del formulario
 export const formSubmissions = pgTable("form_submissions", {
 	id: uuid("id").defaultRandom().primaryKey(),
 	leadId: uuid("lead_id").references(() => leads.id),
@@ -47,7 +44,6 @@ export const formSubmissions = pgTable("form_submissions", {
 	submittedAt: timestamp("submitted_at").defaultNow(),
 });
 
-// Tabla para tracking del progreso del formulario
 export const formProgress = pgTable("form_progress", {
 	id: uuid("id").defaultRandom().primaryKey(),
 	leadId: uuid("lead_id").references(() => leads.id),
@@ -59,13 +55,12 @@ export const formProgress = pgTable("form_progress", {
 	completed: boolean("completed").default(false),
 });
 
-// Tabla para tracking de lecturas del blog
 export const blogReads = pgTable("blog_reads", {
 	id: uuid("id").defaultRandom().primaryKey(),
 	leadId: uuid("lead_id").references(() => leads.id),
 	postSlug: varchar("post_slug", { length: 255 }).notNull(),
-	readTime: integer("read_time"), // en segundos
-	completionRate: integer("completion_rate"), // porcentaje 0-100
+	readTime: integer("read_time"), 
+	completionRate: integer("completion_rate"),
 	timestamp: timestamp("timestamp").defaultNow(),
 });
 

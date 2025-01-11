@@ -106,13 +106,23 @@ export class Analytics {
       const events = [...this.queue];
       this.queue = [];
 
+      console.log("Flushing events to server:", events);
+
       // Ejemplo de envío a un endpoint
-      await fetch("/api/analytics/events", {
+      const response = await fetch("/api/analytics/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ events }),
       });
+
+      const data = await response.json();
+      console.log("Server response:", data);
+
+      if (!response.ok) {
+        throw new Error(`Server responded with status ${response.status}: ${JSON.stringify(data)}`);
+      }
     } catch (error) {
+      console.error("Error flushing events:", error);
       this.config.onError(error as Error);
       // Reintegrar eventos fallidos a la cola
       this.queue.unshift(...this.queue);
