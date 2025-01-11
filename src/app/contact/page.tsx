@@ -66,41 +66,48 @@ const serviceOptions: ServiceOption[] = [
 	{
 		value: "consulting",
 		label: "AI Strategy & Architecture",
-		description: "Technical guidance for AI implementation success",
+		description:
+			"Transform your AI vision into reality with expert guidance and proven enterprise patterns. Receive your tailored strategy within 48 hours of submission.",
 		pricing: {
 			type: "Monthly Retainer",
-			amount: "8,000€/month",
-			duration: "3-month minimum",
+			amount: "Starting at €8,000/month",
+			duration:
+				"3-month commitment with async-first collaboration and clear deliverables",
 		},
 	},
 	{
 		value: "development",
 		label: "AI Development",
-		description: "From PoC to production-ready AI solutions",
+		description:
+			"Get production-ready AI solutions with measurable ROI. Specialized in RAG and multi-agent systems. Detailed project scope within 24 hours.",
 		pricing: {
 			type: "Project Based",
-			amount: "From 25,000€",
-			duration: "2-4 months",
+			amount: "From €25,000/project",
+			duration:
+				"Efficient async development process with weekly written updates",
 		},
 	},
 	{
 		value: "training",
 		label: "Technical AI Training",
-		description: "Hands-on LLM and AI development workshops",
+		description:
+			"Level up your team's AI capabilities through structured async learning. Self-paced workshops with expert guidance via collaborative docs.",
 		pricing: {
 			type: "Workshop Package",
-			amount: "6,000€",
-			duration: "2-day intensive",
+			amount: "From €6,000/program",
+			duration:
+				"Flexible async format with direct access to materials and support",
 		},
 	},
 	{
 		value: "other",
 		label: "Technical Assessment",
-		description: "Deep-dive into your AI implementation needs",
+		description:
+			"Receive a comprehensive AI readiness evaluation and strategic roadmap. Written analysis delivered within 48 hours of our async consultation.",
 		pricing: {
-			type: "One-time Session",
-			amount: "1,500€",
-			duration: "4-hour session",
+			type: "Strategic Session",
+			amount: "From €1,500/session",
+			duration: "4-hour async deep-dive with detailed written recommendations",
 		},
 	},
 ];
@@ -109,26 +116,26 @@ const formSections = [
 	{
 		id: "service" as const,
 		title: "Service Type",
-		description: "Choose your service",
-		tooltip: "Select the type of service that best fits your needs",
+		description: "Choose Your Path",
+		tooltip: "Select a service to receive a tailored async proposal",
 	},
 	{
 		id: "details" as const,
 		title: "Project Details",
-		description: "Define your project",
-		tooltip: "Provide details about your project",
+		description: "Share Your Context",
+		tooltip: "Provide your requirements for a detailed written response",
 	},
 	{
 		id: "contact" as const,
 		title: "Contact Info",
-		description: "Tell us about yourself",
-		tooltip: "Provide your contact information",
+		description: "Enable Collaboration",
+		tooltip: "Share your preferred async communication channels",
 	},
 	{
 		id: "review" as const,
 		title: "Review & Terms",
-		description: "Review and confirm",
-		tooltip: "Review your choices and accept terms",
+		description: "Start Your Journey",
+		tooltip: "Submit your request for a detailed proposal within 24-48 hours",
 	},
 ] as const;
 
