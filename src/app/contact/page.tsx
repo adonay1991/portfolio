@@ -51,6 +51,7 @@ import ContentSection from "@/components/content-section";
 import { useState } from "react";
 import Link from "next/link";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
+import { useFormTracking, useAnalytics } from "@/lib/analytics";
 
 type ServiceOption = {
 	value: "consulting" | "development" | "training" | "other";
@@ -158,6 +159,17 @@ export default function ContactPage() {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [isSubmitted, setIsSubmitted] = useState(false);
 
+	// Analytics integration
+	const analytics = useAnalytics();
+	const { trackStep, trackCompletion } = useFormTracking({
+		formId: "contact",
+		onStepChange: (step) => {
+			if (process.env.NODE_ENV === "development") {
+				console.log(`Form step changed to: ${step}`);
+			}
+		},
+	});
+
 	const canProceed = React.useMemo(() => {
 		const serviceType = form.watch("serviceType");
 
@@ -189,12 +201,24 @@ export default function ContactPage() {
 			switch (currentStep) {
 				case "service":
 					setCurrentStep("details");
+					trackStep("details", {
+						serviceType: form.watch("serviceType"),
+					});
 					break;
 				case "details":
 					setCurrentStep("contact");
+					trackStep("contact", {
+						description: form.watch("description"),
+					});
 					break;
 				case "contact":
 					setCurrentStep("review");
+					trackStep("review", {
+						name: form.watch("name"),
+						email: form.watch("email"),
+						company: form.watch("company"),
+						role: form.watch("role"),
+					});
 					break;
 				case "review":
 					form.handleSubmit(onSubmit)();
@@ -220,8 +244,23 @@ export default function ContactPage() {
 	const onSubmit = async (data: FormData) => {
 		try {
 			setIsSubmitting(true);
+
+			// Identificar al lead
+			analytics.identify({
+				email: data.email,
+				name: data.name,
+				company: data.company,
+				role: data.role,
+			});
+
+			// Trackear la submission completa
+			trackCompletion({
+				...data,
+				submittedAt: new Date().toISOString(),
+			});
+
 			// TODO: Replace with your actual API endpoint
-			await new Promise((resolve) => setTimeout(resolve, 2000)); // Simulated API call
+			await new Promise((resolve) => setTimeout(resolve, 2000));
 
 			// Send email notification
 			await fetch("/api/contact", {
