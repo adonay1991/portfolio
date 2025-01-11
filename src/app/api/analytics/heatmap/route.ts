@@ -2,6 +2,13 @@ import { NextResponse } from "next/server";
 import { getDB } from "@/lib/db";
 import { events } from "@/lib/db/schema";
 import { eq, and, gte } from "drizzle-orm";
+import { sql } from "drizzle-orm";
+
+interface HeatmapData {
+  x: number;
+  y: number;
+  type: string;
+}
 
 export async function GET(request: Request) {
   try {
@@ -11,34 +18,50 @@ export async function GET(request: Request) {
 
     const db = getDB();
 
-    // Calcular la fecha límite según el rango de tiempo
+    // Calculate time range
     const now = new Date();
-    let startDate = new Date();
-    switch (timeRange) {
-      case "7d":
-        startDate.setDate(now.getDate() - 7);
-        break;
-      case "30d":
-        startDate.setDate(now.getDate() - 30);
-        break;
-      default: // 24h
-        startDate.setDate(now.getDate() - 1);
-    }
+    const startDate = (() => {
+      const date = new Date();
+      switch (timeRange) {
+        case "7d":
+          date.setDate(now.getDate() - 7);
+          break;
+        case "30d":
+          date.setDate(now.getDate() - 30);
+          break;
+        default: // 24h
+          date.setDate(now.getDate() - 1);
+      }
+      return date;
+    })();
 
-    // Obtener eventos de interacción
-    const results = await db
+    // Get interaction events
+    const rawResults = await db
       .select({
-        x: events.data.x,
-        y: events.data.y,
+        data: events.data,
       })
       .from(events)
       .where(
         and(
           eq(events.type, "heatmap_interaction"),
-          eq(events.data.type, type),
+          sql`${events.data}->>'type' = ${type}::text`,
           gte(events.timestamp, startDate)
         )
       );
+
+    // Process results and ensure data exists
+    const results = rawResults
+      .map(result => {
+        const data = result.data as HeatmapData | null;
+        if (!data || typeof data.x !== 'number' || typeof data.y !== 'number') {
+          return null;
+        }
+        return {
+          x: data.x,
+          y: data.y
+        };
+      })
+      .filter((item): item is { x: number; y: number } => item !== null);
 
     return NextResponse.json({ results });
   } catch (error) {
