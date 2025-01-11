@@ -30,6 +30,8 @@ import {
 	Award,
 	Lock,
 	Loader2,
+	ArrowLeft,
+	ArrowRight,
 } from "lucide-react";
 import {
 	Tooltip,
@@ -67,45 +69,44 @@ const serviceOptions: ServiceOption[] = [
 		value: "consulting",
 		label: "AI Strategy & Architecture",
 		description:
-			"Transform your AI vision into reality through clear, written guidance and proven enterprise patterns. Detailed strategy document within 48 hours.",
+			"Enterprise-grade AI architecture design with focus on LLM integration and RAG systems. Get your tailored strategy document within 48 hours.",
 		pricing: {
 			type: "Monthly Retainer",
 			amount: "Starting at €8,000/month",
-			duration:
-				"3-month commitment – Clear deliverables, no unnecessary meetings",
+			duration: "3-month commitment with documented weekly progress",
 		},
 	},
 	{
 		value: "development",
 		label: "AI Development",
 		description:
-			"Production-ready AI solutions with measurable ROI. Specialized in RAG and multi-agent systems. Detailed scope document within 24 hours.",
+			"Production-ready AI solutions specializing in RAG architectures and multi-agent systems. From PoC to scalable implementation.",
 		pricing: {
 			type: "Project Based",
 			amount: "From €25,000/project",
-			duration: "Efficient development with documented weekly progress",
+			duration: "Timeline based on project scope with weekly written updates",
 		},
 	},
 	{
 		value: "training",
 		label: "Technical AI Training",
 		description:
-			"Level up your team through structured self-paced learning. Expert guidance via collaborative docs and comprehensive written materials.",
+			"Hands-on LLM and AI development workshops focused on practical implementation. Self-paced materials and expert guidance.",
 		pricing: {
 			type: "Workshop Package",
 			amount: "From €6,000/program",
-			duration: "Self-paced format with direct access to resources",
+			duration: "Flexible format adapted to your team's needs",
 		},
 	},
 	{
 		value: "other",
 		label: "Technical Assessment",
 		description:
-			"Comprehensive AI readiness evaluation delivered in writing. Clear, actionable recommendations within 48 hours of submission.",
+			"Deep-dive evaluation of your AI readiness and implementation opportunities. Includes architecture review and optimization strategies.",
 		pricing: {
 			type: "Strategic Session",
 			amount: "From €1,500/session",
-			duration: "4-hour guided assessment with detailed documentation",
+			duration: "4-hour intensive with detailed recommendations",
 		},
 	},
 ];
@@ -240,43 +241,89 @@ export default function ContactPage() {
 	};
 
 	const renderServiceSelection = () => (
-		<div className="space-y-6">
-			<FormField
-				control={form.control}
-				name="serviceType"
-				render={({ field }) => (
-					<FormItem>
-						<FormLabel className="text-base sm:text-lg font-medium mb-4">
-							What type of project are you looking for?
-						</FormLabel>
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-							{serviceOptions.map((service) => (
+		<div className="space-y-16">
+			{/* Trust Indicators */}
+			<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+				{[
+					{
+						icon: Shield,
+						label: "Client Confidentiality",
+						description: "Your data is secure",
+					},
+					{
+						icon: Building2,
+						label: "AI Solutions Expert",
+						description: "Since 2015",
+					},
+					{
+						icon: Award,
+						label: "Proven Track Record",
+						description: "Fortune 500 clients",
+					},
+					{
+						icon: Lock,
+						label: "Secure Process",
+						description: "Enterprise-grade security",
+					},
+				].map(({ icon: Icon, label, description }) => (
+					<motion.div
+						key={label}
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: 1, y: 0 }}
+						whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
+						className="flex flex-col items-center justify-center p-3 bg-white/[0.02] border border-accent/5 rounded-lg hover:border-accent/20 transition-colors duration-200"
+					>
+						<Icon className="w-5 h-5 text-accent/80 mb-2" />
+						<span className="text-xs font-medium text-white/80 mb-1">
+							{label}
+						</span>
+						<span className="text-[10px] text-center text-gray-500">
+							{description}
+						</span>
+					</motion.div>
+				))}
+			</div>
+
+			{/* Service Selection Title */}
+			<div className="space-y-8">
+				<h3 className="text-xl text-white/90 font-medium">
+					Select Your Service Package
+				</h3>
+				<div className="space-y-16">
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+						{serviceOptions.slice(0, 2).map((service) => (
+							<motion.div
+								key={service.value}
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								whileHover={{ scale: 1.02 }}
+								whileTap={{ scale: 0.98 }}
+							>
 								<Card
-									key={service.value}
 									className={cn(
-										"group relative transition-all duration-300 cursor-pointer border overflow-hidden transform hover:scale-[1.02]",
-										field.value === service.value
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full",
+										form.watch("serviceType") === service.value
 											? "border-accent bg-gradient-to-br from-accent/20 via-accent/10 to-transparent shadow-lg shadow-accent/20"
 											: "border-gray-800 hover:border-accent bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent hover:shadow-lg hover:shadow-accent/10",
 									)}
-									onClick={() => field.onChange(service.value)}
+									onClick={() => form.setValue("serviceType", service.value)}
 								>
 									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
 										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
 									</div>
 
-									<CardHeader className="pb-4">
+									<CardHeader className="pb-6">
 										<div className="flex items-start justify-between">
 											<div>
-												<CardTitle className="text-xl text-white group-hover:text-accent transition-colors duration-300">
+												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
-												<div className="mt-4 mb-2">
-													<span className="text-accent font-medium text-lg">
+												<div className="mt-4">
+													<span className="text-accent font-medium text-xl tracking-tight">
 														{service.pricing.amount}
 													</span>
 													{service.pricing.duration && (
-														<span className="text-sm text-gray-400 ml-2">
+														<span className="text-sm text-gray-400 ml-3 block mt-1">
 															{service.pricing.duration}
 														</span>
 													)}
@@ -285,12 +332,16 @@ export default function ContactPage() {
 											<motion.div
 												initial={{ scale: 0.5, opacity: 0 }}
 												animate={{
-													scale: field.value === service.value ? 1 : 0.5,
-													opacity: field.value === service.value ? 1 : 0,
+													scale:
+														form.watch("serviceType") === service.value
+															? 1
+															: 0.5,
+													opacity:
+														form.watch("serviceType") === service.value ? 1 : 0,
 												}}
-												className="w-8 h-8 rounded-full bg-accent flex items-center justify-center"
+												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
 											>
-												<CheckCircle2 className="w-5 h-5 text-black" />
+												<CheckCircle2 className="w-6 h-6 text-black" />
 											</motion.div>
 										</div>
 									</CardHeader>
@@ -302,64 +353,347 @@ export default function ContactPage() {
 											</CardDescription>
 										</div>
 
-										<div className="space-y-3 pt-4 border-t border-accent/10">
+										<div className="space-y-4 pt-4 border-t border-accent/10">
 											{service.value === "consulting" && (
 												<>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Strategic AI roadmap development</span>
-													</div>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Technical architecture guidance</span>
-													</div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															LLM integration & RAG architecture design
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Production-ready implementation patterns
+														</span>
+													</motion.div>
 												</>
 											)}
 											{service.value === "development" && (
 												<>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Custom AI solution development</span>
-													</div>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>End-to-end implementation</span>
-													</div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Multi-agent system development
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Scalable RAG implementation
+														</span>
+													</motion.div>
 												</>
 											)}
 											{service.value === "training" && (
 												<>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Hands-on workshops</span>
-													</div>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Customized learning paths</span>
-													</div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Practical LLM implementation workshops
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															RAG & vector database optimization
+														</span>
+													</motion.div>
 												</>
 											)}
 											{service.value === "other" && (
 												<>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Tailored to your needs</span>
-													</div>
-													<div className="flex items-center text-sm text-gray-400">
-														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
-														<span>Flexible engagement models</span>
-													</div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Architecture & performance review
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Implementation roadmap planning
+														</span>
+													</motion.div>
 												</>
 											)}
 										</div>
 									</CardContent>
 								</Card>
-							))}
-						</div>
-						<FormMessage />
-					</FormItem>
-				)}
-			/>
+							</motion.div>
+						))}
+					</div>
+
+					<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+						{serviceOptions.slice(2).map((service) => (
+							<motion.div
+								key={service.value}
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								whileHover={{ scale: 1.02 }}
+								whileTap={{ scale: 0.98 }}
+							>
+								<Card
+									className={cn(
+										"group relative transition-all duration-300 cursor-pointer border overflow-hidden h-full",
+										form.watch("serviceType") === service.value
+											? "border-accent bg-gradient-to-br from-accent/20 via-accent/10 to-transparent shadow-lg shadow-accent/20"
+											: "border-gray-800 hover:border-accent bg-gradient-to-br from-white/5 via-white/[0.02] to-transparent hover:shadow-lg hover:shadow-accent/10",
+									)}
+									onClick={() => form.setValue("serviceType", service.value)}
+								>
+									<div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
+									</div>
+
+									<CardHeader className="pb-6">
+										<div className="flex items-start justify-between">
+											<div>
+												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
+													{service.label}
+												</CardTitle>
+												<div className="mt-4">
+													<span className="text-accent font-medium text-xl tracking-tight">
+														{service.pricing.amount}
+													</span>
+													{service.pricing.duration && (
+														<span className="text-sm text-gray-400 ml-3 block mt-1">
+															{service.pricing.duration}
+														</span>
+													)}
+												</div>
+											</div>
+											<motion.div
+												initial={{ scale: 0.5, opacity: 0 }}
+												animate={{
+													scale:
+														form.watch("serviceType") === service.value
+															? 1
+															: 0.5,
+													opacity:
+														form.watch("serviceType") === service.value ? 1 : 0,
+												}}
+												className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
+											>
+												<CheckCircle2 className="w-6 h-6 text-black" />
+											</motion.div>
+										</div>
+									</CardHeader>
+
+									<CardContent className="space-y-6">
+										<div>
+											<CardDescription className="text-base text-gray-300 leading-relaxed">
+												{service.description}
+											</CardDescription>
+										</div>
+
+										<div className="space-y-4 pt-4 border-t border-accent/10">
+											{service.value === "consulting" && (
+												<>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															LLM integration & RAG architecture design
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Production-ready implementation patterns
+														</span>
+													</motion.div>
+												</>
+											)}
+											{service.value === "development" && (
+												<>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Multi-agent system development
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Scalable RAG implementation
+														</span>
+													</motion.div>
+												</>
+											)}
+											{service.value === "training" && (
+												<>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Practical LLM implementation workshops
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															RAG & vector database optimization
+														</span>
+													</motion.div>
+												</>
+											)}
+											{service.value === "other" && (
+												<>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.1 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Architecture & performance review
+														</span>
+													</motion.div>
+													<motion.div
+														className="flex items-start text-sm text-gray-400"
+														initial={{ opacity: 0, x: -20 }}
+														animate={{ opacity: 1, x: 0 }}
+														transition={{ delay: 0.2 }}
+													>
+														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+															<CheckCircle2 className="w-4 h-4 text-accent" />
+														</div>
+														<span className="group-hover:text-gray-300 transition-colors duration-200">
+															Implementation roadmap planning
+														</span>
+													</motion.div>
+												</>
+											)}
+										</div>
+									</CardContent>
+								</Card>
+							</motion.div>
+						))}
+					</div>
+				</div>
+			</div>
+
+			<motion.div
+				className="text-center space-y-4"
+				initial={{ opacity: 0, y: 20 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{ delay: 0.3 }}
+			>
+				<p className="text-sm text-gray-400">
+					Trusted by innovative teams at{" "}
+					<span className="text-gray-300 font-medium">Fortune 500</span>{" "}
+					companies and fast-growing{" "}
+					<span className="text-gray-300 font-medium">AI-first startups</span>
+				</p>
+				<div className="flex items-center justify-center space-x-2">
+					<span className="text-xs text-gray-500">
+						Average project success rate:
+					</span>
+					<span className="text-sm text-accent font-medium">95%</span>
+				</div>
+			</motion.div>
+			<FormMessage />
 		</div>
 	);
 
@@ -658,6 +992,53 @@ export default function ContactPage() {
 		</div>
 	);
 
+	const renderActionButtons = () => (
+		<div className="flex justify-between items-center pt-6 border-t border-accent/10">
+			<motion.button
+				type="button"
+				onClick={handleBack}
+				disabled={currentStep === "service" || isSubmitting}
+				whileHover={{ scale: 1.02, x: -5 }}
+				whileTap={{ scale: 0.98 }}
+				className={cn(
+					"px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center space-x-2",
+					currentStep === "service"
+						? "opacity-0 pointer-events-none"
+						: "text-gray-400 hover:text-accent",
+					isSubmitting && "opacity-50 cursor-not-allowed",
+				)}
+			>
+				<ArrowLeft className="w-4 h-4" />
+				<span>Back</span>
+			</motion.button>
+
+			<motion.button
+				type={currentStep === "review" ? "submit" : "button"}
+				onClick={currentStep !== "review" ? handleNext : undefined}
+				disabled={!canProceed || isSubmitting}
+				whileHover={{ scale: 1.02, x: 5 }}
+				whileTap={{ scale: 0.98 }}
+				className={cn(
+					"px-8 py-3 rounded-lg font-medium transition-all duration-300 min-w-[160px] flex items-center justify-center space-x-2",
+					canProceed && !isSubmitting
+						? "bg-accent text-black hover:bg-accent/90"
+						: "bg-white/5 text-gray-400 cursor-not-allowed",
+				)}
+			>
+				{isSubmitting ? (
+					<Loader2 className="w-5 h-5 animate-spin" />
+				) : (
+					<>
+						<span>
+							{currentStep === "review" ? "Start Collaboration" : "Continue"}
+						</span>
+						<ArrowRight className="w-4 h-4" />
+					</>
+				)}
+			</motion.button>
+		</div>
+	);
+
 	if (isSubmitted) {
 		return (
 			<ContentSection badge="THANK YOU" title="Your Request Has Been Received">
@@ -808,38 +1189,7 @@ export default function ContactPage() {
 										transition={{ duration: 0.2 }}
 									>
 										{currentStep === "service" && (
-											<div className="space-y-8">
-												{/* Trust Indicators - Solo mostrados en el primer paso */}
-												<div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-													{[
-														{
-															icon: Shield,
-															label: "Client Confidentiality",
-														},
-														{
-															icon: Building2,
-															label: "AI Solutions Expert",
-														},
-														{
-															icon: Award,
-															label: "Proven Track Record",
-														},
-														{
-															icon: Lock,
-															label: "Secure Process",
-														},
-													].map(({ icon: Icon, label }) => (
-														<div
-															key={label}
-															className="flex flex-col items-center justify-center p-4 bg-white/5 border border-accent/10 rounded-lg"
-														>
-															<Icon className="w-6 h-6 text-accent mb-2" />
-															<span className="text-xs text-center text-gray-400">
-																{label}
-															</span>
-														</div>
-													))}
-												</div>
+											<div className="space-y-16">
 												{renderServiceSelection()}
 											</div>
 										)}
@@ -849,46 +1199,7 @@ export default function ContactPage() {
 									</motion.div>
 								</AnimatePresence>
 
-								<div className="flex justify-between items-center pt-4 border-t border-accent/10">
-									<motion.button
-										type="button"
-										onClick={handleBack}
-										disabled={currentStep === "service" || isSubmitting}
-										whileHover={{ scale: 1.02 }}
-										whileTap={{ scale: 0.98 }}
-										className={cn(
-											"px-6 py-2 rounded-lg font-medium transition-all duration-300",
-											currentStep === "service"
-												? "opacity-0 pointer-events-none"
-												: "text-gray-400 hover:text-accent",
-											isSubmitting && "opacity-50 cursor-not-allowed",
-										)}
-									>
-										Back
-									</motion.button>
-
-									<motion.button
-										type={currentStep === "review" ? "submit" : "button"}
-										onClick={currentStep !== "review" ? handleNext : undefined}
-										disabled={!canProceed || isSubmitting}
-										whileHover={{ scale: 1.02 }}
-										whileTap={{ scale: 0.98 }}
-										className={cn(
-											"px-6 py-2 rounded-lg font-medium transition-all duration-300 min-w-[100px] flex items-center justify-center",
-											canProceed && !isSubmitting
-												? "bg-accent text-black hover:bg-accent/90"
-												: "bg-white/5 text-gray-400 cursor-not-allowed",
-										)}
-									>
-										{isSubmitting ? (
-											<Loader2 className="w-5 h-5 animate-spin" />
-										) : currentStep === "review" ? (
-											"Submit"
-										) : (
-											"Continue"
-										)}
-									</motion.button>
-								</div>
+								{renderActionButtons()}
 							</motion.div>
 						</form>
 					</Form>
