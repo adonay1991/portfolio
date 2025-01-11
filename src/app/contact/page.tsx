@@ -246,10 +246,10 @@ export default function ContactPage() {
 				name="serviceType"
 				render={({ field }) => (
 					<FormItem>
-						<FormLabel className="text-base sm:text-lg font-medium">
+						<FormLabel className="text-base sm:text-lg font-medium mb-4">
 							What type of project are you looking for?
 						</FormLabel>
-						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
 							{serviceOptions.map((service) => (
 								<Card
 									key={service.value}
@@ -265,15 +265,22 @@ export default function ContactPage() {
 										<div className="absolute inset-[-100%] bg-gradient-to-r from-transparent via-accent/10 to-transparent animate-shimmer" />
 									</div>
 
-									<CardHeader>
+									<CardHeader className="pb-4">
 										<div className="flex items-start justify-between">
-											<div className="space-y-1">
+											<div>
 												<CardTitle className="text-xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
-												<CardDescription className="text-base group-hover:text-gray-300 transition-colors duration-300">
-													{service.description}
-												</CardDescription>
+												<div className="mt-4 mb-2">
+													<span className="text-accent font-medium text-lg">
+														{service.pricing.amount}
+													</span>
+													{service.pricing.duration && (
+														<span className="text-sm text-gray-400 ml-2">
+															{service.pricing.duration}
+														</span>
+													)}
+												</div>
 											</div>
 											<motion.div
 												initial={{ scale: 0.5, opacity: 0 }}
@@ -287,70 +294,63 @@ export default function ContactPage() {
 											</motion.div>
 										</div>
 									</CardHeader>
-									<CardContent>
-										<div className="space-y-4">
-											<div className="space-y-2">
-												{service.value === "consulting" && (
-													<>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Strategic AI roadmap development</span>
-														</div>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Technical architecture guidance</span>
-														</div>
-													</>
-												)}
-												{service.value === "development" && (
-													<>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Custom AI solution development</span>
-														</div>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>End-to-end implementation</span>
-														</div>
-													</>
-												)}
-												{service.value === "training" && (
-													<>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Hands-on workshops</span>
-														</div>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Customized learning paths</span>
-														</div>
-													</>
-												)}
-												{service.value === "other" && (
-													<>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Tailored to your needs</span>
-														</div>
-														<div className="flex items-center text-sm text-gray-400">
-															<CheckCircle2 className="w-4 h-4 mr-2 text-accent" />
-															<span>Flexible engagement models</span>
-														</div>
-													</>
-												)}
-											</div>
-											<div className="pt-4 border-t border-accent/10">
-												<div className="flex items-baseline space-x-2">
-													<span className="text-lg font-medium text-accent">
-														{service.pricing.amount}
-													</span>
-													{service.pricing.duration && (
-														<span className="text-sm text-gray-500">
-															{service.pricing.duration}
-														</span>
-													)}
-												</div>
-											</div>
+
+									<CardContent className="space-y-6">
+										<div>
+											<CardDescription className="text-base text-gray-300 leading-relaxed">
+												{service.description}
+											</CardDescription>
+										</div>
+
+										<div className="space-y-3 pt-4 border-t border-accent/10">
+											{service.value === "consulting" && (
+												<>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Strategic AI roadmap development</span>
+													</div>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Technical architecture guidance</span>
+													</div>
+												</>
+											)}
+											{service.value === "development" && (
+												<>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Custom AI solution development</span>
+													</div>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>End-to-end implementation</span>
+													</div>
+												</>
+											)}
+											{service.value === "training" && (
+												<>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Hands-on workshops</span>
+													</div>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Customized learning paths</span>
+													</div>
+												</>
+											)}
+											{service.value === "other" && (
+												<>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Tailored to your needs</span>
+													</div>
+													<div className="flex items-center text-sm text-gray-400">
+														<CheckCircle2 className="w-4 h-4 mr-3 text-accent shrink-0" />
+														<span>Flexible engagement models</span>
+													</div>
+												</>
+											)}
 										</div>
 									</CardContent>
 								</Card>
