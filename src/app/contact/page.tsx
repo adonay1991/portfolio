@@ -67,47 +67,45 @@ const serviceOptions: ServiceOption[] = [
 		value: "consulting",
 		label: "AI Strategy & Architecture",
 		description:
-			"Transform your AI vision into reality with expert guidance and proven enterprise patterns. Receive your tailored strategy within 48 hours of submission.",
+			"Transform your AI vision into reality through clear, written guidance and proven enterprise patterns. Detailed strategy document within 48 hours.",
 		pricing: {
 			type: "Monthly Retainer",
 			amount: "Starting at €8,000/month",
 			duration:
-				"3-month commitment with async-first collaboration and clear deliverables",
+				"3-month commitment – Clear deliverables, no unnecessary meetings",
 		},
 	},
 	{
 		value: "development",
 		label: "AI Development",
 		description:
-			"Get production-ready AI solutions with measurable ROI. Specialized in RAG and multi-agent systems. Detailed project scope within 24 hours.",
+			"Production-ready AI solutions with measurable ROI. Specialized in RAG and multi-agent systems. Detailed scope document within 24 hours.",
 		pricing: {
 			type: "Project Based",
 			amount: "From €25,000/project",
-			duration:
-				"Efficient async development process with weekly written updates",
+			duration: "Efficient development with documented weekly progress",
 		},
 	},
 	{
 		value: "training",
 		label: "Technical AI Training",
 		description:
-			"Level up your team's AI capabilities through structured async learning. Self-paced workshops with expert guidance via collaborative docs.",
+			"Level up your team through structured self-paced learning. Expert guidance via collaborative docs and comprehensive written materials.",
 		pricing: {
 			type: "Workshop Package",
 			amount: "From €6,000/program",
-			duration:
-				"Flexible async format with direct access to materials and support",
+			duration: "Self-paced format with direct access to resources",
 		},
 	},
 	{
 		value: "other",
 		label: "Technical Assessment",
 		description:
-			"Receive a comprehensive AI readiness evaluation and strategic roadmap. Written analysis delivered within 48 hours of our async consultation.",
+			"Comprehensive AI readiness evaluation delivered in writing. Clear, actionable recommendations within 48 hours of submission.",
 		pricing: {
 			type: "Strategic Session",
 			amount: "From €1,500/session",
-			duration: "4-hour async deep-dive with detailed written recommendations",
+			duration: "4-hour guided assessment with detailed documentation",
 		},
 	},
 ];
@@ -116,26 +114,26 @@ const formSections = [
 	{
 		id: "service" as const,
 		title: "Service Type",
-		description: "Choose Your Path",
-		tooltip: "Select a service to receive a tailored async proposal",
+		description: "Select Your Service",
+		tooltip: "Choose a service to receive a detailed written proposal",
 	},
 	{
 		id: "details" as const,
 		title: "Project Details",
-		description: "Share Your Context",
-		tooltip: "Provide your requirements for a detailed written response",
+		description: "Document Your Needs",
+		tooltip: "Share your requirements for a comprehensive written response",
 	},
 	{
 		id: "contact" as const,
 		title: "Contact Info",
-		description: "Enable Collaboration",
-		tooltip: "Share your preferred async communication channels",
+		description: "Setup Communication",
+		tooltip: "Establish clear async communication channels",
 	},
 	{
 		id: "review" as const,
 		title: "Review & Terms",
-		description: "Start Your Journey",
-		tooltip: "Submit your request for a detailed proposal within 24-48 hours",
+		description: "Begin Collaboration",
+		tooltip: "Start your efficient, meeting-free AI journey",
 	},
 ] as const;
 
@@ -662,7 +660,7 @@ export default function ContactPage() {
 
 	if (isSubmitted) {
 		return (
-			<ContentSection badge="THANK YOU" title="Your Message Has Been Sent">
+			<ContentSection badge="THANK YOU" title="Your Request Has Been Received">
 				<div className="max-w-4xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
 					<motion.div
 						initial={{ opacity: 0, y: 20 }}
@@ -673,12 +671,12 @@ export default function ContactPage() {
 							<CheckCircle2 className="w-8 h-8 text-accent" />
 						</div>
 						<h3 className="text-xl sm:text-2xl text-white font-medium">
-							I'll Be In Touch Soon
+							Expect Your Detailed Proposal Within 48 Hours
 						</h3>
 						<p className="text-gray-400 max-w-2xl mx-auto">
-							Thank you for reaching out. I'll review your project details and
-							get back to you within 24-48 hours with next steps. In the
-							meantime, you can check out my blog for insights on AI
+							Thank you for choosing our async-first collaboration approach.
+							You'll receive a comprehensive written proposal tailored to your
+							needs. Meanwhile, explore our blog for insights on AI
 							implementation.
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -686,7 +684,7 @@ export default function ContactPage() {
 								href="/blog"
 								className="inline-flex items-center justify-center px-6 py-3 border border-accent text-accent hover:bg-accent hover:text-black rounded-lg transition-colors duration-200"
 							>
-								Read the Blog
+								Read AI Insights
 							</Link>
 							<Link
 								href="/"
