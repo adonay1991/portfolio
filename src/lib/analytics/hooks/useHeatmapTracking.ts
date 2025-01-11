@@ -26,8 +26,8 @@ const getCssSelector = (element: Element | null): string => {
       path.unshift(selector);
       break;
     }
-    if (current.className) {
-      selector += `.${current.className.split(" ").join(".")}`;
+    if (current?.classList?.length) {
+      selector += `.${Array.from(current.classList).join(".")}`;
     }
     path.unshift(selector);
     current = current.parentElement;
