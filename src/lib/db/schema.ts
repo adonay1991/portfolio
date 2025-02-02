@@ -47,7 +47,7 @@ export const events = pgTable("events", {
   sessionId: uuid("session_id").notNull(),
   timestamp: timestamp("timestamp").defaultNow().notNull(),
   page: text("page"),
-  data: jsonb("data").$type<EventData>().default({}),
+  data: jsonb("data").$type<EventData>().default({ type: "" }),
 });
 
 export const blogReads = pgTable("blog_reads", {
@@ -64,7 +64,7 @@ export const formProgress = pgTable("form_progress", {
   leadId: uuid("lead_id").references(() => leads.id),
   formId: text("form_id").notNull(),
   currentStep: text("current_step").notNull(),
-  data: jsonb("data").$type<FormData>().default({}),
+  data: jsonb("data").$type<FormData>().default({ email: "", name: "", message: "" }),
   completed: text("completed").default("false").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -73,7 +73,7 @@ export const formSubmissions = pgTable("form_submissions", {
   id: uuid("id").primaryKey().defaultRandom(),
   leadId: uuid("lead_id").references(() => leads.id),
   formId: text("form_id").notNull(),
-  data: jsonb("data").$type<FormData>().default({}),
+  data: jsonb("data").$type<FormData>().default({ email: "", name: "", message: "" }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -81,6 +81,6 @@ export const interactions = pgTable("interactions", {
   id: uuid("id").primaryKey().defaultRandom(),
   leadId: uuid("lead_id").references(() => leads.id),
   type: text("type").notNull(),
-  data: jsonb("data").$type<InteractionData>().default({}),
+  data: jsonb("data").$type<InteractionData>().default({ type: "default" }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 }); 
