@@ -57,11 +57,7 @@ type ServiceOption = {
 	value: "consulting" | "development" | "training" | "other";
 	label: string;
 	description: string;
-	pricing: {
-		type: string;
-		amount: string;
-		duration?: string;
-	};
+	features: string[];
 };
 
 type FormStep = "service" | "details" | "contact" | "review";
@@ -72,44 +68,48 @@ const serviceOptions: ServiceOption[] = [
 		label: "AI Strategy & Architecture",
 		description:
 			"Enterprise-grade AI architecture design with focus on LLM integration and RAG systems. Get your tailored strategy document within 48 hours.",
-		pricing: {
-			type: "Monthly Retainer",
-			amount: "Starting at €8,000/month",
-			duration: "3-month commitment with documented weekly progress",
-		},
+		features: [
+			"LLM integration & RAG architecture design",
+			"Production-ready implementation patterns",
+			"Scalable system architecture",
+			"Best practices & optimization strategies"
+		],
 	},
 	{
 		value: "development",
 		label: "AI Development",
 		description:
 			"Production-ready AI solutions specializing in RAG architectures and multi-agent systems. From PoC to scalable implementation.",
-		pricing: {
-			type: "Project Based",
-			amount: "From €25,000/project",
-			duration: "Timeline based on project scope with weekly written updates",
-		},
+		features: [
+			"End-to-end AI implementation",
+			"Multi-agent system development",
+			"Scalable RAG implementation",
+			"Production deployment support"
+		],
 	},
 	{
 		value: "training",
 		label: "Technical AI Training",
 		description:
 			"Hands-on LLM and AI development workshops focused on practical implementation. Self-paced materials and expert guidance.",
-		pricing: {
-			type: "Workshop Package",
-			amount: "From €6,000/program",
-			duration: "Flexible format adapted to your team's needs",
-		},
+		features: [
+			"Practical LLM implementation workshops",
+			"RAG & vector database optimization",
+			"Custom training materials",
+			"Hands-on exercises & code reviews"
+		],
 	},
 	{
 		value: "other",
 		label: "Technical Assessment",
 		description:
 			"Deep-dive evaluation of your AI readiness and implementation opportunities. Includes architecture review and optimization strategies.",
-		pricing: {
-			type: "Strategic Session",
-			amount: "From €1,500/session",
-			duration: "4-hour intensive with detailed recommendations",
-		},
+		features: [
+			"Architecture & performance review",
+			"Implementation roadmap planning",
+			"Security & scalability audit",
+			"Detailed recommendations report"
+		],
 	},
 ];
 
@@ -369,16 +369,9 @@ export default function ContactPage() {
 												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
-												<div className="mt-4">
-													<span className="text-accent font-medium text-xl tracking-tight">
-														{service.pricing.amount}
-													</span>
-													{service.pricing.duration && (
-														<span className="text-sm text-gray-400 ml-3 block mt-1">
-															{service.pricing.duration}
-														</span>
-													)}
-												</div>
+												<p className="mt-2 text-sm text-gray-400">
+													{service.description}
+												</p>
 											</div>
 											<motion.div
 												initial={{ scale: 0.5, opacity: 0 }}
@@ -397,134 +390,24 @@ export default function ContactPage() {
 										</div>
 									</CardHeader>
 
-									<CardContent className="space-y-6">
-										<div>
-											<CardDescription className="text-base text-gray-300 leading-relaxed">
-												{service.description}
-											</CardDescription>
-										</div>
-
-										<div className="space-y-4 pt-4 border-t border-accent/10">
-											{service.value === "consulting" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															LLM integration & RAG architecture design
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Production-ready implementation patterns
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "development" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Multi-agent system development
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Scalable RAG implementation
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "training" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Practical LLM implementation workshops
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															RAG & vector database optimization
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "other" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Architecture & performance review
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Implementation roadmap planning
-														</span>
-													</motion.div>
-												</>
-											)}
+									<CardContent>
+										<div className="space-y-3">
+											{service.features.map((feature, index) => (
+												<motion.div
+													key={`${service.value}-${feature}`}
+													className="flex items-start text-sm text-gray-400"
+													initial={{ opacity: 0, x: -20 }}
+													animate={{ opacity: 1, x: 0 }}
+													transition={{ delay: index * 0.1 }}
+												>
+													<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+														<Check className="w-4 h-4 text-accent" />
+													</div>
+													<span className="group-hover:text-gray-300 transition-colors duration-200">
+														{feature}
+													</span>
+												</motion.div>
+											))}
 										</div>
 									</CardContent>
 								</Card>
@@ -568,16 +451,9 @@ export default function ContactPage() {
 												<CardTitle className="text-2xl text-white group-hover:text-accent transition-colors duration-300">
 													{service.label}
 												</CardTitle>
-												<div className="mt-4">
-													<span className="text-accent font-medium text-xl tracking-tight">
-														{service.pricing.amount}
-													</span>
-													{service.pricing.duration && (
-														<span className="text-sm text-gray-400 ml-3 block mt-1">
-															{service.pricing.duration}
-														</span>
-													)}
-												</div>
+												<p className="mt-2 text-sm text-gray-400">
+													{service.description}
+												</p>
 											</div>
 											<motion.div
 												initial={{ scale: 0.5, opacity: 0 }}
@@ -596,134 +472,24 @@ export default function ContactPage() {
 										</div>
 									</CardHeader>
 
-									<CardContent className="space-y-6">
-										<div>
-											<CardDescription className="text-base text-gray-300 leading-relaxed">
-												{service.description}
-											</CardDescription>
-										</div>
-
-										<div className="space-y-4 pt-4 border-t border-accent/10">
-											{service.value === "consulting" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															LLM integration & RAG architecture design
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Production-ready implementation patterns
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "development" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Multi-agent system development
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Scalable RAG implementation
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "training" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Practical LLM implementation workshops
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															RAG & vector database optimization
-														</span>
-													</motion.div>
-												</>
-											)}
-											{service.value === "other" && (
-												<>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.1 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Architecture & performance review
-														</span>
-													</motion.div>
-													<motion.div
-														className="flex items-start text-sm text-gray-400"
-														initial={{ opacity: 0, x: -20 }}
-														animate={{ opacity: 1, x: 0 }}
-														transition={{ delay: 0.2 }}
-													>
-														<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-															<Check className="w-4 h-4 text-accent" />
-														</div>
-														<span className="group-hover:text-gray-300 transition-colors duration-200">
-															Implementation roadmap planning
-														</span>
-													</motion.div>
-												</>
-											)}
+									<CardContent>
+										<div className="space-y-3">
+											{service.features.map((feature, index) => (
+												<motion.div
+													key={`${service.value}-${feature}`}
+													className="flex items-start text-sm text-gray-400"
+													initial={{ opacity: 0, x: -20 }}
+													animate={{ opacity: 1, x: 0 }}
+													transition={{ delay: index * 0.1 }}
+												>
+													<div className="bg-accent/10 rounded-full p-1.5 mr-3 mt-0.5 shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
+														<Check className="w-4 h-4 text-accent" />
+													</div>
+													<span className="group-hover:text-gray-300 transition-colors duration-200">
+														{feature}
+													</span>
+												</motion.div>
+											))}
 										</div>
 									</CardContent>
 								</Card>
@@ -946,16 +712,6 @@ export default function ContactPage() {
 								serviceOptions.find(
 									(s) => s.value === form.watch("serviceType"),
 								)?.label
-							}
-						</dd>
-					</div>
-					<div className="flex justify-between">
-						<dt className="text-gray-400">Pricing:</dt>
-						<dd className="text-white font-medium">
-							{
-								serviceOptions.find(
-									(s) => s.value === form.watch("serviceType"),
-								)?.pricing.amount
 							}
 						</dd>
 					</div>

@@ -75,7 +75,8 @@ export function HeatmapView() {
 					max = Math.max(max, newCount);
 				}
 
-				for (const [key, count] of pointCounts.entries()) {
+				// Convertir el Map a Array para iteración compatible
+				for (const [key, count] of Array.from(pointCounts.entries())) {
 					const [x, y] = key.split(",").map(Number);
 					heatmapData.push({ x, y, value: count });
 				}
