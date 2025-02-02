@@ -10,9 +10,17 @@ export type EventType =
   | "form_start"
   | "form_step"
   | "form_complete"
+  | "form_abandon"
   | "blog_read"
   | "blog_scroll"
-  | "custom";
+  | "blog_engagement"
+  | "blog_complete"
+  | "heatmap_interaction"
+  | "performance_metric"
+  | "performance_navigation"
+  | "performance_resources"
+  | "custom"
+  | "identify";
 
 // Interfaces principales
 export interface Lead {

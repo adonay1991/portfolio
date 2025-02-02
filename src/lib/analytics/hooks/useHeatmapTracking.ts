@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { useAnalytics } from "../core/context";
 import { throttle } from "../utils/throttle";
 
@@ -38,17 +38,49 @@ const getCssSelector = (element: Element | null): string => {
 
 export function useHeatmapTracking(options = { throttleMs: 100 }) {
   const analytics = useAnalytics();
+  const lastRan = useRef<number>(0);
+  const timeoutRef = useRef<NodeJS.Timeout>();
 
   const trackInteraction = useCallback((event: HeatmapEvent) => {
-    analytics.track("heatmap_interaction", event);
-  }, [analytics]);
-
-  const throttledTrack = throttle(trackInteraction, options.throttleMs);
+    const now = Date.now();
+    if (now - lastRan.current >= options.throttleMs) {
+      analytics.track("heatmap_interaction", {
+        x: event.x,
+        y: event.y,
+        viewportWidth: event.viewportWidth,
+        viewportHeight: event.viewportHeight,
+        elementSelector: event.elementSelector,
+        elementText: event.elementText,
+        timestamp: event.timestamp,
+        type: event.type
+      });
+      lastRan.current = now;
+    } else {
+      // Clear existing timeout
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      // Set new timeout
+      timeoutRef.current = setTimeout(() => {
+        analytics.track("heatmap_interaction", {
+          x: event.x,
+          y: event.y,
+          viewportWidth: event.viewportWidth,
+          viewportHeight: event.viewportHeight,
+          elementSelector: event.elementSelector,
+          elementText: event.elementText,
+          timestamp: event.timestamp,
+          type: event.type
+        });
+        lastRan.current = Date.now();
+      }, options.throttleMs);
+    }
+  }, [analytics, options.throttleMs]);
 
   useEffect(() => {
     const trackMouseMove = (e: MouseEvent) => {
       const element = document.elementFromPoint(e.clientX, e.clientY);
-      throttledTrack({
+      trackInteraction({
         x: e.clientX,
         y: e.clientY,
         viewportWidth: window.innerWidth,
@@ -97,5 +129,5 @@ export function useHeatmapTracking(options = { throttleMs: 100 }) {
       window.removeEventListener("click", trackClick);
       window.removeEventListener("scroll", trackScroll);
     };
-  }, [trackInteraction, throttledTrack]);
+  }, [trackInteraction]);
 } 
