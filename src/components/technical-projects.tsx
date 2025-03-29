@@ -133,7 +133,17 @@ const MetricIcon = ({ type }: { type: string }) => {
 
 export default function TechnicalProjects() {
   return (
-    <section id="projects" className="py-24 bg-[#0A0A0A] relative">
+    <section id="projects" className="pt-16 pb-24 bg-[#0A0A0A] relative">
+      {/* Section transition element */}
+      <div className="absolute top-0 left-0 w-full h-16 overflow-hidden pointer-events-none">
+        <div className="w-full flex justify-center">
+          <div className="text-accent/30 font-mono text-sm">
+            // Implementation examples
+          </div>
+        </div>
+        <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-0.5 h-8 bg-accent/20"></div>
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-accent/10"></div>
+      </div>
       {/* Background grid pattern */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]">
