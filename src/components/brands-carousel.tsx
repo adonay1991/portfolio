@@ -50,7 +50,7 @@ export default function BrandsCarousel() {
 				y,
 				scale,
 			}}
-			className="w-full py-16 overflow-hidden bg-[#0A0A0A] relative"
+			className="w-full py-10 overflow-hidden bg-[#0A0A0A] relative"
 		>
 			<div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#0A0A0A] to-transparent z-10" />
 			<div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#0A0A0A] to-transparent z-10" />
@@ -66,9 +66,9 @@ export default function BrandsCarousel() {
 						initial={{ opacity: 0, y: 10 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.6 }}
-						className="text-gray-500 text-[0.65rem] tracking-[0.2em] uppercase"
+						className="text-gray-500 text-[0.65rem] tracking-[0.2em] uppercase font-mono"
 					>
-						Trusted by industry leaders
+						// Trusted by industry leaders
 					</motion.p>
 				</div>
 

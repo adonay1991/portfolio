@@ -8,7 +8,7 @@ interface ScrollIndicatorProps {
 export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 	return (
 		<motion.div
-			className="flex flex-col items-center justify-center w-full gap-2"
+			className="flex flex-col items-center justify-center gap-2"
 			initial={{ opacity: 0 }}
 			animate={{ opacity: 1 }}
 			transition={{
@@ -18,7 +18,7 @@ export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 			}}
 		>
 			<motion.span
-				className="text-gray-200 text-xs tracking-wide font-light text-center"
+				className="text-gray-200 text-xs tracking-wide font-light text-center font-mono"
 				animate={{ opacity: [0.7, 1, 0.7] }}
 				transition={{
 					duration: 2,
@@ -27,7 +27,7 @@ export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 					times: [0, 0.5, 1],
 				}}
 			>
-				Discover my expertise
+				Explore AI Architecture
 			</motion.span>
 
 			{/* Mouse Icon */}
