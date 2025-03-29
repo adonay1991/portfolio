@@ -5,6 +5,8 @@ import MetricCard from "@/components/ui/metric-card";
 import CapabilityList from "@/components/ui/capability-list";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
 import { useExpertiseContent } from "@/hooks/useSiteContent";
+import ArchitectureShowcase from "@/components/architecture-showcase";
+import CodeExamples from "@/components/code-examples";
 
 export function ExpertiseClient() {
 	const { scrollY } = useScroll();
@@ -46,7 +48,7 @@ export function ExpertiseClient() {
 							>
 								AI{" "}
 								<span className="text-accent relative">
-									Expertise
+									Architecture
 									<motion.span
 										className="absolute -bottom-2 left-0 w-full h-[1px] bg-accent"
 										initial={{ scaleX: 0 }}
@@ -61,9 +63,8 @@ export function ExpertiseClient() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-lg text-gray-400 max-w-3xl"
 							>
-								Specialized in enterprise-grade AI solutions with a focus on
-								production reliability, measurable impact, and efficient async
-								collaboration.
+								Technical implementation of production-grade AI systems with advanced architecture
+								patterns optimized for performance, reliability, and scalability.
 							</motion.div>
 						</div>
 
@@ -133,6 +134,37 @@ export function ExpertiseClient() {
 									</motion.div>
 								))}
 							</div>
+							
+							{/* Advanced Architecture Showcase Section */}
+							<div className="mt-20 mb-20">
+								<div className="text-center mb-10">
+									<h2 className="text-3xl lg:text-4xl font-display font-light tracking-tight text-white mb-4">
+										Technical <span className="text-accent">Architecture Patterns</span>
+									</h2>
+									<p className="text-gray-400 max-w-3xl mx-auto">
+										Proven architectural approaches for production-grade AI systems.
+										These reference architectures demonstrate technical patterns that
+										scale reliably in enterprise environments.
+									</p>
+								</div>
+								
+								<ArchitectureShowcase />
+							</div>
+							
+							{/* Code Implementation Patterns */}
+							<div className="mt-20 mb-20">
+								<div className="text-center mb-10">
+									<h2 className="text-3xl lg:text-4xl font-display font-light tracking-tight text-white mb-4">
+										Implementation <span className="text-accent">Patterns</span>
+									</h2>
+									<p className="text-gray-400 max-w-3xl mx-auto">
+										Reference implementation examples showing production-ready code patterns
+										for common AI architecture challenges.
+									</p>
+								</div>
+								
+								<CodeExamples />
+							</div>
 
 							{/* Call to Action */}
 							<motion.div
@@ -142,17 +174,17 @@ export function ExpertiseClient() {
 								className="glass p-8 rounded-2xl text-center mt-16"
 							>
 								<h2 className="text-2xl font-display font-light text-white mb-4">
-									Ready to Build Something Impactful?
+									Interested in Technical Implementation Details?
 								</h2>
 								<p className="text-gray-400 mb-8">
-									Let's discuss how we can implement production-ready AI
-									solutions for your enterprise needs.
+									Get in touch to discuss technical implementation strategies
+									for your specific AI architecture needs.
 								</p>
 								<a
-									href="/contact"
+									href="/projects"
 									className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
 								>
-									Start a Conversation
+									View Technical Project Portfolio
 									<svg
 										className="w-4 h-4"
 										fill="none"
@@ -175,4 +207,4 @@ export function ExpertiseClient() {
 			</section>
 		</main>
 	);
-} 
+}

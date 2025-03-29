@@ -2,11 +2,11 @@ import { Metadata } from "next";
 import { ExpertiseClient } from "./expertise-client";
 
 export const metadata: Metadata = {
-	title: "AI & Software Engineering Expertise | Petru Arakiss",
-	description: "Specialized expertise in enterprise AI solutions, multi-agent architectures, and advanced RAG implementations. Learn about my approach to building scalable, production-ready AI systems.",
+	title: "Technical AI Architecture & Implementation | Petru Arakiss",
+	description: "Explore technical AI architecture patterns, implementation details and design strategies for production-grade AI systems with advanced diagrams and specifications.",
 	openGraph: {
-		title: "AI & Software Engineering Expertise | Petru Arakiss",
-		description: "Specialized expertise in enterprise AI solutions, multi-agent architectures, and advanced RAG implementations. Learn about my approach to building scalable, production-ready AI systems.",
+		title: "Technical AI Architecture & Implementation | Petru Arakiss",
+		description: "Explore technical AI architecture patterns, implementation details and design strategies for production-grade AI systems with advanced diagrams and specifications.",
 		type: "website",
 	},
 };
