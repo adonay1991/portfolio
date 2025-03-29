@@ -139,82 +139,23 @@ export default function TechnicalHero() {
       </motion.div>
 
 
-      {/* Terminal and Scroll Indicator Container - Adjusted layout */}
-      <div className="container relative z-10 mt-6 mb-8 flex flex-col items-center justify-center">
-        {/* Scroll Indicator - Above terminal on all devices */}
-        {isAtTop && (
-          <motion.div
-            className="mb-8 w-full max-w-screen-xl z-40"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{
-              duration: 0.6,
-              delay: 1,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            style={{ opacity: scrollIndicatorOpacity }}
-          >
-            <ScrollIndicator opacityHero={opacityHero} />
-          </motion.div>
-        )}
-
-        {/* Terminal window with typing animation */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+      {/* Scroll Indicator - Clean bottom positioning */}
+      {isAtTop && (
+        <motion.div
+          className="absolute left-0 right-0 bottom-4 xs:bottom-6 mx-auto w-full max-w-screen-xl z-40"
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="w-full hidden md:block"
+          exit={{ opacity: 0, y: 10 }}
+          transition={{
+            duration: 0.6,
+            delay: 1,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          style={{ opacity: scrollIndicatorOpacity }}
         >
-          <div className="max-w-2xl mx-auto bg-black/60 backdrop-blur-sm rounded-lg border border-gray-700 overflow-hidden">
-            <div className="flex items-center justify-between bg-gray-900/80 px-4 py-2 border-b border-gray-700">
-              <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              </div>
-              <div className="font-mono text-xs text-gray-400">ai-architect ~ technical-implementation</div>
-              <div className="w-4"></div>
-            </div>
-            <div className="p-4 font-mono text-sm text-gray-300">
-              <div className="flex">
-                <span className="text-green-400">ai-architect:~$</span>
-                <motion.span 
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 2, delay: 1.5 }}
-                  className="text-white ml-2 overflow-hidden whitespace-nowrap"
-                >
-                  run-implementation --system=production --optimize=true
-                </motion.span>
-              </div>
-              <div className="flex mt-1">
-                <span className="text-white">
-                  <span className="text-accent">▶</span> Building production-ready AI systems...
-                </span>
-              </div>
-            </div>
-          </div>
+          <ScrollIndicator opacityHero={opacityHero} />
         </motion.div>
-
-        {/* Mobile scroll indicator (always at bottom) */}
-        {isAtTop && (
-          <motion.div
-            className="absolute left-0 right-0 bottom-4 xs:bottom-6 mx-auto w-full max-w-screen-xl z-40 md:hidden"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{
-              duration: 0.6,
-              delay: 1,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            style={{ opacity: scrollIndicatorOpacity }}
-          >
-            <ScrollIndicator opacityHero={opacityHero} />
-          </motion.div>
-        )}
-      </div>
+      )}
     </section>
   );
 }
