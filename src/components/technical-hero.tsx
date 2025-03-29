@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useHomeContent } from "@/hooks/useSiteContent";
 import Link from "next/link";
 import ParticlesBackground from "./particles-background";
+import ScrollIndicator from "./scroll-indicator";
 
 export default function TechnicalHero() {
   const { hero } = useHomeContent();
@@ -13,6 +14,7 @@ export default function TechnicalHero() {
   const opacityHero = useTransform(scrollY, [0, 200], [1, 0]);
   const scaleHero = useTransform(scrollY, [0, 200], [1, 0.98]);
   const parallaxY = useTransform(scrollY, [0, 500], [0, 150]);
+  const scrollIndicatorOpacity = useTransform(scrollY, [0, 100], [1, 0]);
 
   const [isAtTop, setIsAtTop] = useState(true);
 
@@ -25,7 +27,7 @@ export default function TechnicalHero() {
   }, [scrollY]);
 
   return (
-    <section className="relative min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-between overflow-hidden">
+    <section className="relative min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-center overflow-hidden">
       {/* Background Elements with Parallax */}
       <motion.div className="absolute inset-0" style={{ y: parallaxY }}>
         <ParticlesBackground />
@@ -45,9 +47,9 @@ export default function TechnicalHero() {
         </div>
       </div>
 
-      {/* Main Content */}
+      {/* Main Content - Adjusted position */}
       <motion.div
-        className="container flex flex-col justify-center flex-1 relative z-10 -mt-16 sm:mt-0"
+        className="container flex flex-col justify-center flex-1 relative z-10 -mt-20 sm:-mt-8 md:-mt-4"
         style={{
           y: titleY,
           opacity: opacityHero,
@@ -136,72 +138,82 @@ export default function TechnicalHero() {
         </div>
       </motion.div>
 
-      {/* Terminal window with typing animation */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="container relative z-10 mb-10 hidden md:block"
-      >
-        <div className="max-w-2xl mx-auto bg-black/60 backdrop-blur-sm rounded-lg border border-gray-700 overflow-hidden">
-          <div className="flex items-center justify-between bg-gray-900/80 px-4 py-2 border-b border-gray-700">
-            <div className="flex items-center gap-1.5">
-              <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-              <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-            </div>
-            <div className="font-mono text-xs text-gray-400">ai-architect ~ technical-implementation</div>
-            <div className="w-4"></div>
-          </div>
-          <div className="p-4 font-mono text-sm text-gray-300">
-            <div className="flex">
-              <span className="text-green-400">ai-architect:~$</span>
-              <motion.span 
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 2, delay: 1.5 }}
-                className="text-white ml-2 overflow-hidden whitespace-nowrap"
-              >
-                run-implementation --system=production --optimize=true
-              </motion.span>
-            </div>
-            <div className="flex mt-1">
-              <span className="text-white">
-                <span className="text-accent">▶</span> Building production-ready AI systems...
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-      {/* Parallax Transition Element */}
-      <div className="relative h-40 md:h-60 w-full overflow-hidden">
+
+      {/* Terminal and Scroll Indicator Container - Adjusted layout */}
+      <div className="container relative z-10 mt-6 mb-8 flex flex-col items-center justify-center">
+        {/* Scroll Indicator - Above terminal on all devices */}
+        {isAtTop && (
+          <motion.div
+            className="mb-8 w-full max-w-screen-xl z-40"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{
+              duration: 0.6,
+              delay: 1,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{ opacity: scrollIndicatorOpacity }}
+          >
+            <ScrollIndicator opacityHero={opacityHero} />
+          </motion.div>
+        )}
+
+        {/* Terminal window with typing animation */}
         <motion.div 
-          className="absolute inset-0"
-          style={{ y: parallaxY }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.2 }}
+          className="w-full hidden md:block"
         >
-          {/* Horizontal code elements */}
-          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/20"></div>
-          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/10 translate-y-8"></div>
-          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/5 translate-y-16"></div>
-          
-          {/* Vertical code brackets */}
-          <div className="absolute top-1/2 left-1/4 -translate-y-8 text-accent/30 text-4xl font-mono">{`{`}</div>
-          <div className="absolute top-1/2 right-1/4 -translate-y-8 text-accent/30 text-4xl font-mono">{`}`}</div>
-          
-          {/* Decorative code dots */}
-          <div className="absolute top-1/2 left-1/3 w-1 h-1 bg-accent/40 rounded-full"></div>
-          <div className="absolute top-1/2 left-2/3 w-1 h-1 bg-accent/40 rounded-full"></div>
-          <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-accent/40 rounded-full"></div>
-          
-          {/* Tech pattern */}
-          <div className="absolute inset-0 opacity-10">
-            <svg className="w-full h-full" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
-              <path d="M0 20 L100 20" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
-              <path d="M30 0 L30 40" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
-              <path d="M70 0 L70 40" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
-            </svg>
+          <div className="max-w-2xl mx-auto bg-black/60 backdrop-blur-sm rounded-lg border border-gray-700 overflow-hidden">
+            <div className="flex items-center justify-between bg-gray-900/80 px-4 py-2 border-b border-gray-700">
+              <div className="flex items-center gap-1.5">
+                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+              </div>
+              <div className="font-mono text-xs text-gray-400">ai-architect ~ technical-implementation</div>
+              <div className="w-4"></div>
+            </div>
+            <div className="p-4 font-mono text-sm text-gray-300">
+              <div className="flex">
+                <span className="text-green-400">ai-architect:~$</span>
+                <motion.span 
+                  initial={{ width: 0 }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 2, delay: 1.5 }}
+                  className="text-white ml-2 overflow-hidden whitespace-nowrap"
+                >
+                  run-implementation --system=production --optimize=true
+                </motion.span>
+              </div>
+              <div className="flex mt-1">
+                <span className="text-white">
+                  <span className="text-accent">▶</span> Building production-ready AI systems...
+                </span>
+              </div>
+            </div>
           </div>
         </motion.div>
+
+        {/* Mobile scroll indicator (always at bottom) */}
+        {isAtTop && (
+          <motion.div
+            className="absolute left-0 right-0 bottom-4 xs:bottom-6 mx-auto w-full max-w-screen-xl z-40 md:hidden"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{
+              duration: 0.6,
+              delay: 1,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{ opacity: scrollIndicatorOpacity }}
+          >
+            <ScrollIndicator opacityHero={opacityHero} />
+          </motion.div>
+        )}
       </div>
     </section>
   );

@@ -2,6 +2,110 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Text } from "@react-three/drei";
+import * as THREE from "three";
+
+// Animation component for technical metrics visualization
+function MetricsVisualization() {
+  const meshRef = useRef<THREE.Group>(null);
+  
+  useFrame((state) => {
+    if (meshRef.current) {
+      // Rotate slowly
+      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.1;
+      
+      // Subtle breathing effect
+      const breathe = Math.sin(state.clock.getElapsedTime() * 0.5) * 0.05 + 1;
+      meshRef.current.scale.set(breathe, breathe, breathe);
+    }
+  });
+  
+  return (
+    <group ref={meshRef}>
+      {/* Central node */}
+      <mesh position={[0, 0, 0]}>
+        <sphereGeometry args={[0.15, 16, 16]} />
+        <meshBasicMaterial color="#00FFA3" />
+      </mesh>
+      
+      {/* Performance nodes and connections */}
+      {[-1, 0, 1].map((x, i) => (
+        <group key={i} position={[x * 0.6, 0, 0]}>
+          <mesh>
+            <sphereGeometry args={[0.1, 16, 16]} />
+            <meshBasicMaterial color="#00FFA3" opacity={0.7} transparent />
+          </mesh>
+          <line>
+            <bufferGeometry
+              attach="geometry"
+              onUpdate={(self) => {
+                const positions = new Float32Array(6);
+                positions[0] = x * 0.6;
+                positions[1] = 0;
+                positions[2] = 0;
+                positions[3] = 0;
+                positions[4] = 0;
+                positions[5] = 0;
+                self.setAttribute(
+                  'position',
+                  new THREE.BufferAttribute(positions, 3)
+                );
+              }}
+            />
+            <lineBasicMaterial attach="material" color="#00FFA3" opacity={0.5} transparent />
+          </line>
+        </group>
+      ))}
+      
+      {/* Secondary connections - create a network effect */}
+      {[
+        [[-0.6, 0, 0], [0.6, 0, 0]],
+        [[-0.6, 0, 0], [0, 0.4, 0]],
+        [[0.6, 0, 0], [0, 0.4, 0]],
+      ].map((points, i) => (
+        <line key={`connection-${i}`}>
+          <bufferGeometry
+            attach="geometry"
+            onUpdate={(self) => {
+              const positions = new Float32Array(6);
+              positions[0] = points[0][0];
+              positions[1] = points[0][1];
+              positions[2] = points[0][2];
+              positions[3] = points[1][0];
+              positions[4] = points[1][1];
+              positions[5] = points[1][2];
+              self.setAttribute(
+                'position',
+                new THREE.BufferAttribute(positions, 3)
+              );
+            }}
+          />
+          <lineBasicMaterial attach="material" color="#00FFA3" opacity={0.3} transparent />
+        </line>
+      ))}
+      
+      {/* Data point */}
+      <mesh position={[0, 0.4, 0]}>
+        <sphereGeometry args={[0.1, 16, 16]} />
+        <meshBasicMaterial color="#00FFA3" opacity={0.7} transparent />
+      </mesh>
+      
+      {/* Labels */}
+      <Text
+        position={[0, -0.3, 0]}
+        color="#00FFA3"
+        fontSize={0.1}
+        anchorX="center"
+        anchorY="middle"
+        opacity={0.7}
+      >
+        Metrics
+      </Text>
+    </group>
+  );
+}
 
 const projects = [
   {
@@ -133,17 +237,7 @@ const MetricIcon = ({ type }: { type: string }) => {
 
 export default function TechnicalProjects() {
   return (
-    <section id="projects" className="pt-16 pb-24 bg-[#0A0A0A] relative">
-      {/* Section transition element */}
-      <div className="absolute top-0 left-0 w-full h-16 overflow-hidden pointer-events-none">
-        <div className="w-full flex justify-center">
-          <div className="text-accent/30 font-mono text-sm">
-            // Implementation examples
-          </div>
-        </div>
-        <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-0.5 h-8 bg-accent/20"></div>
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-accent/10"></div>
-      </div>
+    <section id="projects" className="py-16 bg-[#0A0A0A] relative">
       {/* Background grid pattern */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]">
@@ -162,14 +256,14 @@ export default function TechnicalProjects() {
           viewport={{ once: true, margin: "-50px" }}
           className="space-y-16"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="flex items-start justify-between flex-wrap gap-8"
-          >
-            <div className="max-w-2xl">
+          <div className="flex items-start justify-between flex-wrap gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="max-w-2xl"
+            >
               <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
                 <span className="text-accent">//</span>
                 <span className="text-gray-400 ml-2">Implementation Portfolio</span>
@@ -183,7 +277,20 @@ export default function TechnicalProjects() {
                 A selection of enterprise AI implementations showcasing robust architectures, 
                 optimization techniques, and measurable performance improvements.
               </p>
-            </div>
+            </motion.div>
+            
+            {/* Metrics visualization with Three.js */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.3 }}
+              className="h-40 w-40 mx-auto lg:mx-0"
+            >
+              <Canvas camera={{ position: [0, 0, 3], fov: 50 }}>
+                <MetricsVisualization />
+              </Canvas>
+            </motion.div>
             
             <Link
               href="/projects"
@@ -204,7 +311,7 @@ export default function TechnicalProjects() {
                 />
               </svg>
             </Link>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {projects.map((project, index) => (

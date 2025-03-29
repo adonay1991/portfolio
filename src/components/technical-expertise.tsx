@@ -33,22 +33,7 @@ export default function TechnicalExpertise() {
   };
 
   return (
-    <section className="pt-4 pb-24 bg-[#0A0A0A] relative">
-      {/* Connecting element to create smooth transition from hero */}
-      <div className="absolute top-0 left-0 w-full h-20 overflow-hidden">
-        <motion.div 
-          className="w-full flex justify-center"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
-        >
-          <div className="text-accent/40 text-sm font-mono transform -translate-y-4">
-            // Technical architecture & implementation
-          </div>
-        </motion.div>
-        <div className="absolute bottom-0 left-0 right-0 mx-auto w-0.5 h-10 bg-accent/30"></div>
-        <div className="absolute bottom-0 left-0 right-0 mx-auto w-full h-[1px] bg-accent/10"></div>
-      </div>
+    <section className="py-16 bg-[#0A0A0A] relative">
       
       {/* Technical background pattern */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
