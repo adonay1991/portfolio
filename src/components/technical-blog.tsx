@@ -65,7 +65,17 @@ export default function TechnicalBlog() {
   } = useSiteContent();
 
   return (
-    <section className="py-24 bg-[#0A0A0A] relative">
+    <section className="pt-16 pb-24 bg-[#0A0A0A] relative">
+      {/* Section transition element */}
+      <div className="absolute top-0 left-0 w-full h-16 overflow-hidden pointer-events-none">
+        <div className="w-full flex justify-center">
+          <div className="text-accent/30 font-mono text-sm">
+            // Technical insights
+          </div>
+        </div>
+        <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-0.5 h-8 bg-accent/20"></div>
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-accent/10"></div>
+      </div>
       {/* Terminal window background effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[400px] bg-gradient-to-b from-accent/5 to-transparent opacity-30 blur-3xl pointer-events-none"></div>
       

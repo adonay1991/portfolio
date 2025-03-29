@@ -173,6 +173,36 @@ export default function TechnicalHero() {
           </div>
         </div>
       </motion.div>
+      {/* Parallax Transition Element */}
+      <div className="relative h-40 md:h-60 w-full overflow-hidden">
+        <motion.div 
+          className="absolute inset-0"
+          style={{ y: parallaxY }}
+        >
+          {/* Horizontal code elements */}
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/20"></div>
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/10 translate-y-8"></div>
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/5 translate-y-16"></div>
+          
+          {/* Vertical code brackets */}
+          <div className="absolute top-1/2 left-1/4 -translate-y-8 text-accent/30 text-4xl font-mono">{`{`}</div>
+          <div className="absolute top-1/2 right-1/4 -translate-y-8 text-accent/30 text-4xl font-mono">{`}`}</div>
+          
+          {/* Decorative code dots */}
+          <div className="absolute top-1/2 left-1/3 w-1 h-1 bg-accent/40 rounded-full"></div>
+          <div className="absolute top-1/2 left-2/3 w-1 h-1 bg-accent/40 rounded-full"></div>
+          <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-accent/40 rounded-full"></div>
+          
+          {/* Tech pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <svg className="w-full h-full" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 20 L100 20" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
+              <path d="M30 0 L30 40" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
+              <path d="M70 0 L70 40" stroke="#00FFA3" strokeWidth="0.5" strokeDasharray="4 2" />
+            </svg>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
