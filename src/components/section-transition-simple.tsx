@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function SectionTransitionSimple({ 
   comment = "// technical implementation", 
-  height = "h-40" 
+  height = "h-24" 
 }: { 
   comment?: string; 
   height?: string;
@@ -16,18 +16,12 @@ export default function SectionTransitionSimple({
   
   return (
     <div className={`relative ${height} w-full overflow-hidden bg-[#0A0A0A]`}>
-      {/* Animated background elements */}
-      <div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-transparent to-accent/5 opacity-20"></div>
+      {/* Subtle gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/20"></div>
       
-      {/* Grid pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="h-full w-full" style={{ 
-          backgroundImage: `
-            linear-gradient(to right, rgba(0, 255, 163, 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 255, 163, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '20px 20px'
-        }}></div>
+      {/* Clean line separator */}
+      <div className="absolute inset-0 flex items-center justify-center opacity-30">
+        <div className="h-[1px] w-full max-w-4xl bg-gradient-to-r from-transparent via-accent to-transparent"></div>
       </div>
       
       {/* Elements with parallax effect */}
@@ -36,9 +30,10 @@ export default function SectionTransitionSimple({
         style={{ y: parallaxY }}
         ref={containerRef}
       >
-        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/20 transform -translate-y-1/2"></div>
-        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/10 transform -translate-y-1/2 translate-y-4"></div>
-        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/5 transform -translate-y-1/2 translate-y-8"></div>
+        {/* Main horizontal line with glow */}
+        <div className="absolute top-1/2 left-0 right-0 transform -translate-y-1/2 flex justify-center">
+          <div className="w-[80%] h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent shadow-[0_0_5px_rgba(0,255,163,0.5)]"></div>
+        </div>
         
         {/* Code comment */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-mono text-accent/60 text-sm whitespace-nowrap">
@@ -46,11 +41,11 @@ export default function SectionTransitionSimple({
         </div>
         
         {/* Decorative elements */}
-        <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 text-accent/30 text-xl font-mono">{`{`}</div>
-        <div className="absolute top-1/2 right-1/4 transform -translate-y-1/2 text-accent/30 text-xl font-mono">{`}`}</div>
+        <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`{`}</div>
+        <div className="absolute top-1/2 right-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`}`}</div>
         
-        <div className="absolute top-1/2 left-1/3 w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
-        <div className="absolute top-1/2 right-1/3 w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
+        <div className="absolute top-1/2 left-[30%] w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
+        <div className="absolute top-1/2 right-[30%] w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
         
         {/* Vertical connectors */}
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[1px] h-8 bg-accent/20"></div>

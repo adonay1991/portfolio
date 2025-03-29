@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import Link from "next/link";
 
+
 export default function TechnicalExpertise() {
   const {
     home: { expertise },
@@ -35,38 +36,14 @@ export default function TechnicalExpertise() {
   return (
     <section className="py-16 bg-[#0A0A0A] relative">
       
-      {/* Technical background pattern */}
+      {/* Clean gradient background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute w-full h-full opacity-[0.05]">
-          <div className="h-full w-full">
-            {/* Circuit board pattern */}
-            <svg
-              className="w-full h-full"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-            >
-              <pattern
-                id="circuitBoard"
-                x="0"
-                y="0"
-                width="20"
-                height="20"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M0 5h20M5 0v20M15 0v5M5 15h5M15 15h5M15 15v5"
-                  stroke="#00FFA3"
-                  strokeWidth="0.5"
-                  fill="none"
-                />
-              </pattern>
-              <rect x="0" y="0" width="100%" height="100%" fill="url(#circuitBoard)" />
-            </svg>
-          </div>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-transparent to-accent/5"></div>
       </div>
 
       <div className="container relative">
+        
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

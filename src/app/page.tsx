@@ -6,7 +6,7 @@ import TechnicalExpertise from "@/components/technical-expertise";
 import TechnicalProjects from "@/components/technical-projects";
 import TechnicalBlog from "@/components/technical-blog";
 import ScrollToTop from "@/components/scroll-to-top";
-import SectionTransition from "@/components/section-transition";
+import SectionTransitionSimple from "@/components/section-transition-simple";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
 import BrandsCarousel from "@/components/brands-carousel";
 
@@ -18,11 +18,11 @@ export default function Home() {
     <main ref={containerRef} className="bg-[#0A0A0A]">
       <TechnicalHero />
       <BrandsCarousel />
-      <SectionTransition comment="// AI architecture patterns" height="h-40" />
+      <SectionTransitionSimple comment="// AI architecture patterns" height="h-24" />
       <TechnicalExpertise />
-      <SectionTransition comment="// technical implementation" height="h-32" />
+      <SectionTransitionSimple comment="// technical implementation" height="h-24" />
       <TechnicalProjects />
-      <SectionTransition comment="// knowledge sharing" height="h-32" />
+      <SectionTransitionSimple comment="// knowledge sharing" height="h-24" />
       <TechnicalBlog />
       <ScrollToTop />
     </main>
