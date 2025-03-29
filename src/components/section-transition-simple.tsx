@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useCallback, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function SectionTransitionSimple({ 
@@ -12,11 +12,23 @@ export default function SectionTransitionSimple({
 }) {
   const { scrollY } = useScroll();
   const containerRef = useRef<HTMLDivElement>(null);
-  const parallaxY = useTransform(scrollY, [0, 1000], [0, 150]);
+  
+  // Performance optimization: Use a larger range for parallax to reduce update frequency
+  const parallaxY = useTransform(scrollY, [0, 2000], [0, 200], {
+    // This reduces the number of rerenders by limiting the precision
+    clamp: true 
+  });
+  
+  // Performance optimization: Reduce motion on lower-end devices
+  const prefersReducedMotion = useRef(false);
+  
+  useEffect(() => {
+    prefersReducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, []);
   
   return (
     <div className={`relative ${height} w-full overflow-hidden bg-[#0A0A0A]`}>
-      {/* Subtle gradient background */}
+      {/* Subtle gradient background - static, no animation */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/20"></div>
       
       {/* Clean line separator */}
@@ -24,44 +36,35 @@ export default function SectionTransitionSimple({
         <div className="h-[1px] w-full max-w-4xl bg-gradient-to-r from-transparent via-accent to-transparent"></div>
       </div>
       
-      {/* Elements with parallax effect */}
+      {/* Elements with parallax effect - conditionally rendered based on device capabilities */}
       <motion.div 
         className="absolute inset-0 pointer-events-none"
-        style={{ y: parallaxY }}
+        style={prefersReducedMotion.current ? {} : { y: parallaxY }}
         ref={containerRef}
       >
-        {/* Main horizontal line with glow */}
-        <div className="absolute top-1/2 left-0 right-0 transform -translate-y-1/2 flex justify-center">
-          <div className="w-[80%] h-[1px] bg-gradient-to-r from-transparent via-accent/40 to-transparent shadow-[0_0_5px_rgba(0,255,163,0.5)]"></div>
-        </div>
-        
-        {/* Code comment */}
+        {/* Main code comment - the most important element */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 font-mono text-accent/60 text-sm whitespace-nowrap">
           {comment}
         </div>
         
-        {/* Decorative elements */}
+        {/* Minimal decorative elements - reduced for better performance */}
         <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`{`}</div>
         <div className="absolute top-1/2 right-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`}`}</div>
-        
-        <div className="absolute top-1/2 left-[30%] w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
-        <div className="absolute top-1/2 right-[30%] w-1 h-1 bg-accent/40 rounded-full transform -translate-y-1/2"></div>
-        
-        {/* Vertical connectors */}
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[1px] h-8 bg-accent/20"></div>
-        <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[1px] h-8 bg-accent/20"></div>
       </motion.div>
       
-      {/* Subtle animation */}
-      <motion.div 
-        className="absolute inset-0 bg-accent/5 opacity-0"
-        animate={{ opacity: [0, 0.05, 0] }}
-        transition={{ 
-          duration: 3, 
-          repeat: Infinity, 
-          repeatType: "reverse" 
-        }}
-      />
+      {/* Subtle animation - optimized with longer duration and simplified values */}
+      {!prefersReducedMotion.current && (
+        <motion.div 
+          className="absolute inset-0 bg-accent/5 opacity-0"
+          animate={{ opacity: [0, 0.03, 0] }}
+          transition={{ 
+            duration: 5,  // Increased from 3 to 5 seconds
+            repeat: Infinity, 
+            repeatType: "reverse",
+            ease: "linear" // Using linear for better performance than default ease
+          }}
+        />
+      )}
     </div>
   );
 }

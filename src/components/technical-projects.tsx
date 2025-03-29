@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useEffect, useState, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Text } from "@react-three/drei";
 import * as THREE from "three";
@@ -11,86 +11,86 @@ import * as THREE from "three";
 function MetricsVisualization() {
   const meshRef = useRef<THREE.Group>(null);
   
+  // Direct animation without throttling
   useFrame((state) => {
     if (meshRef.current) {
-      // Rotate slowly
-      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.1;
+      // Rotate slowly but consistently
+      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.2;
       
-      // Subtle breathing effect
+      // Breathing effect with good visibility
       const breathe = Math.sin(state.clock.getElapsedTime() * 0.5) * 0.05 + 1;
       meshRef.current.scale.set(breathe, breathe, breathe);
     }
   });
   
+  // Create materials for better visuals
+  const mainMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: "#00FFA3" }), []);
+  const nodeMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: "#00FFA3", opacity: 0.7, transparent: true }), []);
+  const lineMaterial = useMemo(() => new THREE.LineBasicMaterial({ color: "#00FFA3", opacity: 0.5, transparent: true }), []);
+  const secondaryLineMaterial = useMemo(() => new THREE.LineBasicMaterial({ color: "#00FFA3", opacity: 0.3, transparent: true }), []);
+  
+  // Create geometries for better performance
+  const sphereGeometryLarge = useMemo(() => new THREE.SphereGeometry(0.15, 16, 16), []);
+  const sphereGeometrySmall = useMemo(() => new THREE.SphereGeometry(0.1, 12, 12), []);
+  
+  // Line geometries for network connections
+  const lineGeometries = useMemo(() => {
+    return [-1, 0, 1].map(x => {
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(6);
+      positions[0] = x * 0.6;
+      positions[1] = 0;
+      positions[2] = 0;
+      positions[3] = 0;
+      positions[4] = 0;
+      positions[5] = 0;
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      return geometry;
+    });
+  }, []);
+  
+  // Secondary connection geometries
+  const secondaryLineGeometries = useMemo(() => {
+    const points = [
+      [[-0.6, 0, 0], [0.6, 0, 0]],
+      [[-0.6, 0, 0], [0, 0.4, 0]],
+      [[0.6, 0, 0], [0, 0.4, 0]],
+    ];
+    
+    return points.map(point => {
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(6);
+      positions[0] = point[0][0];
+      positions[1] = point[0][1];
+      positions[2] = point[0][2];
+      positions[3] = point[1][0];
+      positions[4] = point[1][1];
+      positions[5] = point[1][2];
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      return geometry;
+    });
+  }, []);
+  
   return (
     <group ref={meshRef}>
       {/* Central node */}
-      <mesh position={[0, 0, 0]}>
-        <sphereGeometry args={[0.15, 16, 16]} />
-        <meshBasicMaterial color="#00FFA3" />
-      </mesh>
+      <mesh position={[0, 0, 0]} geometry={sphereGeometryLarge} material={mainMaterial} />
       
       {/* Performance nodes and connections */}
       {[-1, 0, 1].map((x, i) => (
         <group key={i} position={[x * 0.6, 0, 0]}>
-          <mesh>
-            <sphereGeometry args={[0.1, 16, 16]} />
-            <meshBasicMaterial color="#00FFA3" opacity={0.7} transparent />
-          </mesh>
-          <line>
-            <bufferGeometry
-              attach="geometry"
-              onUpdate={(self) => {
-                const positions = new Float32Array(6);
-                positions[0] = x * 0.6;
-                positions[1] = 0;
-                positions[2] = 0;
-                positions[3] = 0;
-                positions[4] = 0;
-                positions[5] = 0;
-                self.setAttribute(
-                  'position',
-                  new THREE.BufferAttribute(positions, 3)
-                );
-              }}
-            />
-            <lineBasicMaterial attach="material" color="#00FFA3" opacity={0.5} transparent />
-          </line>
+          <mesh geometry={sphereGeometrySmall} material={nodeMaterial} />
+          <lineSegments geometry={lineGeometries[i]} material={lineMaterial} />
         </group>
       ))}
       
-      {/* Secondary connections - create a network effect */}
-      {[
-        [[-0.6, 0, 0], [0.6, 0, 0]],
-        [[-0.6, 0, 0], [0, 0.4, 0]],
-        [[0.6, 0, 0], [0, 0.4, 0]],
-      ].map((points, i) => (
-        <line key={`connection-${i}`}>
-          <bufferGeometry
-            attach="geometry"
-            onUpdate={(self) => {
-              const positions = new Float32Array(6);
-              positions[0] = points[0][0];
-              positions[1] = points[0][1];
-              positions[2] = points[0][2];
-              positions[3] = points[1][0];
-              positions[4] = points[1][1];
-              positions[5] = points[1][2];
-              self.setAttribute(
-                'position',
-                new THREE.BufferAttribute(positions, 3)
-              );
-            }}
-          />
-          <lineBasicMaterial attach="material" color="#00FFA3" opacity={0.3} transparent />
-        </line>
+      {/* Secondary connections */}
+      {secondaryLineGeometries.map((geometry, i) => (
+        <lineSegments key={`connection-${i}`} geometry={geometry} material={secondaryLineMaterial} />
       ))}
       
       {/* Data point */}
-      <mesh position={[0, 0.4, 0]}>
-        <sphereGeometry args={[0.1, 16, 16]} />
-        <meshBasicMaterial color="#00FFA3" opacity={0.7} transparent />
-      </mesh>
+      <mesh position={[0, 0.4, 0]} geometry={sphereGeometrySmall} material={nodeMaterial} />
       
       {/* Labels */}
       <Text
@@ -104,6 +104,16 @@ function MetricsVisualization() {
         Metrics
       </Text>
     </group>
+  );
+}
+
+function AnimatedViz() {
+  return (
+    <div className="h-40 w-40 mx-auto lg:mx-0">
+      <Canvas camera={{ position: [0, 0, 2.5], fov: 50 }}>
+        <MetricsVisualization />
+      </Canvas>
+    </div>
   );
 }
 
@@ -235,196 +245,252 @@ const MetricIcon = ({ type }: { type: string }) => {
   }
 };
 
-export default function TechnicalProjects() {
+// Performance optimized motion variants
+const staggerContainerVariants = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.05,
+      delayChildren: 0.3,
+    },
+  }
+};
+
+const staggerItemVariants = {
+  initial: { opacity: 0, y: 20 },
+  animate: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      type: "tween", // More efficient than spring
+      duration: 0.5,
+      ease: [0.25, 0.1, 0.25, 1], // Optimized bezier curve
+    }
+  }
+};
+
+// Optimized project card component to reduce re-renders
+const ProjectCard = ({ project, index }: { project: any, index: number }) => {
   return (
-    <section id="projects" className="py-16 bg-[#0A0A0A] relative">
-      {/* Background grid pattern */}
+    <motion.div
+      variants={staggerItemVariants}
+      className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300"
+      whileHover={{
+        scale: 1.02,
+        transition: {
+          type: "tween",
+          duration: 0.3,
+          ease: [0.25, 0.1, 0.25, 1],
+        },
+      }}
+    >
+      {/* Project Header with Tech Stack Visualization */}
+      <div className="px-6 py-4 border-b border-gray-800 group-hover:border-accent/20 transition-colors duration-300">
+        <div className="flex justify-between items-center">
+          <div className="font-mono text-xs text-gray-500">
+            {project.id}.js
+          </div>
+          <div className="font-mono text-xs text-gray-500">
+            {project.date}
+          </div>
+        </div>
+      </div>
+      
+      {/* Project Content */}
+      <div className="p-6">
+        <h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300 mb-4">
+          {project.title}
+        </h3>
+        
+        <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 mb-6">
+          {project.description}
+        </p>
+        
+        {/* Metrics */}
+        <div className="grid grid-cols-3 gap-2 mb-8">
+          {project.metrics.map((metric: any) => (
+            <div key={metric.label} className="flex flex-col items-center bg-gray-800/50 rounded-lg p-3 border border-gray-700 group-hover:border-accent/20 transition-colors duration-300">
+              <MetricIcon type={metric.icon} />
+              <div className="text-accent font-mono text-lg font-semibold mt-2">
+                {metric.value}
+              </div>
+              <div className="text-gray-400 text-xs">
+                {metric.label}
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {/* Technical Details */}
+        <div className="mb-6">
+          <h4 className="text-sm font-mono text-accent mb-2">
+            Technical Implementation:
+          </h4>
+          <ul className="space-y-1 ml-4">
+            {project.technicalDetails.map((detail: string, i: number) => (
+              <li key={i} className="text-gray-400 text-sm flex items-start">
+                <span className="text-accent mr-2 leading-tight">→</span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+        
+        {/* Tech Stack Tags */}
+        <div className="flex flex-wrap gap-1.5">
+          {project.technologies.map((tech: string) => (
+            <span
+              key={tech}
+              className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-300"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+      
+      {/* Project Footer with Link */}
+      <div className="px-6 py-4 border-t border-gray-800 group-hover:border-accent/20 transition-colors duration-300">
+        <Link
+          href={`/projects/${project.id}`}
+          className="text-accent flex items-center justify-between font-mono text-sm hover:text-white transition-colors duration-300"
+        >
+          <span>View technical details</span>
+          <svg
+            className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M13 7l5 5m0 0l-5 5m5-5H6"
+            />
+          </svg>
+        </Link>
+      </div>
+    </motion.div>
+  );
+};
+
+export default function TechnicalProjects() {
+  // Use IntersectionObserver for lazy loading
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { 
+        threshold: 0.1,
+        rootMargin: '100px' 
+      }
+    );
+    
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+    
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  // Simplified background grid to reduce DOM nodes
+  const gridPattern = useMemo(() => {
+    return (
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]">
-          <div className="h-full w-full grid grid-cols-12 gap-4">
-            {Array(12).fill(0).map((_, i) => (
+          <div className="h-full w-full grid grid-cols-6 md:grid-cols-12 gap-4">
+            {Array(6).fill(0).map((_, i) => (
               <div key={i} className="border-l border-accent/30 h-full"></div>
             ))}
           </div>
         </div>
       </div>
+    );
+  }, []);
+
+  return (
+    <section id="projects" className="py-16 bg-[#0A0A0A] relative" ref={sectionRef}>
+      {/* Render background only when visible */}
+      {isVisible && gridPattern}
       
       <div className="container relative">
-        <motion.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: "-50px" }}
-          className="space-y-16"
-        >
-          <div className="flex items-start justify-between flex-wrap gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="max-w-2xl"
-            >
-              <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
-                <span className="text-accent">//</span>
-                <span className="text-gray-400 ml-2">Implementation Portfolio</span>
-              </div>
-              
-              <h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-6">
-                Technical <span className="text-accent">Projects</span>
-              </h2>
-              
-              <p className="text-lg text-gray-400 font-light leading-relaxed">
-                A selection of enterprise AI implementations showcasing robust architectures, 
-                optimization techniques, and measurable performance improvements.
-              </p>
-            </motion.div>
-            
-            {/* Metrics visualization with Three.js */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.3 }}
-              className="h-40 w-40 mx-auto lg:mx-0"
-            >
-              <Canvas camera={{ position: [0, 0, 3], fov: 50 }}>
-                <MetricsVisualization />
-              </Canvas>
-            </motion.div>
-            
-            <Link
-              href="/projects"
-              className="group inline-flex items-center font-mono text-sm text-accent hover:text-white transition-colors duration-300 border border-accent/30 hover:border-accent px-6 py-3 rounded"
-            >
-              View all technical projects
-              <svg
-                className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.2,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300"
-                whileHover={{
-                  scale: 1.02,
-                  transition: {
-                    duration: 0.3,
-                    ease: [0.43, 0.13, 0.23, 0.96],
-                  },
-                }}
-              >
-                {/* Project Header with Tech Stack Visualization */}
-                <div className="px-6 py-4 border-b border-gray-800 group-hover:border-accent/20 transition-colors duration-300">
-                  <div className="flex justify-between items-center">
-                    <div className="font-mono text-xs text-gray-500">
-                      {project.id}.js
-                    </div>
-                    <div className="font-mono text-xs text-gray-500">
-                      {project.date}
-                    </div>
-                  </div>
+        {isVisible ? (
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="initial"
+            animate="animate"
+            className="space-y-16"
+          >
+            <div className="flex items-start justify-between flex-wrap gap-8">
+              <motion.div variants={staggerItemVariants} className="max-w-2xl">
+                <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
+                  <span className="text-accent">//</span>
+                  <span className="text-gray-400 ml-2">Implementation Portfolio</span>
                 </div>
                 
-                {/* Project Content */}
-                <div className="p-6">
-                  <h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300 mb-4">
-                    {project.title}
-                  </h3>
-                  
-                  <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 mb-6">
-                    {project.description}
-                  </p>
-                  
-                  {/* Metrics */}
-                  <div className="grid grid-cols-3 gap-2 mb-8">
-                    {project.metrics.map((metric) => (
-                      <div key={metric.label} className="flex flex-col items-center bg-gray-800/50 rounded-lg p-3 border border-gray-700 group-hover:border-accent/20 transition-colors duration-300">
-                        <MetricIcon type={metric.icon} />
-                        <div className="text-accent font-mono text-lg font-semibold mt-2">
-                          {metric.value}
-                        </div>
-                        <div className="text-gray-400 text-xs">
-                          {metric.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  {/* Technical Details */}
-                  <div className="mb-6">
-                    <h4 className="text-sm font-mono text-accent mb-2">
-                      Technical Implementation:
-                    </h4>
-                    <ul className="space-y-1 ml-4">
-                      {project.technicalDetails.map((detail, i) => (
-                        <li key={i} className="text-gray-400 text-sm flex items-start">
-                          <span className="text-accent mr-2 leading-tight">→</span>
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  {/* Tech Stack Tags */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs font-medium text-accent/90 font-mono px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <h2 className="text-4xl lg:text-5xl font-display font-light tracking-tight text-white mb-6">
+                  Technical <span className="text-accent">Projects</span>
+                </h2>
                 
-                {/* Project Footer with Link */}
-                <div className="px-6 py-4 border-t border-gray-800 group-hover:border-accent/20 transition-colors duration-300">
-                  <Link
-                    href={`/projects/${project.id}`}
-                    className="text-accent flex items-center justify-between font-mono text-sm hover:text-white transition-colors duration-300"
-                  >
-                    <span>View technical details</span>
-                    <svg
-                      className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 7l5 5m0 0l-5 5m5-5H6"
-                      />
-                    </svg>
-                  </Link>
-                </div>
+                <p className="text-lg text-gray-400 font-light leading-relaxed">
+                  A selection of enterprise AI implementations showcasing robust architectures, 
+                  optimization techniques, and measurable performance improvements.
+                </p>
               </motion.div>
-            ))}
+              
+              {/* Metrics visualization with Three.js - Original design with simpler animation */}
+              <motion.div variants={staggerItemVariants}>
+                <AnimatedViz />
+              </motion.div>
+              
+              <motion.div variants={staggerItemVariants}>
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center font-mono text-sm text-accent hover:text-white transition-colors duration-300 border border-accent/30 hover:border-accent px-6 py-3 rounded"
+                >
+                  View all technical projects
+                  <svg
+                    className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform duration-300"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    />
+                  </svg>
+                </Link>
+              </motion.div>
+            </div>
+
+            <motion.div 
+              variants={staggerContainerVariants}
+              className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+            >
+              {projects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </motion.div>
+          </motion.div>
+        ) : (
+          // Loading placeholder to prevent layout shift
+          <div className="min-h-[500px] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full border-2 border-accent/30 border-t-accent animate-spin"></div>
           </div>
-        </motion.div>
+        )}
       </div>
     </section>
   );
