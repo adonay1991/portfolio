@@ -5,7 +5,7 @@ import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Particles({
-	count = 5000,
+	count = 3000, // Reducido desde 5000 para mejor rendimiento
 	isPaused,
 }: { count?: number; isPaused: boolean }) {
 	const mesh = useRef<THREE.Points>(null);
@@ -40,6 +40,7 @@ function Particles({
 	const mouse = useRef({ x: 0, y: 0, velocity: { x: 0, y: 0 } });
 	const target = useRef({ x: 0, y: 0 });
 	const lastTime = useRef(0);
+    const frameCount = useRef(0);
 
 	useFrame((state) => {
 		if (isPaused) return;
@@ -47,6 +48,7 @@ function Particles({
 		const time = state.clock.getElapsedTime();
 		const deltaTime = time - lastTime.current;
 		lastTime.current = time;
+        frameCount.current += 1;
 
 		const easing = 0.05;
 		mouse.current.velocity.x = (target.current.x - mouse.current.x) * easing;
@@ -62,26 +64,34 @@ function Particles({
 			const breathe = Math.sin(time * 0.5) * 0.02 + 1;
 			mesh.current.scale.set(breathe, breathe, breathe);
 
-			const positions = mesh.current.geometry.attributes.position.array;
-			for (let i = 0; i < positions.length; i += 3) {
-				const x = positions[i];
-				const y = positions[i + 1];
-				const z = positions[i + 2];
-				const distance = Math.sqrt(x * x + y * y + z * z);
+			// Optimización: actualizamos la posición solo cada 3 frames
+            if (frameCount.current % 3 === 0) {
+                const positions = mesh.current.geometry.attributes.position.array;
+                // Solo procesamos 1/3 de las partículas por frame para reducir la carga
+                for (let i = 0; i < positions.length; i += 9) {
+                    const x = positions[i];
+                    const y = positions[i + 1];
+                    const z = positions[i + 2];
+                    const distance = Math.sqrt(x * x + y * y + z * z);
 
-				positions[i + 1] += Math.sin(time * 0.5 + distance * 0.5) * 0.02;
-			}
-			mesh.current.geometry.attributes.position.needsUpdate = true;
+                    // Reducimos la magnitud del efecto para mejorar rendimiento
+                    positions[i + 1] += Math.sin(time * 0.5 + distance * 0.5) * 0.01;
+                }
+                mesh.current.geometry.attributes.position.needsUpdate = true;
+            }
 		}
 
 		if (light.current) {
-			light.current.position.x = Math.sin(time * 0.6) * 5 + mouse.current.x * 3;
-			light.current.position.y = Math.cos(time * 0.4) * 5 + mouse.current.y * 3;
-			light.current.position.z = Math.sin(time * 0.3) * 3;
+			// Reducimos frecuencia de actualización de la luz para mejor rendimiento
+            if (frameCount.current % 2 === 0) {
+                light.current.position.x = Math.sin(time * 0.6) * 5 + mouse.current.x * 3;
+                light.current.position.y = Math.cos(time * 0.4) * 5 + mouse.current.y * 3;
+                light.current.position.z = Math.sin(time * 0.3) * 3;
 
-			const movement =
-				Math.abs(mouse.current.velocity.x) + Math.abs(mouse.current.velocity.y);
-			light.current.intensity = 8 + Math.sin(time) * 2 + movement * 5;
+                const movement =
+                    Math.abs(mouse.current.velocity.x) + Math.abs(mouse.current.velocity.y);
+                light.current.intensity = 8 + Math.sin(time) * 2 + movement * 5;
+            }
 		}
 	});
 
