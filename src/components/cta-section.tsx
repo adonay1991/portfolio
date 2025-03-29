@@ -37,7 +37,7 @@ export default function CTASection() {
 								whileHover={{ scale: 1.05 }}
 								transition={{ duration: 0.3 }}
 							>
-								AI Solution
+								AI System
 							</motion.span>
 						</h2>
 					</motion.div>
@@ -47,9 +47,9 @@ export default function CTASection() {
 						className="max-w-2xl mx-auto space-y-6 text-gray-400"
 					>
 						<p className="text-lg sm:text-xl font-light leading-relaxed">
-							Let's discuss your AI implementation needs through structured
-							async collaboration. Book a consultation slot to explore how we
-							can work together efficiently.
+							Explore my technical approach to implementing production-ready AI systems 
+							through robust architecture and systematic implementation patterns that 
+							deliver performance and reliability.
 						</p>
 						<div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
 							<div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Clear documentation</span>
+								<span>Technical excellence</span>
 							</div>
 							<div className="flex items-center gap-2">
 								<svg
@@ -84,7 +84,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Structured collaboration</span>
+								<span>Detailed documentation</span>
 							</div>
 							<div className="flex items-center gap-2">
 								<svg
@@ -101,7 +101,7 @@ export default function CTASection() {
 										d="M5 13l4 4L19 7"
 									/>
 								</svg>
-								<span>Measurable results</span>
+								<span>Performance optimized</span>
 							</div>
 						</div>
 					</motion.div>
@@ -111,16 +111,16 @@ export default function CTASection() {
 						className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
 					>
 						<Link
-							href="/contact"
+							href="/projects"
 							className="px-8 py-4 bg-accent text-black font-medium rounded-full hover:bg-accent/90 transition-colors duration-300"
 						>
-							Schedule Your Consultation
+							View Implementation Portfolio
 						</Link>
 						<Link
 							href="/expertise"
 							className="px-8 py-4 border border-gray-700 text-white rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
 						>
-							View Collaboration Process
+							Explore Technical Approach
 						</Link>
 					</motion.div>
 				</motion.div>
