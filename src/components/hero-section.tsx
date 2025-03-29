@@ -278,7 +278,7 @@ export default function HeroSection() {
 						transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
 						className="flex flex-col sm:flex-row gap-4 pt-4"
 					>
-						<HeroButton href="/contact" primary>
+						<HeroButton href="/projects" primary>
 							{hero.cta.primary}
 						</HeroButton>
 						<HeroButton href="/expertise">{hero.cta.secondary}</HeroButton>
