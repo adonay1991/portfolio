@@ -107,23 +107,24 @@ export default function TechnicalHero() {
           >
             <Link 
               href="/projects" 
-              className="inline-flex items-center justify-center gap-2 text-black font-mono text-sm tracking-wide bg-accent hover:bg-accent/90 px-6 py-3 rounded transition-colors duration-300"
+              className="inline-flex items-center justify-center gap-2 text-black font-mono text-sm tracking-wide bg-accent hover:bg-accent/90 px-6 py-3 rounded-lg transition-colors duration-300 shadow-lg shadow-accent/20"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 6L15 12L9 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M3 7h18m-18 0v11a3 3 0 003 3h12a3 3 0 003-3V7m-18 0V6a3 3 0 013-3h12a3 3 0 013 3v1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M8 11h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              View Implementation Portfolio
+              See Battle-Tested Projects
             </Link>
             
             <Link 
               href="/expertise" 
-              className="inline-flex items-center justify-center gap-2 text-white border border-accent/30 hover:border-accent hover:text-accent font-mono text-sm tracking-wide px-6 py-3 rounded transition-colors duration-300"
+              className="inline-flex items-center justify-center gap-2 text-white border border-accent/30 hover:border-accent hover:bg-accent/5 hover:text-accent font-mono text-sm tracking-wide px-6 py-3 rounded-lg transition-all duration-300"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 6V12L16 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M21 16.5L12 21l-9-4.5M21 12L12 16.5 3 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              Technical Architecture Details
+              AI Architecture Approach
             </Link>
           </motion.div>
           
