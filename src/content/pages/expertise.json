@@ -1,0 +1,180 @@
+{
+  "hero": {
+    "title": "AI Technical Expertise",
+    "subtitle": "Where Theory Meets Real-World Implementation"
+  },
+  "areas": [
+    {
+      "title": "Multi-Agent Systems & RAG",
+      "description": "I build systems where autonomous agents actually work together effectively, combining enterprise knowledge with reasoning capabilities using RAG. Not just fancy demos, but solutions that handle real workloads and don't crumble under pressure.",
+      "capabilities": [
+        {
+          "name": "Agent orchestration that doesn't break",
+          "description": "I've learned—through painful failures—how to design scalable architectures for reliable agent coordination in production environments, where the unexpected always happens."
+        },
+        {
+          "name": "RAG-enhanced decision making",
+          "description": "After seeing hallucinations cause real problems, I've gotten obsessive about implementing RAG correctly to ground agent decisions in actual knowledge rather than imagination."
+        },
+        {
+          "name": "Communication protocols that survive chaos",
+          "description": "I build secure, resilient agent communication architectures with proper error handling, retry mechanisms, and fallbacks that prevent cascade failures when things get weird."
+        },
+        {
+          "name": "Knowledge integration that actually works",
+          "description": "I've spent enough late nights fixing broken pipelines to know how to build reliable systems for integrating and updating knowledge bases, even with messy real-world data."
+        },
+        {
+          "name": "Reasoning systems that don't choke",
+          "description": "My systems maintain low latency even under load because I've learned the performance optimizations that matter through trial, error, and a few embarrassing incidents."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "efficiency",
+          "value": "62.3% faster",
+          "description": "Improvement in processing time compared to traditional approaches (measured in a finance workflow application)"
+        },
+        {
+          "label": "accuracy",
+          "value": "95.2%",
+          "description": "Decision accuracy in production environments with proper knowledge integration"
+        },
+        {
+          "label": "scale",
+          "value": "12,437 daily",
+          "description": "Average events processed daily in a security monitoring implementation"
+        }
+      ]
+    },
+    {
+      "title": "Large Language Models (LLMs)",
+      "description": "I don't just play with API demos—I build LLM systems that work reliably in enterprise environments. My specialty is creating architectures that balance performance, cost, and reliability when it actually matters.",
+      "capabilities": [
+        {
+          "name": "Hybrid deployments that make sense",
+          "description": "I design pragmatic deployment strategies combining cloud and on-premise resources based on actual needs, not hype or vendor lock-in agendas."
+        },
+        {
+          "name": "Prompt engineering that scales",
+          "description": "After suffering through inconsistent outputs and prompt engineering fatigue, I've developed systematic techniques for creating robust prompts that maintain reliable performance."
+        },
+        {
+          "name": "Fine-tuning that's worth the effort",
+          "description": "I know when fine-tuning makes sense and when it's a waste of resources—and how to do it effectively when it's the right approach for your specific domain requirements."
+        },
+        {
+          "name": "Cost management that prevents heart attacks",
+          "description": "After receiving a few shocking bills, I've mastered strategies for efficient resource utilization and caching that dramatically reduce operational costs without sacrificing performance."
+        },
+        {
+          "name": "Security that legal actually approves",
+          "description": "My architectures ensure LLM deployments meet enterprise security requirements through proper isolation, data handling, and content filtering designed from the ground up."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "uptime",
+          "value": "99.93%",
+          "description": "System availability in a mission-critical financial application"
+        },
+        {
+          "label": "cost",
+          "value": "-43.6%",
+          "description": "Average cost reduction compared to naive implementations through optimized caching and resource management"
+        },
+        {
+          "label": "latency",
+          "value": "871ms",
+          "description": "Average response time for retrieval-augmented model inference in production"
+        }
+      ]
+    },
+    {
+      "title": "Enterprise AI Integration",
+      "description": "Connecting AI capabilities to existing enterprise systems is where most projects fail. I've learned how to navigate the messy reality of legacy systems, security constraints, and organizational challenges.",
+      "capabilities": [
+        {
+          "name": "Legacy system integration without tears",
+          "description": "I've developed patterns for seamless integration with existing enterprise infrastructure, even when dealing with decades-old systems nobody wants to touch."
+        },
+        {
+          "name": "Distributed systems that survive reality",
+          "description": "My experience with distributed systems failures has taught me how to design robust architectures that handle the complex failure modes of real-world environments."
+        },
+        {
+          "name": "Real-time processing that stays real-time",
+          "description": "I build high-throughput data pipelines that maintain performance under actual production loads, not just in controlled demos or benchmarks."
+        },
+        {
+          "name": "Security that doesn't break usability",
+          "description": "After years of navigating enterprise security requirements, I've learned how to implement proper safeguards without making systems unusable or development impossible."
+        },
+        {
+          "name": "Scaling that doesn't require prayer",
+          "description": "My architectures scale gracefully with growing demands because I design for real-world usage patterns and peak loads from the beginning."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "integration",
+          "value": "98.3%",
+          "description": "Legacy system compatibility achieved in a healthcare provider implementation"
+        },
+        {
+          "label": "security",
+          "value": "0",
+          "description": "Security incidents in production across all enterprise integrations"
+        },
+        {
+          "label": "reliability",
+          "value": "99.87%",
+          "description": "System availability in a business-critical process automation implementation"
+        }
+      ]
+    },
+    {
+      "title": "MLOps & Infrastructure",
+      "description": "Even brilliant AI solutions fail without proper operational infrastructure. I've learned—through painful experience—how to build production environments that keep AI systems running smoothly.",
+      "capabilities": [
+        {
+          "name": "Deployment pipelines that actually work",
+          "description": "After many late nights fixing broken deployments, I've developed CI/CD approaches that reliably get AI models from development to production without drama."
+        },
+        {
+          "name": "Monitoring that catches problems early",
+          "description": "My monitoring systems don't just collect metrics—they provide actionable insights about model performance, data drift, and system health before things go wrong."
+        },
+        {
+          "name": "Resource allocation that makes financial sense",
+          "description": "I've developed techniques for right-sizing infrastructure and optimizing resource utilization to prevent both performance bottlenecks and wasted cloud spend."
+        },
+        {
+          "name": "Scaling that handles real-world spikes",
+          "description": "My architectures handle unpredictable demand patterns because I've lived through the pain of systems collapsing during unexpected usage spikes."
+        },
+        {
+          "name": "Incident management that minimizes damage",
+          "description": "I build robust systems for quick detection and resolution of production issues based on real-world experience of what actually goes wrong in AI systems."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "deployment",
+          "value": "73.4% faster",
+          "description": "Improvement in deployment speed with automated pipelines in a financial services implementation"
+        },
+        {
+          "label": "efficiency",
+          "value": "+46.8%",
+          "description": "Resource utilization improvement achieved through right-sizing and optimization"
+        },
+        {
+          "label": "uptime",
+          "value": "99.95%",
+          "description": "System availability for a mission-critical healthcare AI application"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "title": "Let's Build Something That Works",
+    "subtitle": "Real Solutions, Not Just PowerPoints"
+  },
+  "form": {
+    "title": "Got a Project in Mind?",
+    "description": "Tell me about your technical needs or the AI project that keeps you up at night",
+    "submitButton": "Start the Conversation"
+  }
+}
