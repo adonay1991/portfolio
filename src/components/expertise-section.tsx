@@ -54,9 +54,9 @@ export default function ExpertiseSection() {
 						AI <span className="text-accent">Expertise</span>
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
-						Specializing in production-ready AI systems since 2015. From
-						multi-agent architectures to enterprise integration, delivering
-						measurable results through structured async collaboration.
+						Building on AI foundations since 2015 — from traditional ML to modern architectures.
+						Specialized in creating production-ready AI systems that deliver measurable results
+						through thoughtful design and technical excellence.
 					</p>
 				</motion.div>
 

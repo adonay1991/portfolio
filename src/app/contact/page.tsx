@@ -293,7 +293,7 @@ export default function ContactPage() {
 					{
 						icon: Building2,
 						label: "AI Solutions Expert",
-						description: "Since 2015",
+						description: "Evolving since 2015",
 					},
 					{
 						icon: Award,
