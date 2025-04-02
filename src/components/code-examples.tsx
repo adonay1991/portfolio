@@ -616,7 +616,7 @@ export default function CodeExamples() {
         >
           <div className="max-w-2xl">
             <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
-              <span className="text-accent">//</span>
+              <span className="text-accent">#</span>
               <span className="text-gray-400 ml-2">Implementation Patterns</span>
             </div>
             

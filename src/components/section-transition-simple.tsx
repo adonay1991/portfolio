@@ -48,8 +48,8 @@ export default function SectionTransitionSimple({
         </div>
         
         {/* Minimal decorative elements - reduced for better performance */}
-        <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`{`}</div>
-        <div className="absolute top-1/2 right-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono">{`}`}</div>
+        <div className="absolute top-1/2 left-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono"># Section start</div>
+        <div className="absolute top-1/2 right-1/4 transform -translate-y-1/2 text-accent/30 text-base font-mono"># Section end</div>
       </motion.div>
       
       {/* Subtle animation - optimized with longer duration and simplified values */}

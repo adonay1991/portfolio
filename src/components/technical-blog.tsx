@@ -232,7 +232,7 @@ export default function TechnicalBlog() {
         >
           <div className="max-w-2xl">
             <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
-              <span className="text-accent">//</span>
+              <span className="text-accent">#</span>
               <span className="text-gray-400 ml-2">Technical Blog</span>
             </div>
             
@@ -346,7 +346,7 @@ export default function TechnicalBlog() {
                     
                     {/* Code snippet preview */}
                     <div className="mb-4 bg-gray-900/70 rounded-lg border border-gray-800 p-3 font-mono text-xs text-gray-400 max-h-24 overflow-hidden">
-                      <div className="text-accent">// Code preview</div>
+                      <div className="text-accent"># Code preview</div>
                       <div>{generateCodePreview(post.slug)}</div>
                     </div>
                     
