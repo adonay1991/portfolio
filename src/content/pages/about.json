@@ -1,0 +1,47 @@
+{
+  "hero": {
+    "title": "About Me",
+    "subtitle": "The Human Behind the Code"
+  },
+  "sections": [
+    {
+      "id": "professional-journey",
+      "title": "My Journey (Or How I Ended Up Here)",
+      "content": [
+        "I'm Petru, and I've been coding for 18 years. I started as a full-stack web developer back in 2006, when jQuery was the hot new thing and responsive design didn't exist. I worked through distributed systems, microservices, and all the usual stuff until 2015 when I stumbled upon TensorFlow and became obsessed with AI.",
+        "My first ML project was an image classifier so bad it confused cats with toasters. But that failure got me hooked. Over time I learned NLP, and when BERT appeared in 2018, I spent three weeks locked at home trying to understand transformers. Recommendation systems came next, and finally, LLMs completely changed my career. The most fun challenge has been getting these models to work in corporate environments with a thousand restrictions, where each error costs you a week of meetings explaining why the system said something inappropriate."
+      ]
+    },
+    {
+      "id": "technical-expertise",
+      "title": "What I've Specialized In",
+      "content": [
+        "I'm passionate about designing and implementing architectures where multiple autonomous agents collaborate to process complex workflows. It doesn't sound as sexy as 'generative AI,' but it's far more useful. My work is about building systems that combine RAG, semantic analysis, and advanced log processing with multi-agent protocols that don't fail when you need them.",
+        "I once had to rebuild a critical system over a weekend because the previous one had started hallucinating financial information (I still wake up sweating remembering it). That experience taught me that AI systems in production need much more than a brilliant model: they need protection layers, obsessive monitoring, and fallback strategies that work when everything else fails."
+      ]
+    },
+    {
+      "id": "implementation-impact",
+      "title": "What I've Achieved (With Help)",
+      "achievements": [
+        "Developed a RAG system processing over 1.2M documents with 93.7% accuracy (after three failed iterations where the system constantly hallucinated). I turned hour-long queries into second-long responses using advanced vector search techniques and a caching scheme that came to me at 2 AM.",
+        "Implemented an autonomous agent system that reduced contract processing time by 62% at an insurance company, maintaining 95.2% accuracy in complex scenarios thanks to an orchestration architecture that took me 3 months to perfect (and many sleepless nights).",
+        "Optimized LLM implementations reducing operational costs by 43.6% through efficient prompt engineering and a caching architecture that saved a client from a stratospheric monthly bill (they still thank me for that Sunday night email alerting them to the problem).",
+        "Designed a security monitoring system that successfully detected a potential breach that other systems missed completely. The multi-agent architecture processes 12,400+ events daily with 94.3% accuracy, reducing false positive alerts by 84.9% compared to rule-based systems (and giving the security team their weekends back)."
+      ]
+    },
+    {
+      "id": "vision-approach",
+      "title": "My Work Philosophy",
+      "content": [
+        "I focus on advancing agent architectures through robust implementation patterns, where RAG meets multi-agent reasoning. I'm not interested in pretty demos that don't scale; I prefer systems that work when nobody's watching. My methodology combines technical expertise with systematic practices, ensuring each system delivers high performance and reliability even under pressure. If you've ever received 3 AM calls because the AI said something inappropriate to a VIP client, you'll understand why detailed documentation and benchmarks aren't optional."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Interested in Collaborating?",
+    "description": "Come on, I know you've read this far for a reason. If you're also tired of AI solutions that only work in PowerPoint, let's talk.",
+    "buttonText": "View Production Projects",
+    "buttonHref": "/projects"
+  }
+}

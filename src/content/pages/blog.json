@@ -1,0 +1,37 @@
+{
+  "navigation": {
+    "backToText": "Back to blog",
+    "backAriaLabel": "Return to blog listing",
+    "readTimeAriaLabel": "Estimated reading time"
+  },
+  "share": {
+    "title": "Share this article",
+    "shareData": {
+      "titlePrefix": "Interesting read: ",
+      "textPrefix": "I thought you might find this useful: "
+    }
+  },
+  "hero": {
+    "title": "Field Notes from the AI Trenches",
+    "subtitle": "Lessons Learned the Hard Way",
+    "heading": "Real-World AI Implementation",
+    "description": "No theory, no hype—just practical insights from building AI systems that survive contact with reality. These are the lessons that don't make it into the conference talks."
+  },
+  "filters": {
+    "categories": ["All", "AI Architecture", "MLOps", "RAG Systems", "Agent Design"],
+    "searchPlaceholder": "What are you looking for?",
+    "clearFiltersText": "Clear filters",
+    "noResultsText": "No matching posts found. Try broadening your search."
+  },
+  "newsletter": {
+    "badge": "Monthly Updates",
+    "title": "AI That Actually Works",
+    "description": "Join my technical newsletter for practical insights on AI implementation—focused on what really works in production, not what looks good in demos. I share the hard lessons so you don't have to learn them yourself.",
+    "emailPlaceholder": "Your email address",
+    "buttonText": "Count me in",
+    "loadingText": "Subscribing...",
+    "successText": "You're in!",
+    "errorText": "Let's try again",
+    "socialProof": "Trusted by engineers and technical leaders who prefer reality over hype"
+  }
+}
