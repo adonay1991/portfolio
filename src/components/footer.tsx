@@ -5,13 +5,36 @@ import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { useFooterContent } from "@/hooks/useSiteContent";
 
-// Terminal text component that simulates typing
-function TerminalText({ text, delay = 30, initialDelay = 500 }: { text: string; delay?: number; initialDelay?: number }) {
+// Terminal with neovim simulation component
+function TerminalEditor({ delay = 30, initialDelay = 500 }: { delay?: number; initialDelay?: number }) {
 	const [displayedText, setDisplayedText] = useState("");
+	const [displayedCommand, setDisplayedCommand] = useState("");
 	const [cursorVisible, setCursorVisible] = useState(true);
 	const [isTyping, setIsTyping] = useState(false);
-	const fullTextRef = useRef(text);
+	const [typingPhase, setTypingPhase] = useState(0);
 	const containerRef = useRef<HTMLDivElement>(null);
+	
+	const philosophyText = `# My Engineering Philosophy
+
+I approach AI engineering with a focus on robustness, scalability, and 
+real-world utility. My philosophy is grounded in pragmatic implementation
+over theoretical idealism, believing that even the most elegant architecture
+must prove itself in production environments with real users and unpredictable data.
+
+This perspective has been shaped by years of navigating the gap between 
+AI demos and deployable systems.
+
+// Key principles:
+const principles = [
+  "Robustness over complexity",
+  "Monitoring is not optional",
+  "Test with real-world data",
+  "Build for production from day one"
+];
+
+export const motto = "Building systems that work in production, not just in demos.";`;
+
+	const commandText = "nvim philosophy.md";
 	
 	// Start typing when component is visible
 	useEffect(() => {
@@ -36,61 +59,121 @@ function TerminalText({ text, delay = 30, initialDelay = 500 }: { text: string; 
 		if (!isTyping) return;
 		
 		let timeout: NodeJS.Timeout;
-		let currentIndex = 0;
 		
-		const typeNextChar = () => {
-			if (currentIndex <= fullTextRef.current.length) {
-				setDisplayedText(fullTextRef.current.substring(0, currentIndex));
-				currentIndex++;
-				
-				// Random typing speed variation for realism
-				const typingDelay = delay * (0.8 + Math.random() * 0.4);
-				timeout = setTimeout(typeNextChar, typingDelay);
-			}
-		};
-		
-		// Start with initial delay
-		timeout = setTimeout(typeNextChar, initialDelay);
+		// Type command first
+		if (typingPhase === 0) {
+			let currentIndex = 0;
+			
+			const typeCommand = () => {
+				if (currentIndex <= commandText.length) {
+					setDisplayedCommand(commandText.substring(0, currentIndex));
+					currentIndex++;
+					
+					// Faster typing for command
+					const commandDelay = 50 * (0.8 + Math.random() * 0.3);
+					timeout = setTimeout(typeCommand, commandDelay);
+				} else {
+					// Move to next phase after command typing is done
+					setTimeout(() => {
+						setTypingPhase(1);
+					}, 500); // Short pause before showing content
+				}
+			};
+			
+			// Start with initial delay
+			timeout = setTimeout(typeCommand, initialDelay);
+			
+		// Type file content
+		} else if (typingPhase === 1) {
+			let currentIndex = 0;
+			
+			const typeContent = () => {
+				if (currentIndex <= philosophyText.length) {
+					setDisplayedText(philosophyText.substring(0, currentIndex));
+					currentIndex++;
+					
+					// Random typing speed variation for realism
+					const typingDelay = delay * (0.7 + Math.random() * 0.6);
+					timeout = setTimeout(typeContent, typingDelay);
+				}
+			};
+			
+			timeout = setTimeout(typeContent, 100);
+		}
 		
 		return () => clearTimeout(timeout);
-	}, [delay, initialDelay, isTyping]);
+	}, [delay, initialDelay, isTyping, typingPhase, commandText, philosophyText]);
 	
 	// Cursor blinking effect
 	useEffect(() => {
 		const cursorInterval = setInterval(() => {
 			setCursorVisible((prev) => !prev);
-		}, 500);
+		}, 530);
 		
 		return () => clearInterval(cursorInterval);
 	}, []);
 	
+	// Line numbers for neovim
+	const lineNumbers = philosophyText.split('\n').map((_, idx) => idx + 1);
+	
 	return (
-		<div ref={containerRef} className="font-mono text-sm text-gray-400 leading-relaxed relative bg-gray-900/70 rounded-md p-4 border border-gray-800 w-full max-w-4xl mx-auto">
-			<div className="flex items-center justify-between mb-2 pb-2 border-b border-gray-800">
+		<div ref={containerRef} className="rounded-xl overflow-hidden border border-gray-800 w-full bg-gray-900/70">
+			{/* Terminal header */}
+			<div className="flex items-center justify-between px-4 py-2 bg-gray-800/70 border-b border-gray-700">
 				<div className="flex items-center gap-1.5">
 					<div className="w-3 h-3 rounded-full bg-red-500"></div>
 					<div className="w-3 h-3 rounded-full bg-yellow-500"></div>
 					<div className="w-3 h-3 rounded-full bg-green-500"></div>
 				</div>
 				<div className="font-mono text-xs text-gray-500">terminal ~ petru@arakiss.com</div>
-			</div>
-			<div className="space-y-4">
-				<div>
-					<div className="flex mb-2">
-						<span className="text-accent mr-1">$</span>
-						<span className="text-gray-300 mr-1">cat</span>
-						<span className="text-gray-500">philosophy.txt</span>
-					</div>
-					<p className="pl-0 lg:pl-5">
-						{displayedText}
-						<span className={`inline-block w-2 h-4 ml-0.5 bg-accent/70 ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100`} />
-					</p>
+				<div className="flex items-center gap-2">
+					<div className="text-xs text-gray-500 bg-gray-700/50 px-2 py-0.5 rounded">bash</div>
 				</div>
-				
-				<div className="flex text-xs">
-					<span className="text-accent mr-1">$</span>
-					<span className="text-gray-300 mr-1">echo</span>
-					<span className="text-accent/90">"Building systems that work in production, not just in demos."</span>
+			</div>
+			
+			{/* Command input */}
+			<div className="p-3 border-b border-gray-800/80 font-mono text-sm flex">
+				<span className="text-green-400 mr-2">➜</span>
+				<span className="text-accent mr-1">~</span>
+				<span className="text-gray-300 mr-1">$</span>
+				<span className="text-white">{displayedCommand}</span>
+				{typingPhase === 0 && (
+					<span className={`inline-block w-2 h-4 ml-0.5 bg-accent/70 ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100`} />
+				)}
+			</div>
+			
+			{/* Neovim editor */}
+			{typingPhase === 1 && (
+				<div className="flex text-sm font-mono">
+					{/* Line numbers */}
+					<div className="py-3 px-2 bg-gray-800/60 text-right min-w-[3rem] select-none border-r border-gray-700/50">
+						{displayedText.split('\n').map((_, idx) => (
+							<div key={idx} className="text-gray-500 text-xs pr-1">{idx + 1}</div>
+						))}
+					</div>
+					
+					{/* Code content */}
+					<div className="p-3 overflow-x-auto w-full relative">
+						<pre className="text-gray-300 whitespace-pre">
+							{displayedText}
+							{typingPhase === 1 && (
+								<span className={`inline-block w-2 h-4 ml-0.5 bg-accent/70 ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-100 absolute`} />
+							)}
+						</pre>
+					</div>
+				</div>
+			)}
+			
+			{/* Status bar */}
+			<div className="flex items-center justify-between px-3 py-1 bg-accent/80 text-xs font-mono text-black">
+				<div className="flex items-center gap-3">
+					<span className="font-semibold">NORMAL</span>
+					<span>philosophy.md</span>
+				</div>
+				<div className="flex items-center gap-3">
+					<span>markdown</span>
+					<span>utf-8</span>
+					<span>100%</span>
 				</div>
 			</div>
 		</div>
@@ -100,9 +183,6 @@ function TerminalText({ text, delay = 30, initialDelay = 500 }: { text: string; 
 export default function Footer() {
 	const footer = useFooterContent();
 	const currentYear = new Date().getFullYear();
-	
-	// Custom philosophy text that matches the narrative and provides a closing statement
-	const philosophyText = "I approach AI engineering with a focus on robustness, scalability, and real-world utility. My philosophy is grounded in pragmatic implementation over theoretical idealism, believing that even the most elegant architecture must prove itself in production environments with real users and unpredictable data. This perspective has been shaped by years of navigating the gap between AI demos and deployable systems.";
 
 	return (
 		<footer className="relative py-20 bg-[#0A0A0A]">
@@ -110,18 +190,19 @@ export default function Footer() {
 			
 			{/* Terminal section */}
 			<div className="container relative mb-12">
-				<motion.div
-					initial={{ opacity: 0, y: 10 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true }}
-					transition={{ duration: 0.5 }}
-				>
-					<TerminalText 
-						text={philosophyText}
-						delay={15}
-						initialDelay={800}
-					/>
-				</motion.div>
+				<div className="max-w-4xl mx-auto">
+					<motion.div
+						initial={{ opacity: 0, y: 10 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true }}
+						transition={{ duration: 0.5 }}
+					>
+						<TerminalEditor 
+							delay={12}
+							initialDelay={800}
+						/>
+					</motion.div>
+				</div>
 			</div>
 			
 			{/* Links section */}
