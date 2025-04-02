@@ -39,7 +39,7 @@ const getCssSelector = (element: Element | null): string => {
 export function useHeatmapTracking(options = { throttleMs: 100 }) {
   const analytics = useAnalytics();
   const lastRan = useRef<number>(0);
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const timeoutRef = useRef<NodeJS.Timeout>(undefined);
 
   const trackInteraction = useCallback((event: HeatmapEvent) => {
     const now = Date.now();
