@@ -1,0 +1,204 @@
+{
+  "hero": {
+    "title": "Implementation Portfolio",
+    "subtitle": "Real projects with real results (and real challenges)"
+  },
+  "items": [
+    {
+      "id": "ai-system-architecture",
+      "period": "2024-Q1",
+      "title": "Financial Document Analysis Platform",
+      "subtitle": "LLM Orchestration System That Saved a Bank Millions",
+      "client": "Major European Financial Institution",
+      "duration": "4 months (plus many weekend emergencies)",
+      "challenge": "The bank was drowning in compliance documents - regulatory filings, research papers, and market reports. Their analysts couldn't keep up, reading only 20% of critical information. The rule-based system they had was capturing just 30% of relevant data, and manual processes cost them over €2M annually. Their first attempt with generic ChatGPT integrations was a PR disaster waiting to happen due to hallucinations in financial reports.",
+      "solution": [
+        "Built a two-tier LLM architecture - smaller specialized models for document classification and chunking, larger models for deep analysis (after discovering the one-model-fits-all approach crashed spectacularly)",
+        "Developed a domain-specific RAG system with financial document chunking strategies and custom embeddings that actually understood financial terminology (the third attempt finally worked)",
+        "Created an async processing pipeline handling 150+ concurrent requests with proper retry mechanisms (after the first version collapsed during month-end processing)",
+        "Implemented intelligent caching that reduced API costs by 42.7% (created after the first month's bill nearly gave the CTO a heart attack)",
+        "Designed a comprehensive monitoring dashboard tracking 27 performance metrics (because I was tired of 3AM alerts without context)"
+      ],
+      "impact": [
+        {
+          "metric": "Efficiency",
+          "value": "65.3%",
+          "description": "Improvement in data processing throughput vs. previous system"
+        },
+        {
+          "metric": "Cost",
+          "value": "€1.4M",
+          "description": "Annual operational savings through automation"
+        },
+        {
+          "metric": "Speed",
+          "value": "52x",
+          "description": "Faster document processing compared to manual analysis"
+        },
+        {
+          "metric": "Accuracy",
+          "value": "94.8%",
+          "description": "Accuracy in extracting key financial data points (independently verified)"
+        }
+      ],
+      "methodology": [
+        "Iterative development with weekly demos to actual users (not just managers)",
+        "Architecture-driven approach with documentation that wasn't just for show"
+      ],
+      "technologies": [
+        { "name": "LangChain", "color": "emerald" },
+        { "name": "Azure OpenAI", "color": "sky" },
+        { "name": "Weaviate", "color": "violet" },
+        { "name": "FastAPI", "color": "rose" },
+        { "name": "Prometheus", "color": "amber" }
+      ]
+    },
+    {
+      "id": "ai-research-development",
+      "period": "2023-Q4",
+      "title": "CAD/CAE Optimization System",
+      "subtitle": "AI-Enhanced Engineering That Actually Works",
+      "client": "German Engineering Software Firm",
+      "duration": "6 months (with a 2-month crisis period)",
+      "challenge": "The client was losing market share to competitors with AI-enhanced CAD/CAE tools. They needed to integrate AI capabilities into their core products without disrupting existing workflows or requiring users to be AI experts. The first two consultancies they hired delivered impressive demos that completely failed in real-world testing scenarios.",
+      "solution": [
+        "Developed specialized ML models for engineering optimization that understood physical constraints (after the first models produced designs that looked good but violated basic physics)",
+        "Built a parallel processing architecture that could handle complex 3D models without melting server CPUs (the first iteration crashed on anything larger than toy examples)",
+        "Created a robust testing framework that caught 94% of potential hallucinations before they reached users (after an embarrassing incident with a client demo)",
+        "Implemented a real-time optimization pipeline with proper latency management (engineers wouldn't use the first version because it was too slow)",
+        "Designed seamless integration with existing CAD/CAE tools that preserved familiar workflows (rather than forcing users to learn new interfaces)"
+      ],
+      "impact": [
+        {
+          "metric": "Optimization",
+          "value": "41.3%",
+          "description": "Average improvement in design optimization vs. traditional methods"
+        },
+        {
+          "metric": "Speed",
+          "value": "49.7%",
+          "description": "Reduction in design iteration cycles for engineers"
+        },
+        {
+          "metric": "Resources",
+          "value": "32.5%",
+          "description": "Decrease in computational resources needed for simulation"
+        },
+        {
+          "metric": "Adoption",
+          "value": "87.2%",
+          "description": "User adoption rate (unprecedented for new features)"
+        }
+      ],
+      "methodology": [
+        "User-centered design with weekly testing by actual engineers",
+        "Incremental deployment to avoid big-bang integration failures"
+      ],
+      "technologies": [
+        { "name": "PyTorch", "color": "orange" },
+        { "name": "ONNX Runtime", "color": "yellow" },
+        { "name": "CUDA", "color": "green" },
+        { "name": "C++", "color": "blue" },
+        { "name": "Julia", "color": "red" }
+      ]
+    },
+    {
+      "id": "etl-solutions",
+      "period": "2023-Q3",
+      "title": "AI Training Data Pipeline",
+      "subtitle": "How I Made Messy Data Usable for AI Training",
+      "client": "Multinational Analytics Firm",
+      "duration": "5 months (after another team spent 8 months going nowhere)",
+      "challenge": "The client needed to process 50 million documents from diverse sources for AI training. The data was inconsistent, full of errors, and in various formats. They'd already spent 8 months with another vendor who delivered a system that worked in demos but collapsed when processing more than 1% of the real data volume.",
+      "solution": [
+        "Designed a distributed ETL architecture that scaled linearly with data volume (after proving the previous approach had quadratic complexity)",
+        "Built intelligent data validation pipelines that could handle unexpected format variations (rather than crashing on every exception)",
+        "Created custom transformation layers for each major document type instead of a one-size-fits-all approach (reducing errors by 83%)",
+        "Implemented automated quality checks that prevented bad data from poisoning the downstream AI models (after seeing how dirty data crashed the training process)",
+        "Developed a real-time monitoring system that caught pipeline bottlenecks before they caused system failure"
+      ],
+      "impact": [
+        {
+          "metric": "Time",
+          "value": "76.2%",
+          "description": "Reduction in data processing time vs. previous attempt"
+        },
+        {
+          "metric": "Quality",
+          "value": "98.7%",
+          "description": "Data validation accuracy across diverse document types"
+        },
+        {
+          "metric": "Volume",
+          "value": "5.3M",
+          "description": "Average documents processed daily (with headroom for more)"
+        },
+        {
+          "metric": "Savings",
+          "value": "61.5%",
+          "description": "Efficiency improvement in training data preparation"
+        }
+      ],
+      "methodology": ["Iterative development with continuous performance testing on real data volumes"],
+      "technologies": [
+        { "name": "Spark", "color": "orange" },
+        { "name": "Airflow", "color": "sky" },
+        { "name": "Snowflake", "color": "blue" },
+        { "name": "Rust", "color": "yellow" },
+        { "name": "Elasticsearch", "color": "emerald" }
+      ]
+    },
+    {
+      "id": "ai-systems-architecture",
+      "period": "2023-Q2",
+      "title": "Security Event Monitoring System",
+      "subtitle": "AI Agents That Don't Miss Critical Security Events",
+      "client": "Major European Telecom",
+      "duration": "3 months (after a security incident)",
+      "challenge": "After a significant security breach that went undetected for 72 hours, the client needed a system that could monitor security logs across 1200+ systems and detect anomalous patterns in real-time. Traditional rule-based approaches couldn't keep up with evolving threats, and previous ML solutions generated too many false positives to be useful.",
+      "solution": [
+        "Designed a multi-agent architecture where specialized agents monitored different parts of the infrastructure (replacing the monolithic approach that kept breaking)",
+        "Implemented secure, resilient communication protocols between agents with proper error handling (after the first version lost messages during peak loads)",
+        "Created adaptive monitoring systems that learned normal behavior patterns instead of relying on static rules (reducing false positives by 87%)",
+        "Developed a comprehensive testing framework that could simulate novel attacks (catching blind spots in the detection logic)",
+        "Built a deployment pipeline that could update the system without security gaps during transitions"
+      ],
+      "impact": [
+        {
+          "metric": "Efficiency",
+          "value": "61.7%",
+          "description": "Improvement in threat detection workflow speed"
+        },
+        {
+          "metric": "Accuracy",
+          "value": "84.9%",
+          "description": "Reduction in false positive alerts (previously overwhelming analysts)"
+        },
+        {
+          "metric": "Reliability",
+          "value": "99.92%",
+          "description": "System uptime even during infrastructure failures"
+        },
+        {
+          "metric": "Detection",
+          "value": "94.3%",
+          "description": "Success rate for catching simulated novel attacks"
+        }
+      ],
+      "methodology": ["Continuous integration with security validation on every change"],
+      "technologies": [
+        { "name": "Rust Agents", "color": "emerald" },
+        { "name": "gRPC", "color": "sky" },
+        { "name": "ClickHouse", "color": "red" },
+        { "name": "TimescaleDB", "color": "blue" },
+        { "name": "Kubernetes", "color": "cyan" }
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Need Real AI Solutions, Not Just Demos?",
+    "description": "If you're tired of brilliant AI concepts that fail in production, let's discuss building systems that actually hold up when real users and real data hit them.",
+    "buttonText": "Let's Talk About Your Project",
+    "buttonHref": "/contact"
+  }
+}

@@ -1,4 +1,15 @@
-import siteContent from "../content/site-content.json";
+// Importar archivos JSON individuales
+import metadata from "../content/metadata.json";
+import common from "../content/common.json";
+import home from "../content/pages/home.json";
+import about from "../content/pages/about.json";
+import expertise from "../content/pages/expertise.json";
+import projects from "../content/pages/projects.json";
+import contact from "../content/pages/contact.json";
+import blog from "../content/pages/blog.json";
+import solutions from "../content/pages/solutions.json";
+import footer from "../content/components/footer.json";
+
 import type {
 	SiteContent,
 	HomeContent,
@@ -11,32 +22,18 @@ import type {
 	CommonContent,
 } from "../types/content";
 
-// Validate and transform the JSON to match our types
+// Combinar todos los archivos en un solo objeto
 const transformedContent: SiteContent = {
-	metadata: siteContent.metadata,
-	home: {
-		hero: siteContent.home.hero,
-		brands: siteContent.home.brands,
-		expertise: siteContent.home.expertise,
-		valueProposition: siteContent.home.valueProposition,
-		newsletter: siteContent.home.newsletter,
-		featuredPosts: siteContent.home.featuredPosts,
-		cta: siteContent.home.cta,
-		contact: siteContent.home.contact,
-		featuredProjects: siteContent.home.featuredProjects
-	},
-	footer: siteContent.footer,
-	about: {
-		hero: siteContent.about.hero,
-		sections: siteContent.about.sections,
-		cta: siteContent.about.cta
-	},
-	expertise: siteContent.expertise,
-	projects: siteContent.projects,
-	contact: siteContent.contact,
-	blog: siteContent.blog,
-	common: siteContent.common,
-	solutions: siteContent.solutions
+	metadata,
+	home,
+	footer,
+	about,
+	expertise,
+	projects,
+	contact, 
+	blog,
+	common,
+	solutions
 };
 
 export const useSiteContent = () => {
