@@ -51,7 +51,16 @@ export const useHomeContent = () => {
 
 export const useFooterContent = () => {
 	const content = useSiteContent();
-	return content.footer;
+	const currentYear = new Date().getFullYear();
+	
+	// Crear una copia del footer con el año actualizado en el copyright
+	return {
+		...content.footer,
+		legal: {
+			...content.footer.legal,
+			copyright: content.footer.legal.copyright.replace(/\d{4}/, currentYear.toString())
+		}
+	};
 };
 
 export const useAboutContent = () => {
