@@ -1145,7 +1145,7 @@ export const useConsoleArt = (
 	const messageCountRef = useRef(0);
 	const startTimeRef = useRef(0);
 	const frameRef = useRef(0);
-	const rafRef = useRef<number>();
+	const rafRef = useRef<number>(undefined);
 
 	// Memoize config to prevent unnecessary re-renders
 	const finalConfig = useMemo(

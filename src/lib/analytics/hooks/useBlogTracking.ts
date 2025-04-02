@@ -13,7 +13,7 @@ export function useBlogTracking({
   const analytics = useAnalytics();
   const startTimeRef = useRef<number>(Date.now());
   const maxScrollRef = useRef<number>(0);
-  const intervalRef = useRef<NodeJS.Timeout>();
+  const intervalRef = useRef<NodeJS.Timeout>(undefined);
 
   useEffect(() => {
     const trackScroll = () => {

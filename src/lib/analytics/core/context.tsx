@@ -12,7 +12,7 @@ export function AnalyticsProvider({
 	config,
 	children,
 }: AnalyticsProviderProps) {
-	const analyticsRef = useRef<Analytics>();
+	const analyticsRef = useRef<Analytics>(undefined);
 
 	useEffect(() => {
 		// Inicializar analytics solo una vez
