@@ -5,9 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 
 const menuItems = [
-	{ label: "About", href: "/about" },
 	{ label: "Expertise", href: "/expertise" },
 	{ label: "Projects", href: "/projects" },
+	{ label: "About", href: "/about" },
+	{ label: "Blog", href: "/blog" },
 	{ label: "Contact", href: "/contact" },
 ];
 

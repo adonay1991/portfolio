@@ -625,8 +625,10 @@ export default function CodeExamples() {
             </h2>
             
             <p className="text-lg text-gray-400 font-light leading-relaxed">
-              Production-ready implementation patterns for common AI architecture challenges,
-              demonstrating best practices and optimization techniques.
+              Production-tested patterns that survived contact with reality. These aren't 
+              theoretical optimizations—they're battle-hardened solutions that came from 
+              fixing 3am production issues and optimizing systems that were burning through 
+              budgets at alarming rates.
             </p>
           </div>
         </motion.div>
