@@ -3,6 +3,116 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useRef, useEffect, useState, useMemo } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+
+// Knowledge visualization component for the implementation insights section
+function KnowledgeVisualization() {
+  const meshRef = useRef<THREE.Group>(null);
+  
+  // Animation for the knowledge network
+  useFrame((state) => {
+    if (meshRef.current) {
+      // Rotate slowly
+      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.15;
+      meshRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.2) * 0.1;
+      
+      // Breathing effect
+      const breathe = Math.sin(state.clock.getElapsedTime() * 0.4) * 0.05 + 1;
+      meshRef.current.scale.set(breathe, breathe, breathe);
+    }
+  });
+  
+  // Materials for knowledge graph
+  const mainMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: "#00FFA3" }), []);
+  const nodeMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: "#00FFA3", opacity: 0.7, transparent: true }), []);
+  const lineMaterial = useMemo(() => new THREE.LineBasicMaterial({ color: "#00FFA3", opacity: 0.4, transparent: true }), []);
+  
+  // Geometries for the knowledge graph
+  const sphereGeometryMain = useMemo(() => new THREE.SphereGeometry(0.2, 16, 16), []);
+  const sphereGeometryNode = useMemo(() => new THREE.SphereGeometry(0.1, 12, 12), []);
+  const sphereGeometrySmall = useMemo(() => new THREE.SphereGeometry(0.05, 8, 8), []);
+  
+  // Connection lines for knowledge graph
+  const connectionGeometries = useMemo(() => {
+    // Define connection points in 3D space
+    const connections = [
+      [[0, 0, 0], [0.6, 0.4, 0]],
+      [[0, 0, 0], [-0.6, 0.4, 0]],
+      [[0, 0, 0], [0, 0.7, 0]],
+      [[0, 0, 0], [0.5, -0.5, 0.3]],
+      [[0, 0, 0], [-0.5, -0.5, 0.3]],
+      [[0.6, 0.4, 0], [0, 0.7, 0]],
+      [[-0.6, 0.4, 0], [0, 0.7, 0]],
+    ];
+    
+    return connections.map(points => {
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(6);
+      
+      // Start point
+      positions[0] = points[0][0];
+      positions[1] = points[0][1];
+      positions[2] = points[0][2];
+      
+      // End point
+      positions[3] = points[1][0];
+      positions[4] = points[1][1];
+      positions[5] = points[1][2];
+      
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      return geometry;
+    });
+  }, []);
+  
+  return (
+    <group ref={meshRef}>
+      {/* Main knowledge node */}
+      <mesh position={[0, 0, 0]} geometry={sphereGeometryMain} material={mainMaterial} />
+      
+      {/* Knowledge nodes */}
+      <mesh position={[0.6, 0.4, 0]} geometry={sphereGeometryNode} material={nodeMaterial} />
+      <mesh position={[-0.6, 0.4, 0]} geometry={sphereGeometryNode} material={nodeMaterial} />
+      <mesh position={[0, 0.7, 0]} geometry={sphereGeometryNode} material={nodeMaterial} />
+      <mesh position={[0.5, -0.5, 0.3]} geometry={sphereGeometryNode} material={nodeMaterial} />
+      <mesh position={[-0.5, -0.5, 0.3]} geometry={sphereGeometryNode} material={nodeMaterial} />
+      
+      {/* Small knowledge particles */}
+      {[...Array(8)].map((_, i) => {
+        const angle = (i / 8) * Math.PI * 2;
+        const radius = 0.4 + Math.random() * 0.3;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius * 0.7;
+        const z = (Math.random() - 0.5) * 0.2;
+        
+        return (
+          <mesh 
+            key={`particle-${i}`} 
+            position={[x, y, z]} 
+            geometry={sphereGeometrySmall} 
+            material={nodeMaterial}
+          />
+        );
+      })}
+      
+      {/* Knowledge connections */}
+      {connectionGeometries.map((geometry, i) => (
+        <lineSegments key={`connection-${i}`} geometry={geometry} material={lineMaterial} />
+      ))}
+    </group>
+  );
+}
+
+function AnimatedKnowledgeViz() {
+  return (
+    <div className="h-40 w-40 mx-auto lg:mx-0">
+      <Canvas camera={{ position: [0, 0, 2.5], fov: 50 }}>
+        <KnowledgeVisualization />
+      </Canvas>
+    </div>
+  );
+}
 
 // Technical blog post icons mapping
 const postIcons = {
@@ -63,11 +173,54 @@ export default function TechnicalBlog() {
   const {
     home: { featuredPosts },
   } = useSiteContent();
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { 
+        threshold: 0.1,
+        rootMargin: '100px' 
+      }
+    );
+    
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+    
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+  
+  // Simplified background grid to reduce DOM nodes
+  const gridPattern = useMemo(() => {
+    return (
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.03]">
+          <div className="h-full w-full grid grid-cols-6 md:grid-cols-12 gap-4">
+            {Array(6).fill(0).map((_, i) => (
+              <div key={`grid-line-${i}`} className="border-l border-accent/30 h-full" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }, []);
 
   return (
-    <section className="py-16 bg-[#0A0A0A] relative">
+    <section ref={sectionRef} className="py-16 bg-[#0A0A0A] relative">
       {/* Terminal window background effect */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[400px] bg-gradient-to-b from-accent/5 to-transparent opacity-30 blur-3xl pointer-events-none"></div>
+      
+      {/* Render grid background when visible */}
+      {isVisible && gridPattern}
       
       <div className="container relative">
         <motion.div
@@ -93,6 +246,17 @@ export default function TechnicalBlog() {
               projects.
             </p>
           </div>
+          
+          {/* Knowledge visualization with Three.js */}
+          {isVisible && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <AnimatedKnowledgeViz />
+            </motion.div>
+          )}
           
           <Link
             href="/blog"
