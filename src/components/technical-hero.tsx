@@ -64,10 +64,10 @@ export default function TechnicalHero() {
             className="inline-flex items-center font-mono text-sm tracking-widest uppercase"
           >
             <div className="flex items-center">
-              <span className="text-accent">function</span>
+              <span className="text-accent">def</span>
               <span className="text-white ml-2">AIArchitect</span>
               <span className="text-accent">()</span>
-              <span className="text-white ml-2">{`{`}</span>
+              <span className="text-white ml-2">{`:`}</span>
             </div>
           </motion.div>
           
@@ -78,14 +78,14 @@ export default function TechnicalHero() {
             className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-white"
           >
             <span className="text-accent font-mono text-2xl sm:text-3xl">
-              return <span className="text-white">{`(`}</span>
+              return <span className="text-white">{`{`}</span>
             </span>
             <br className="hidden md:block" />
             <span className="ml-0 md:ml-8">
               {`Architecture + Implementation`}
               <span className="block text-accent">of Production-Grade AI Systems</span>
             </span>
-            <span className="text-white font-mono text-2xl sm:text-3xl">{`);`}</span>
+            <span className="text-white font-mono text-2xl sm:text-3xl">{`}`}</span>
           </motion.h1>
           
           <motion.div
@@ -134,7 +134,7 @@ export default function TechnicalHero() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
             className="font-mono text-sm tracking-widest text-white mt-12"
           >
-            <span>{`}`}</span>
+            <span># End of function</span>
           </motion.div>
         </div>
       </motion.div>

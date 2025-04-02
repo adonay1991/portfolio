@@ -305,7 +305,7 @@ const ProjectCard = ({ project, index }: { project: Project, index: number }) =>
       <div className="px-6 py-4 border-b border-gray-800 group-hover:border-accent/20 transition-colors duration-300">
         <div className="flex justify-between items-center">
           <div className="font-mono text-xs text-gray-500">
-            {project.id}.js
+            {project.id}.py
           </div>
           <div className="font-mono text-xs text-gray-500">
             {project.date}
@@ -460,7 +460,7 @@ export default function TechnicalProjects() {
             <div className="flex items-start justify-between flex-wrap gap-8">
               <motion.div variants={staggerItemVariants} className="max-w-2xl">
                 <div className="inline-flex items-center font-mono text-sm tracking-wide uppercase mb-4">
-                  <span className="text-accent">//</span>
+                  <span className="text-accent">#</span>
                   <span className="text-gray-400 ml-2">Implementation Portfolio</span>
                 </div>
                 
