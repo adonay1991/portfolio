@@ -1,0 +1,41 @@
+{
+  "logo": {
+    "text": "petruarakiss",
+    "description": "AI Architect specializing in production-grade systems. Working with AI since 2015, evolving from ML models with TensorFlow to advanced LLM architectures and multi-agent systems for enterprise environments."
+  },
+  "navigation": {
+    "title": "Navigation",
+    "links": [
+      { "name": "Home", "href": "/" },
+      { "name": "Expertise", "href": "/expertise" },
+      { "name": "Projects", "href": "/projects" },
+      { "name": "About", "href": "/about" },
+      { "name": "Blog", "href": "/blog" },
+      { "name": "Contact", "href": "/contact" }
+    ]
+  },
+  "connect": {
+    "title": "Connect",
+    "links": [
+      { "name": "LinkedIn", "href": "https://linkedin.com/in/petruarakiss" },
+      { "name": "GitHub", "href": "https://github.com/petruarakiss" },
+      { "name": "Twitter", "href": "https://twitter.com/petruarakiss" },
+      { "name": "Email", "href": "mailto:contact@petruarakiss.com" }
+    ]
+  },
+  "insights": {
+    "title": "AI Technical Insights",
+    "description": "Technical exploration of enterprise AI systems and implementation patterns. From RAG architectures to multi-agent systems, discover practical implementation approaches for production environments.",
+    "cta": {
+      "text": "Read Technical Articles",
+      "href": "/blog"
+    }
+  },
+  "legal": {
+    "copyright": "© 2024 Petru Arakiss. All rights reserved.",
+    "links": [
+      { "name": "Privacy Policy", "href": "/privacy" },
+      { "name": "Terms of Service", "href": "/terms" }
+    ]
+  }
+}
