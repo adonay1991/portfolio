@@ -92,8 +92,8 @@ function MetricsVisualization() {
       {/* Data point */}
       <mesh position={[0, 0.4, 0]} geometry={sphereGeometrySmall} material={nodeMaterial} />
       
-      {/* Labels */}
-      <Text
+      {/* Labels - Remove Text component which may be causing compatibility issues */}
+      {/* <Text
         position={[0, -0.3, 0]}
         color="#00FFA3"
         fontSize={0.1}
@@ -102,7 +102,7 @@ function MetricsVisualization() {
         opacity={0.7}
       >
         Metrics
-      </Text>
+      </Text> */}
     </group>
   );
 }
@@ -117,7 +117,24 @@ function AnimatedViz() {
   );
 }
 
-const projects = [
+// Define tipos para las métricas y proyectos
+interface Metric {
+  label: string;
+  value: string;
+  icon: string;
+}
+
+interface Project {
+  id: string;
+  title: string;
+  description: string;
+  metrics: Metric[];
+  technologies: string[];
+  technicalDetails: string[];
+  date: string;
+}
+
+const projects: Project[] = [
   {
     id: "enterprise-llm",
     title: "Enterprise LLM Platform",
@@ -179,7 +196,7 @@ const MetricIcon = ({ type }: { type: string }) => {
   switch (type) {
     case 'savings':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M3 6C3 4.89543 3.89543 4 5 4H19C20.1046 4 21 4.89543 21 6V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V6Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M15 9C15 10.6569 13.6569 12 12 12C10.3431 12 9 10.6569 9 9C9 7.34315 10.3431 6 12 6C13.6569 6 15 7.34315 15 9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M6 18H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -187,7 +204,7 @@ const MetricIcon = ({ type }: { type: string }) => {
       );
     case 'speed':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 2V4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M12 20V22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M4 12H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -201,27 +218,27 @@ const MetricIcon = ({ type }: { type: string }) => {
       );
     case 'accuracy':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M5 12L10 17L19 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       );
     case 'coverage':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5C15 6.10457 14.1046 7 13 7H11C9.89543 7 9 6.10457 9 5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       );
     case 'time':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M12 7V12L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       );
     case 'efficiency':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M4 8V4M4 4H8M4 4L9 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M20 8V4M20 4H16M20 4L15 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M4 16V20M4 20H8M4 20L9 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -230,14 +247,14 @@ const MetricIcon = ({ type }: { type: string }) => {
       );
     case 'quality':
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M18.7273 14.7273C18.6063 15.0909 18.6273 15.4545 18.7673 15.8182C18.9173 16.1818 19.1891 16.4545 19.5618 16.6364L19.6382 16.6727C19.9436 16.8182 20.1891 17.0454 20.3545 17.3182C20.52 17.6 20.6091 17.9091 20.6091 18.2273C20.6091 18.5454 20.52 18.8545 20.3545 19.1273C20.1891 19.4 19.9436 19.6273 19.6382 19.7727C19.3436 19.9182 19.0073 20 18.6709 20C18.3236 20 17.9873 19.9182 17.6927 19.7727L17.6164 19.7364C17.2436 19.5545 16.8709 19.5 16.4873 19.5C16.1145 19.5 15.7418 19.6273 15.4473 19.8545C15.1527 20.0727 14.9618 20.4 14.8727 20.7636L14.8509 20.8727C14.7836 21.1727 14.6382 21.4364 14.4309 21.6364C14.2345 21.8364 13.9818 21.9818 13.6982 22.0727C13.4255 22.1636 13.1309 22.1818 12.8473 22.1364C12.5636 22.0909 12.2909 21.9818 12.0618 21.8C11.8218 21.6273 11.6345 21.3909 11.5236 21.1091C11.4127 20.8273 11.3782 20.5273 11.4236 20.2364L11.4345 20.1818C11.5236 19.8182 11.4909 19.4545 11.3509 19.1273C11.2109 18.8 10.9636 18.5545 10.6345 18.3909C10.2727 18.2182 9.87273 18.1818 9.50909 18.2545C9.14545 18.3273 8.80909 18.5091 8.57273 18.7909L8.50909 18.8545C8.24545 19.1091 7.91818 19.2727 7.55455 19.3273C7.19091 19.3818 6.82727 19.3273 6.5 19.1727C6.17273 19.0182 5.90909 18.7727 5.74545 18.4727C5.57273 18.1636 5.5 17.8182 5.52727 17.4727C5.55455 17.1273 5.68182 16.8 5.88182 16.5182C6.08182 16.2364 6.35455 16.0182 6.67273 15.8909L6.74545 15.8545C7.11818 15.6727 7.4 15.3818 7.55455 15.0182C7.7 14.6636 7.72727 14.2727 7.63636 13.8909C7.54545 13.5273 7.31818 13.2182 7 13L6.92727 12.9636C6.62182 12.8182 6.37636 12.5909 6.21091 12.3182C6.04545 12.0455 5.95636 11.7364 5.95636 11.4182C5.95636 11.1 6.04545 10.7909 6.21091 10.5182C6.37636 10.2455 6.62182 10.0182 6.92727 9.87273C7.22182 9.72727 7.55818 9.64545 7.89455 9.64545C8.24182 9.64545 8.57818 9.72727 8.87273 9.87273L8.94545 9.90909C9.31818 10.0909 9.69091 10.1455 10.0745 10.1455C10.4473 10.1455 10.82 10.0182 11.1145 9.78182H11.1255C11.42 9.56364 11.6109 9.24545 11.7 8.87273L11.7218 8.76364C11.7891 8.46364 11.9345 8.2 12.1418 8C12.3382 7.8 12.5909 7.65455 12.8745 7.56364C13.1473 7.47273 13.4418 7.45455 13.7255 7.5C14.0091 7.54545 14.2818 7.65455 14.5109 7.83636C14.7509 8.01818 14.9382 8.25455 15.0491 8.53636C15.16 8.81818 15.1945 9.11818 15.1491 9.40909L15.1382 9.46364C15.0491 9.82727 15.0818 10.1909 15.2218 10.5182C15.3618 10.8455 15.6091 11.0909 15.9382 11.2545H15.9491C16.3109 11.4273 16.7109 11.4636 17.0745 11.3909C17.4382 11.3182 17.7745 11.1273 18.0109 10.8545L18.0745 10.7909C18.3382 10.5364 18.6655 10.3727 19.0291 10.3182C19.3927 10.2636 19.7564 10.3182 20.0836 10.4727C20.4109 10.6273 20.6745 10.8727 20.8382 11.1727C21.0109 11.4818 21.0836 11.8273 21.0564 12.1727C21.0291 12.5182 20.9018 12.8455 20.7018 13.1273C20.5018 13.4091 20.2291 13.6273 19.9109 13.7545L19.8382 13.7909C19.4655 13.9727 19.1836 14.2636 19.0291 14.6273C18.8855 14.9909 18.8582 15.3818 18.9382 15.7636L18.7273 14.7273Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       );
     default:
       return (
-        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 5V19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M19 12L5 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
@@ -270,11 +287,11 @@ const staggerItemVariants = {
 };
 
 // Optimized project card component to reduce re-renders
-const ProjectCard = ({ project, index }: { project: any, index: number }) => {
+const ProjectCard = ({ project, index }: { project: Project, index: number }) => {
   return (
     <motion.div
       variants={staggerItemVariants}
-      className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300"
+      className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300 flex flex-col"
       whileHover={{
         scale: 1.02,
         transition: {
@@ -297,33 +314,36 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
       </div>
       
       {/* Project Content */}
-      <div className="p-6">
+      <div className="p-6 flex-1 flex flex-col">
         <h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300 mb-4">
           {project.title}
         </h3>
         
-        <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 mb-6">
-          {project.description}
-        </p>
+        {/* Description - Equal height for all cards */}
+        <div className="mb-6 min-h-[80px] flex items-center">
+          <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+            {project.description}
+          </p>
+        </div>
         
         {/* Metrics */}
         <div className="grid grid-cols-3 gap-2 mb-8">
-          {project.metrics.map((metric: any) => (
+          {project.metrics.map((metric: Metric) => (
             <div key={metric.label} className="flex flex-col items-center bg-gray-800/50 rounded-lg p-3 border border-gray-700 group-hover:border-accent/20 transition-colors duration-300">
               <MetricIcon type={metric.icon} />
-              <div className="text-accent font-mono text-lg font-semibold mt-2">
+              <div className="text-accent font-mono text-lg font-semibold mt-3 mb-1">
                 {metric.value}
               </div>
-              <div className="text-gray-400 text-xs">
+              <div className="text-gray-400 text-xs text-center">
                 {metric.label}
               </div>
             </div>
           ))}
         </div>
         
-        {/* Technical Details */}
-        <div className="mb-6">
-          <h4 className="text-sm font-mono text-accent mb-2">
+        {/* Technical Details - Scrollable with minimum height */}
+        <div className="mb-6 flex-1 min-h-[110px] max-h-[140px] overflow-y-auto">
+          <h4 className="text-sm font-mono text-accent mb-2 sticky top-0 bg-gray-900/90 py-1 z-10">
             Technical Implementation:
           </h4>
           <ul className="space-y-1 ml-4">
@@ -337,7 +357,7 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
         </div>
         
         {/* Tech Stack Tags */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 min-h-[40px]">
           {project.technologies.map((tech: string) => (
             <span
               key={tech}
@@ -361,6 +381,7 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -410,7 +431,7 @@ export default function TechnicalProjects() {
         <div className="absolute inset-0 opacity-[0.03]">
           <div className="h-full w-full grid grid-cols-6 md:grid-cols-12 gap-4">
             {Array(6).fill(0).map((_, i) => (
-              <div key={i} className="border-l border-accent/30 h-full"></div>
+              <div key={`grid-line-${i}`} className="border-l border-accent/30 h-full" />
             ))}
           </div>
         </div>
@@ -464,6 +485,7 @@ export default function TechnicalProjects() {
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
                     <path
                       strokeLinecap="round"
@@ -488,7 +510,7 @@ export default function TechnicalProjects() {
         ) : (
           // Loading placeholder to prevent layout shift
           <div className="min-h-[500px] flex items-center justify-center">
-            <div className="w-12 h-12 rounded-full border-2 border-accent/30 border-t-accent animate-spin"></div>
+            <div className="w-12 h-12 rounded-full border-2 border-accent/30 border-t-accent animate-spin" />
           </div>
         )}
       </div>

@@ -66,7 +66,7 @@ function Particles({
 
 			// Optimización: actualizamos la posición solo cada 3 frames
             if (frameCount.current % 3 === 0) {
-                const positions = mesh.current.geometry.attributes.position.array;
+                const positions = mesh.current.geometry.attributes.position.array as Float32Array;
                 // Solo procesamos 1/3 de las partículas por frame para reducir la carga
                 for (let i = 0; i < positions.length; i += 9) {
                     const x = positions[i];
@@ -96,8 +96,8 @@ function Particles({
 	});
 
 	const handlePointerMove = (event: ThreeEvent<PointerEvent>) => {
-		const x = event.pointer.x * 2 - 1;
-		const y = -(event.pointer.y * 2) + 1;
+		const x = event.pointer.x;
+		const y = event.pointer.y;
 		target.current = { x, y };
 	};
 
@@ -111,12 +111,14 @@ function Particles({
 						count={particles.positions.length / 3}
 						array={particles.positions}
 						itemSize={3}
+						args={[particles.positions, 3]}
 					/>
 					<bufferAttribute
 						attach="attributes-color"
 						count={particles.colors.length / 3}
 						array={particles.colors}
 						itemSize={3}
+						args={[particles.colors, 3]}
 					/>
 				</bufferGeometry>
 				<pointsMaterial
