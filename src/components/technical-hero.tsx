@@ -27,7 +27,7 @@ export default function TechnicalHero() {
   }, [scrollY]);
 
   return (
-    <section className="relative min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-center overflow-hidden">
+    <section className="relative min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-6rem)] bg-[#0A0A0A] flex flex-col justify-center pb-20 sm:pb-24 md:pb-32 overflow-hidden">
       {/* Background Elements with Parallax */}
       <motion.div className="absolute inset-0" style={{ y: parallaxY }}>
         <ParticlesBackground />
@@ -49,7 +49,7 @@ export default function TechnicalHero() {
 
       {/* Main Content - Adjusted position */}
       <motion.div
-        className="container flex flex-col justify-center flex-1 relative z-10 -mt-20 sm:-mt-8 md:-mt-4"
+        className="container flex flex-col justify-center flex-1 relative z-10 -mt-12 sm:-mt-16 md:-mt-20"
         style={{
           y: titleY,
           opacity: opacityHero,
@@ -143,7 +143,7 @@ export default function TechnicalHero() {
       {/* Scroll Indicator - Clean bottom positioning */}
       {isAtTop && (
         <motion.div
-          className="absolute left-0 right-0 bottom-4 xs:bottom-6 mx-auto w-full max-w-screen-xl z-40"
+          className="absolute left-0 right-0 bottom-6 xs:bottom-8 mx-auto w-full max-w-screen-xl z-40"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
