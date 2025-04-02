@@ -291,7 +291,7 @@ const ProjectCard = ({ project, index }: { project: Project, index: number }) =>
   return (
     <motion.div
       variants={staggerItemVariants}
-      className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300 flex flex-col"
+      className="bg-gray-900/30 rounded-2xl border border-gray-800 overflow-hidden group hover:border-accent/30 transition-all duration-300 flex flex-col h-full"
       whileHover={{
         scale: 1.02,
         transition: {
@@ -315,23 +315,28 @@ const ProjectCard = ({ project, index }: { project: Project, index: number }) =>
       
       {/* Project Content */}
       <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300 mb-4">
-          {project.title}
-        </h3>
+        {/* Title - Fixed height */}
+        <div className="h-16 flex items-center">
+          <h3 className="text-2xl font-display font-light text-white group-hover:text-accent transition-colors duration-300">
+            {project.title}
+          </h3>
+        </div>
         
-        {/* Description - Equal height for all cards */}
-        <div className="mb-6 min-h-[80px] flex items-center">
+        {/* Description - Fixed height */}
+        <div className="h-24 mb-6 flex items-center">
           <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
             {project.description}
           </p>
         </div>
         
-        {/* Metrics */}
+        {/* Metrics - Fixed height and structure */}
         <div className="grid grid-cols-3 gap-2 mb-8">
           {project.metrics.map((metric: Metric) => (
-            <div key={metric.label} className="flex flex-col items-center bg-gray-800/50 rounded-lg p-3 border border-gray-700 group-hover:border-accent/20 transition-colors duration-300">
-              <MetricIcon type={metric.icon} />
-              <div className="text-accent font-mono text-lg font-semibold mt-3 mb-1">
+            <div key={metric.label} className="flex flex-col items-center h-28 bg-gray-800/50 rounded-lg p-3 border border-gray-700 group-hover:border-accent/20 transition-colors duration-300">
+              <div className="h-6 flex items-center justify-center mt-1">
+                <MetricIcon type={metric.icon} />
+              </div>
+              <div className="text-accent font-mono text-lg font-semibold mt-2 mb-1">
                 {metric.value}
               </div>
               <div className="text-gray-400 text-xs text-center">
@@ -341,23 +346,23 @@ const ProjectCard = ({ project, index }: { project: Project, index: number }) =>
           ))}
         </div>
         
-        {/* Technical Details - Scrollable with minimum height */}
-        <div className="mb-6 flex-1 min-h-[110px] max-h-[140px] overflow-y-auto">
-          <h4 className="text-sm font-mono text-accent mb-2 sticky top-0 bg-gray-900/90 py-1 z-10">
+        {/* Technical Details - Fixed height without scrolling */}
+        <div className="mb-6">
+          <h4 className="text-sm font-mono text-accent mb-3">
             Technical Implementation:
           </h4>
-          <ul className="space-y-1 ml-4">
+          <ul className="space-y-2">
             {project.technicalDetails.map((detail: string, i: number) => (
-              <li key={i} className="text-gray-400 text-sm flex items-start">
-                <span className="text-accent mr-2 leading-tight">→</span>
-                {detail}
+              <li key={`detail-${project.id}-${i}`} className="text-gray-400 text-sm flex items-start">
+                <span className="text-accent mr-2 leading-tight flex-shrink-0">→</span>
+                <span>{detail}</span>
               </li>
             ))}
           </ul>
         </div>
         
-        {/* Tech Stack Tags */}
-        <div className="flex flex-wrap gap-1.5 min-h-[40px]">
+        {/* Tech Stack Tags - Consistent height */}
+        <div className="flex flex-wrap gap-1.5 h-16 items-start pt-2 mt-auto">
           {project.technologies.map((tech: string) => (
             <span
               key={tech}
