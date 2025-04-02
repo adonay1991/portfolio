@@ -62,9 +62,10 @@ export function ExpertiseClient() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-lg text-gray-400 max-w-3xl"
 							>
-								I build systems that deliver real results, not just impressive demos. 
-								Through years of actual production deployments and lessons learned the hard way, 
-								I've developed pragmatic approaches to AI architectures that solve business problems.
+								I architect AI systems built for the chaos of production, not the controlled environment of demos.
+								Since 2015, I've evolved from basic ML models to complex multi-agent architectures, 
+								accumulating battle scars and hard-won insights that shape how I design systems that actually solve 
+								real business problems when everything else is falling apart.
 							</motion.div>
 						</div>
 
@@ -419,11 +420,12 @@ export function ExpertiseClient() {
 								className="glass p-8 rounded-2xl text-center mt-16"
 							>
 								<h2 className="text-2xl font-display font-light text-white mb-4">
-									Interested in Technical Implementation Details?
+									Got an AI System That's More Hype Than Help?
 								</h2>
 								<p className="text-gray-400 mb-8">
-									Let's talk about your specific implementation challenges - what's actually 
-									working, what's failing, and how we can build something that delivers real value.
+									Let's discuss your specific implementation challenges—where the smooth demo path 
+									hits the rocky terrain of production. I specialize in transforming impressive-but-failing 
+									AI initiatives into dependable systems that actually deliver under pressure.
 								</p>
 								<a
 									href="/projects"

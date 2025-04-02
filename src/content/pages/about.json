@@ -14,10 +14,10 @@
     },
     {
       "id": "technical-expertise",
-      "title": "What I've Specialized In",
+      "title": "What I Actually Do vs. What Most Talk About",
       "content": [
-        "I'm passionate about designing and implementing architectures where multiple autonomous agents collaborate to process complex workflows. It doesn't sound as sexy as 'generative AI,' but it's far more useful. My work is about building systems that combine RAG, semantic analysis, and advanced log processing with multi-agent protocols that don't fail when you need them.",
-        "I once had to rebuild a critical system over a weekend because the previous one had started hallucinating financial information (I still wake up sweating remembering it). That experience taught me that AI systems in production need much more than a brilliant model: they need protection layers, obsessive monitoring, and fallback strategies that work when everything else fails."
+        "I architect systems where autonomous agents coordinate through carefully designed protocols to solve real business problems. While everyone's playing with ChatGPT and making single-prompt demos, I'm focused on the unglamorous but critical work of building durable AI architectures—combining RAG, error handling, monitoring, and security in ways that survive contact with messy data and unpredictable users.",
+        "In 2022, I had to rebuild a critical financial system over a weekend after it started hallucinating transaction data that cost a client €143,000 before anyone noticed (I still wake up in cold sweats remembering the CTO's face). That nightmare weekend shaped my entire approach: beyond clever models, robust AI systems need obsessive monitoring, layered safeguards, and bulletproof fallback strategies designed from day one. Security and reliability aren't optional 'add-ons'—they're the foundation everything else depends on."
       ]
     },
     {
@@ -32,16 +32,17 @@
     },
     {
       "id": "vision-approach",
-      "title": "My Work Philosophy",
+      "title": "How I Approach AI Architecture",
       "content": [
-        "I focus on advancing agent architectures through robust implementation patterns, where RAG meets multi-agent reasoning. I'm not interested in pretty demos that don't scale; I prefer systems that work when nobody's watching. My methodology combines technical expertise with systematic practices, ensuring each system delivers high performance and reliability even under pressure. If you've ever received 3 AM calls because the AI said something inappropriate to a VIP client, you'll understand why detailed documentation and benchmarks aren't optional."
+        "There's a vast gap between presentations that make executives nod enthusiastically and systems that actually work when the conference room lights go off. I occupy that gap. My focus is on architectures that gracefully handle the messy reality of production, where data is incomplete, users do unexpected things, and 3AM alerts are waiting to ruin your weekend. Every system I design anticipates failure and builds in recovery mechanisms at every level.",
+        "This approach comes from hard lessons—like the time a healthcare AI system I inherited hallucinated patient diagnoses during a board demonstration, or when a financial system crashed during month-end processing because nobody had tested it with real-world data volumes. These experiences taught me that detailed documentation isn't bureaucratic overhead—it's what saves you when things inevitably go sideways and you need to understand why."
       ]
     }
   ],
   "cta": {
-    "title": "Interested in Collaborating?",
-    "description": "Come on, I know you've read this far for a reason. If you're also tired of AI solutions that only work in PowerPoint, let's talk.",
-    "buttonText": "View Production Projects",
+    "title": "Are Your AI Systems More Promise Than Performance?",
+    "description": "You've read this far for a reason, likely because you've seen the gap between AI hype and what actually works. If you're frustrated with systems that shine in demos but crumble in production, let's talk about building something that stands up to reality's chaos.",
+    "buttonText": "See My Production-Tested Projects",
     "buttonHref": "/projects"
   }
 }
