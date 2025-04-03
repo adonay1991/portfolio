@@ -22,15 +22,14 @@ interface Post {
 
 const posts: Post[] = [
 	{
-		title:
-			"Building Production-Grade LLM Systems: Architecture & Best Practices",
+		title: "Thinking Slowly in a Fast-Paced World",
 		description:
-			"A comprehensive guide to architecting robust LLM systems that scale, from RAG implementation to performance optimization and cost management.",
+			"Why deliberate thinking can be a superpower in our fast-paced world, and practical strategies for cultivating depth when everything demands speed.",
 		date: "2024-01-15",
-		readTime: "12 min read",
-		category: "AI Architecture",
-		tags: ["LLM", "Architecture", "RAG", "Production"],
-		slug: "llm-systems-guide",
+		readTime: "8 min read",
+		category: "Thinking",
+		tags: ["Reflection", "Deep Work", "Focus", "Decision Making"],
+		slug: "thinking-slowly",
 		featured: true,
 		icon: (
 			<svg
@@ -40,25 +39,25 @@ const posts: Post[] = [
 				stroke="currentColor"
 				aria-hidden="true"
 			>
-				<title>Server Icon</title>
+				<title>Thinking Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
-					d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+					d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
 				/>
 			</svg>
 		),
 	},
 	{
-		title: "Scaling AI Infrastructure: From PoC to Enterprise",
+		title: "Learning From Failure: My Implementation Mistakes",
 		description:
-			"Learn how to build scalable AI infrastructure that supports rapid experimentation while maintaining production-grade reliability and security.",
+			"A candid reflection on technical implementation failures I've experienced, the lessons they taught me, and how intentional failure analysis improves engineering.",
 		date: "2024-01-10",
 		readTime: "10 min read",
-		category: "MLOps",
-		tags: ["MLOps", "Infrastructure", "Cloud"],
-		slug: "ai-infrastructure-guide",
+		category: "Engineering",
+		tags: ["Lessons Learned", "System Design", "Resilience"],
+		slug: "learning-from-failure",
 		icon: (
 			<svg
 				className="w-6 h-6 text-accent"
@@ -67,25 +66,25 @@ const posts: Post[] = [
 				stroke="currentColor"
 				aria-hidden="true"
 			>
-				<title>Infrastructure Icon</title>
+				<title>Learning Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
-					d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+					d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
 				/>
 			</svg>
 		),
 	},
 	{
-		title: "Advanced RAG Patterns for Enterprise Knowledge Systems",
+		title: "The Gap Between Theory and Practice in Tech",
 		description:
-			"Deep dive into advanced RAG architectures, hybrid retrieval strategies, and optimization techniques for building enterprise knowledge systems.",
+			"Exploring the often surprising distance between theoretical models and real-world implementation challenges in technology, with strategies for bridging the divide.",
 		date: "2024-01-05",
-		readTime: "15 min read",
-		category: "Knowledge Systems",
-		tags: ["RAG", "Knowledge Systems", "Vector DBs"],
-		slug: "advanced-rag-patterns",
+		readTime: "12 min read",
+		category: "Perspective",
+		tags: ["Implementation", "Theory", "Pragmatism", "Experience"],
+		slug: "theory-practice-gap",
 		icon: (
 			<svg
 				className="w-6 h-6 text-accent"
@@ -94,12 +93,12 @@ const posts: Post[] = [
 				stroke="currentColor"
 				aria-hidden="true"
 			>
-				<title>Document Icon</title>
+				<title>Perspective Icon</title>
 				<path
 					strokeLinecap="round"
 					strokeLinejoin="round"
 					strokeWidth={1.5}
-					d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+					d="M3 15a4 4 0 004 4h9a5 5 0 10-4.9-6.07M15 8.65V3m3 4.65V3m-6 0v3"
 				/>
 			</svg>
 		),

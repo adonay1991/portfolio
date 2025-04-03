@@ -12,13 +12,13 @@
     }
   },
   "hero": {
-    "title": "Field Notes from the AI Trenches",
-    "subtitle": "Lessons Learned the Hard Way",
-    "heading": "Real-World AI Implementation",
-    "description": "No theory, no hype—just practical insights from building AI systems that survive contact with reality. These are the lessons that don't make it into the conference talks."
+    "title": "Reflections on Implementation & Thinking",
+    "subtitle": "Perspectives From Experience",
+    "heading": "My Field Notes & Observations",
+    "description": "Thoughts on implementation challenges, deliberate thinking, and the gap between theory and practice. These are the reflections that come from years of solving real problems in complex systems."
   },
   "filters": {
-    "categories": ["All", "AI Architecture", "MLOps", "RAG Systems", "Agent Design"],
+    "categories": ["All", "Thinking", "Engineering", "Perspective"],
     "searchPlaceholder": "What are you looking for?",
     "clearFiltersText": "Clear filters",
     "noResultsText": "No matching posts found. Try broadening your search."
