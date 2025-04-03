@@ -74,7 +74,10 @@ function BlogHeader({ frontmatter }: { frontmatter: FrontMatter }) {
 				className="mb-8"
 			>
 				<h1 className="text-4xl lg:text-5xl xl:text-6xl font-display font-light text-white mb-6 tracking-tight">
-					{frontmatter.title}
+					<span className="relative inline-block">
+						{frontmatter.title}
+						<span className="absolute -bottom-2 left-0 w-full h-0.5 bg-accent/30"></span>
+					</span>
 				</h1>
 				<p className="text-xl text-gray-400 max-w-3xl leading-relaxed">
 					{frontmatter.description}
@@ -188,23 +191,24 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
 						<div className="max-w-4xl mx-auto">
 							<BlogHeader frontmatter={frontmatter} />
 
-							{/* MDX Content with enhanced backdrop blur */}
+							{/* MDX Content with enhanced styling */}
 							<motion.div
 								initial={{ opacity: 0 }}
 								animate={{ opacity: 1 }}
 								transition={{ duration: 0.8, delay: 0.5 }}
-								className="mdx-content relative mt-16 prose prose-invert prose-lg prose-accent max-w-none
+								className="mdx-content relative mt-16 prose prose-invert max-w-none text-[24px] leading-relaxed
 									prose-headings:font-display prose-headings:font-light
-									prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-8
-									prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-6
-									prose-p:text-gray-300 prose-p:leading-relaxed
+									prose-h2:text-[42px] prose-h2:mt-16 prose-h2:mb-8 prose-h2:relative prose-h2:inline-block prose-h2:after:content-[''] prose-h2:after:absolute prose-h2:after:left-0 prose-h2:after:bottom-[-5px] prose-h2:after:w-full prose-h2:after:h-[1px] prose-h2:after:bg-gradient-to-r prose-h2:after:from-accent/30 prose-h2:after:to-accent/5
+									prose-h3:text-[34px] prose-h3:mt-12 prose-h3:mb-6
+									prose-p:text-gray-300 prose-p:leading-relaxed prose-p:text-[26px]
 									prose-a:text-accent prose-a:no-underline hover:prose-a:text-accent-light
 									prose-strong:text-white prose-strong:font-medium
 									prose-code:text-accent-light prose-code:bg-accent/5 prose-code:px-1 prose-code:rounded
-									prose-pre:bg-[#0F0F0F] prose-pre:border prose-pre:border-accent/10
-									prose-img:rounded-lg prose-img:shadow-xl
-									prose-blockquote:border-l-accent prose-blockquote:bg-accent/5 prose-blockquote:py-1
-									prose-li:marker:text-accent-light"
+									prose-pre:bg-[#0F0F0F] prose-pre:border prose-pre:border-accent/10 prose-pre:transition-all prose-pre:duration-300 hover:prose-pre:border-accent/20 hover:prose-pre:translate-y-[-2px] hover:prose-pre:shadow-lg hover:prose-pre:shadow-accent/5
+									prose-img:rounded-lg prose-img:shadow-xl hover:prose-img:shadow-accent/10
+									prose-blockquote:border-l-accent prose-blockquote:border-l-[3px] prose-blockquote:bg-accent/5 prose-blockquote:py-1 prose-blockquote:rounded-r-sm prose-blockquote:italic prose-blockquote:text-[26px]
+									prose-li:marker:text-accent-light prose-li:my-1 prose-li:text-[26px]
+									before:prose-h2:content-['#_'] before:prose-h2:text-accent/30 before:prose-h2:font-mono before:prose-h2:text-2xl"
 							>
 								{content}
 							</motion.div>

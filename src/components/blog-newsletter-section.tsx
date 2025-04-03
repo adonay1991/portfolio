@@ -30,7 +30,11 @@ export default function BlogNewsletterSection() {
 
 	return (
 		<motion.div
-			className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent/5 via-accent/10 to-transparent border border-accent/20"
+			className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent/5 via-accent/10 to-transparent border border-accent/20 shadow-lg shadow-accent/5"
+				whileHover={{ 
+					boxShadow: "0 20px 25px -5px rgba(0, 255, 163, 0.1), 0 10px 10px -5px rgba(0, 255, 163, 0.04)",
+					borderColor: "rgba(0, 255, 163, 0.3)"
+				}}
 			onHoverStart={() => setIsHovered(true)}
 			onHoverEnd={() => setIsHovered(false)}
 		>
