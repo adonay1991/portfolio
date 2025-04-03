@@ -149,7 +149,8 @@ function TransitionLines({
         font="/fonts/GeistMonoVF.woff"
         anchorX="center"
         anchorY="middle"
-        opacity={0.6} // Reduced opacity
+        material-opacity={0.6}
+        material-transparent={true}
       >
         {comment}
       </Text>
