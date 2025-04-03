@@ -24,6 +24,11 @@ const TechnicalBlog = dynamic(() => import("@/components/technical-blog"), {
   loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
 });
 
+const TerminalSection = dynamic(() => import("@/components/terminal-section"), {
+  ssr: false,
+  loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
+});
+
 // Load section transitions based on device capabilities
 function useOptimizedSections() {
   const [useLighterTransitions, setUseLighterTransitions] = useState(false);
@@ -70,6 +75,10 @@ export default function Home() {
       
       {/* Dynamically loaded blog section */}
       <TechnicalBlog />
+      
+      {/* Terminal philosophy section */}
+      <SectionTransitionSimple comment="// my philosophy" height="h-24" />
+      <TerminalSection />
       
       <ScrollToTop />
     </main>

@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { useFooterContent } from "@/hooks/useSiteContent";
 
 // Terminal with neovim simulation component
-function TerminalEditor({ delay = 30, initialDelay = 500 }: { delay?: number; initialDelay?: number }) {
+export function TerminalEditor({ delay = 30, initialDelay = 500 }: { delay?: number; initialDelay?: number }) {
 	const [displayedText, setDisplayedText] = useState("");
 	const [displayedCommand, setDisplayedCommand] = useState("");
 	const [cursorVisible, setCursorVisible] = useState(true);
@@ -187,23 +187,6 @@ export default function Footer() {
 	return (
 		<footer className="relative py-20 bg-[#0A0A0A]">
 			<div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-50" />
-			
-			{/* Terminal section */}
-			<div className="container relative mb-12">
-				<div className="max-w-4xl mx-auto">
-					<motion.div
-						initial={{ opacity: 0, y: 10 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ duration: 0.5 }}
-					>
-						<TerminalEditor 
-							delay={12}
-							initialDelay={800}
-						/>
-					</motion.div>
-				</div>
-			</div>
 			
 			{/* Links section */}
 			<div className="container relative">

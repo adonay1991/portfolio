@@ -12,6 +12,7 @@ import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smooth-scroll";
 import { HeaderSkeleton, HeroSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AnalyticsProvider } from "@/lib/analytics";
 import { useHeatmapTracking, usePerformanceTracking } from "@/lib/analytics";
@@ -53,6 +54,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	const [isLoading, setIsLoading] = useState(true);
+	const pathname = usePathname();
 
 	useEffect(() => {
 		// Handle initial theme
