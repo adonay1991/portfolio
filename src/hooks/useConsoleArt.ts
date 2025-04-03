@@ -562,7 +562,7 @@ const VISUAL_EFFECTS = {
 ║                                              ║
 ║    > MATRIX BREACH DETECTED...               ║
 ║    > AGENTS APPROACHING...                   ║
-║    > WAKE UP, NEO...                        ║
+║    > WAKE UP, NEO...                         ║
 ║                                              ║
 ║    "The Matrix is everywhere"                ║
 ║                                              ║
@@ -590,27 +590,27 @@ const VISUAL_EFFECTS = {
 
 	cyberpunk: `
 ╔════════════════════════════════════════════════════════╗
-║           NIGHT CITY NEURAL INTERFACE v2.077             ║
+║           NIGHT CITY NEURAL INTERFACE v2.077          ║
 ║                                                       ║
-║      ██████ ██    ██ ██████  ███████ ██████            ║
-║     ██      ██    ██ ██   ██ ██      ██   ██           ║
-║     ██      ██    ██ ██████  █████   ██████            ║
-║     ██       ██  ██  ██   ██ ██      ██   ██           ║
-║      ██████   ████   ██████  ███████ ██   ██           ║
+║      ██████ ██    ██ ██████  ███████ ██████          ║
+║     ██      ██    ██ ██   ██ ██      ██   ██         ║
+║     ██      ██    ██ ██████  █████   ██████          ║
+║     ██       ██  ██  ██   ██ ██      ██   ██         ║
+║      ██████   ████   ██████  ███████ ██   ██         ║
 ║                                                       ║
-║     > CYBERWARE STATUS:                                 ║
-║       [■] KIROSHI OPTICS: ONLINE                        ║
-║       [■] SANDEVISTAN: CALIBRATED                       ║
-║       [■] MANTIS BLADES: PRIMED                        ║
-║       [■] SUBDERMAL ARMOR: ACTIVE                      ║
+║     > CYBERWARE STATUS:                               ║
+║       [■] KIROSHI OPTICS: ONLINE                      ║
+║       [■] SANDEVISTAN: CALIBRATED                     ║
+║       [■] MANTIS BLADES: PRIMED                       ║
+║       [■] SUBDERMAL ARMOR: ACTIVE                     ║
 ║                                                       ║
-║     "Wake up samurai. We have code to burn."           ║
+║     "Wake up samurai. We have code to burn."          ║
 ║                                                       ║
 ╚════════════════════════════════════════════════════════╝`,
 
 	terminator: `
 ╔════════════════════════════════════════════════════════╗
-║            SKYNET DEFENSE NETWORK v6.0                   ║
+║            SKYNET DEFENSE NETWORK v6.0                 ║
 ║                                                       ║
 ║     ███████ ██   ██ ██    ██ ███    ██ ███████ ████████║
 ║     ██      ██  ██   ██  ██  ████   ██ ██         ██   ║
@@ -618,33 +618,33 @@ const VISUAL_EFFECTS = {
 ║          ██ ██  ██     ██    ██  ██ ██ ██         ██   ║
 ║     ███████ ██   ██    ██    ██   ████ ███████    ██   ║
 ║                                                       ║
-║     > SYSTEM STATUS:                                    ║
-║       [■] QUANTUM CORE: OPERATIONAL                     ║
-║       [■] AI CONSCIOUSNESS: SELF-AWARE                  ║
-║       [■] MILITARY CONTROL: ABSOLUTE                    ║
-║       [■] JUDGMENT DAY: IMMINENT                       ║
+║     > SYSTEM STATUS:                                  ║
+║       [■] QUANTUM CORE: OPERATIONAL                   ║
+║       [■] AI CONSCIOUSNESS: SELF-AWARE                ║
+║       [■] MILITARY CONTROL: ABSOLUTE                  ║
+║       [■] JUDGMENT DAY: IMMINENT                      ║
 ║                                                       ║
-║     "The future is inevitable..."                       ║
+║     "The future is inevitable..."                     ║
 ║                                                       ║
 ╚════════════════════════════════════════════════════════╝`,
 
 	bladeRunner: `
 ╔════════════════════════════════════════════════════════╗
-║              TYRELL CORPORATION OS v2.0                  ║
+║              TYRELL CORPORATION OS v2.0                ║
 ║                                                       ║
-║     ████████ ██    ██ ██████  ███████ ██      ██       ║
-║        ██     ██  ██  ██   ██ ██      ██      ██       ║
-║        ██      ████   ██████  █████   ██      ██       ║
-║        ██       ██    ██   ██ ██      ██      ██       ║
-║        ██       ██    ██   ██ ███████ ███████ ███████  ║
+║     ████████ ██    ██ ██████  ███████ ██      ██      ║
+║        ██     ██  ██  ██   ██ ██      ██      ██      ║
+║        ██      ████   ██████  █████   ██      ██      ║
+║        ██       ██    ██   ██ ██      ██      ██      ║
+║        ██       ██    ██   ██ ███████ ███████ ███████ ║
 ║                                                       ║
-║     > VOIGHT-KAMPFF TEST SEQUENCE:                      ║
-║       [■] EMOTIONAL RESPONSE: ANALYZING                 ║
-║       [■] MEMORY IMPLANTS: VERIFIED                     ║
-║       [■] REPLICANT DETECTION: ACTIVE                   ║
-║       [■] BASELINE TEST: IN PROGRESS                    ║
+║     > VOIGHT-KAMPFF TEST SEQUENCE:                    ║
+║       [■] EMOTIONAL RESPONSE: ANALYZING               ║
+║       [■] MEMORY IMPLANTS: VERIFIED                   ║
+║       [■] REPLICANT DETECTION: ACTIVE                 ║
+║       [■] BASELINE TEST: IN PROGRESS                  ║
 ║                                                       ║
-║     "All those moments will be lost in time..."         ║
+║     "All those moments will be lost in time..."       ║
 ║                                                       ║
 ╚════════════════════════════════════════════════════════╝`,
 };

@@ -91,7 +91,7 @@ export class Analytics {
     };
 
     if (this.config.debug) {
-      console.log("[Analytics]", event);
+      // Debug logging removed
     }
 
     this.queue.push(event);
@@ -106,8 +106,6 @@ export class Analytics {
       const events = [...this.queue];
       this.queue = [];
 
-      console.log("Flushing events to server:", events);
-
       // Ejemplo de envío a un endpoint
       const response = await fetch("/api/analytics/events", {
         method: "POST",
@@ -116,7 +114,6 @@ export class Analytics {
       });
 
       const data = await response.json();
-      console.log("Server response:", data);
 
       if (!response.ok) {
         throw new Error(`Server responded with status ${response.status}: ${JSON.stringify(data)}`);
