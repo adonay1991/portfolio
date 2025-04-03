@@ -21,18 +21,21 @@ const spaceGrotesk = Space_Grotesk({
 	subsets: ["latin"],
 	display: "swap",
 	variable: "--font-space-grotesk",
+	preload: true,
 });
 
 const instrumentSans = Instrument_Sans({
 	subsets: ["latin"],
 	display: "swap",
 	variable: "--font-instrument-sans",
+	preload: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ["latin"],
 	display: "swap",
 	variable: "--font-jetbrains-mono",
+	preload: true,
 });
 
 const outfit = Outfit({
@@ -40,6 +43,7 @@ const outfit = Outfit({
 	display: "swap",
 	variable: "--font-outfit",
 	weight: ["300", "400", "500", "600"],
+	preload: true,
 });
 
 function AnalyticsWrapper({ children }: { children: React.ReactNode }) {

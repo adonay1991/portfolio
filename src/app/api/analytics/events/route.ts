@@ -43,11 +43,8 @@ export async function POST(request: Request) {
     // Validar el formato de los eventos
     const { events: analyticsEvents } = analyticsEventsSchema.parse(body);
 
-    console.log("Received analytics events:", analyticsEvents);
-
     // Insertar eventos en la base de datos
     const result = await db.insert(events).values(analyticsEvents);
-    console.log("Events inserted successfully:", result);
 
     return NextResponse.json({ success: true });
   } catch (error) {

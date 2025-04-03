@@ -6,6 +6,7 @@ const nextConfig = {
 	experimental: {
 		mdxRs: true,
 	},
+	optimizeFonts: true,
 };
 
 const withMDX = createMDX({
