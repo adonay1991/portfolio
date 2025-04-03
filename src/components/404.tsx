@@ -258,18 +258,21 @@ export function ErrorParticles() {
 			<points ref={mesh}>
 				<bufferGeometry>
 					<bufferAttribute
+						args={[positions, 3]}
 						attach="attributes-position"
 						count={positions.length / 3}
 						array={positions}
 						itemSize={3}
 					/>
 					<bufferAttribute
+						args={[colors, 3]}
 						attach="attributes-color"
 						count={colors.length / 3}
 						array={colors}
 						itemSize={3}
 					/>
 					<bufferAttribute
+						args={[scales, 1]}
 						attach="attributes-scale"
 						count={scales.length}
 						array={scales}
