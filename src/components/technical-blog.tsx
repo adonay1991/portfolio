@@ -116,49 +116,49 @@ function AnimatedKnowledgeViz() {
 
 // Technical blog post icons mapping
 const postIcons = {
-  "llm-systems-guide": (
+  "thinking-slowly": (
     <svg
       className="w-6 h-6 text-accent"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
-      aria-label="LLM Systems Icon"
+      aria-label="Thinking Icon"
     >
-      <title>LLM Systems Icon</title>
+      <title>Thinking Icon</title>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.5}
-        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
       />
     </svg>
   ),
-  "ai-infrastructure-guide": (
+  "learning-from-failure": (
     <svg
       className="w-6 h-6 text-accent"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
-      aria-label="AI Infrastructure Icon"
+      aria-label="Learning Icon"
     >
-      <title>AI Infrastructure Icon</title>
+      <title>Learning From Failure Icon</title>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.5}
-        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
       />
     </svg>
   ),
-  "advanced-rag-patterns": (
+  "theory-practice-gap": (
     <svg
       className="w-6 h-6 text-accent"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
-      aria-label="RAG Patterns Icon"
+      aria-label="Implementation Icon"
     >
-      <title>RAG Patterns Icon</title>
+      <title>Theory Practice Gap Icon</title>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -466,26 +466,31 @@ export default function TechnicalBlog() {
 // Helper function to generate code preview snippets based on post slug
 function generateCodePreview(slug: string) {
   const codeSnippets: Record<string, string> = {
-    "llm-systems-guide": `from langchain.retrievers import ContextualCompressionRetriever
-from langchain.retrievers.document_compressors import DocumentCompressorPipeline
-# Hybrid vector-keyword retriever with compression...`,
+    "thinking-slowly": `// Creating deliberate thinking time
+function scheduleThinkingTime() {
+  const deepThinkingBlocks = [
+    { day: "Monday", startTime: "09:00", duration: 90 },
+    { day: "Thursday", startTime: "09:00", duration: 90 }
+  ];
+  // Protect this time rigorously...`,
     
-    "ai-infrastructure-guide": `# Deploy with redundancy and observability
-services:
-  llm-service:
-    image: llm-inference:latest
-    deploy:
-      replicas: 3
-    environment:
-      - TELEMETRY_ENABLED=true`,
-    
-    "advanced-rag-patterns": `class HybridRetriever:
-  def __init__(self, vector_db, keywords_db):
-    self.vector_db = vector_db
-    self.keywords_db = keywords_db
+    "learning-from-failure": `// Framework of Failure implementation
+class ResilienceStrategy {
+  constructor() {
+    this.preventiveMeasures = [];
+    this.detectionMechanisms = [];
+    this.responseCapabilities = [];
+  }
   
-  def get_relevant_documents(self, query, top_k=5):
-    # Get results from both retrieval methods...`
+  // Add circuit breakers, rate limiters...`,
+    
+    "theory-practice-gap": `// Implementation in thin vertical slices
+function implementVerticalSlice(model) {
+  // Build minimal version of the entire system first
+  const skeleton = model.createMinimalImplementation();
+  
+  // Iterate and refine based on feedback
+  const feedback = collectEarlyFeedback(skeleton);`
   };
 
   return codeSnippets[slug] || "// Code preview not available";

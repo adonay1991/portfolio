@@ -104,35 +104,35 @@
   },
   "featuredPosts": {
     "badge": "Technical Blog",
-    "title": "Latest From The Lab",
-    "description": "Detailed articles on AI implementation, architectural patterns, and solutions for enterprise environments. No abstract theory, just real experiences.",
+    "title": "Implementation Insights",
+    "description": "Technical deep dives into real-world software engineering challenges, lessons learned from failures, and pragmatic approaches to building reliable systems.",
     "posts": [
       {
-        "title": "How I Built an LLM System That Didn't Bankrupt My Client",
-        "description": "A practical guide to robust LLM architectures that scale without drama, from RAG implementation to performance optimization and cost management.",
+        "title": "Thinking Slowly in a Fast-Paced World",
+        "description": "Why deliberate thinking can be a superpower in our fast-paced world, and practical strategies for cultivating depth when everything demands speed.",
         "date": "2024-01-15",
-        "readTime": "12 min",
-        "category": "AI Architecture",
-        "tags": ["LLM", "Architecture", "RAG", "Production"],
-        "slug": "llm-systems-guide"
+        "readTime": "8 min",
+        "category": "Thinking",
+        "tags": ["Reflection", "Deep Work", "Focus", "Decision Making"],
+        "slug": "thinking-slowly"
       },
       {
-        "title": "From POC to Production Without Dying Trying",
-        "description": "How to build scalable AI infrastructure that supports rapid experimentation while maintaining production-grade reliability and security.",
+        "title": "Learning From Failure: My Implementation Mistakes",
+        "description": "A candid reflection on technical implementation failures I've experienced, the lessons they taught me, and how intentional failure analysis improves engineering.",
         "date": "2024-01-10",
         "readTime": "10 min",
-        "category": "MLOps",
-        "tags": ["MLOps", "Infrastructure", "Cloud"],
-        "slug": "ai-infrastructure-guide"
+        "category": "Engineering",
+        "tags": ["Lessons Learned", "System Design", "Resilience"],
+        "slug": "learning-from-failure"
       },
       {
-        "title": "Advanced RAG Patterns That Saved a Critical Project",
-        "description": "Deep dive into advanced RAG architectures, hybrid retrieval strategies, and optimization techniques for enterprise knowledge systems.",
+        "title": "The Gap Between Theory and Practice in Tech",
+        "description": "Exploring the often surprising distance between theoretical models and real-world implementation challenges in technology, with strategies for bridging the divide.",
         "date": "2024-01-05",
-        "readTime": "15 min",
-        "category": "Knowledge Systems",
-        "tags": ["RAG", "Knowledge Systems", "Vector DBs"],
-        "slug": "advanced-rag-patterns"
+        "readTime": "12 min",
+        "category": "Perspective",
+        "tags": ["Implementation", "Theory", "Pragmatism", "Experience"],
+        "slug": "theory-practice-gap"
       }
     ]
   },
