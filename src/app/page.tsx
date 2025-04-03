@@ -65,20 +65,20 @@ export default function Home() {
       {/* Always use the simple transition for better performance */}
       <SectionTransitionSimple comment="// AI architecture patterns" height="h-24" />
       <TechnicalExpertise />
-      <SectionTransitionSimple comment="// technical implementation" height="h-24" />
+      
+      {/* Terminal philosophy section - after expertise, before projects */}
+      <SectionTransitionSimple comment="// my AI philosophy" height="h-24" />
+      <TerminalSection />
       
       {/* Dynamically loaded projects section */}
+      <SectionTransitionSimple comment="// technical implementation" height="h-24" />
       <TechnicalProjects />
       
       {/* Simple transition for better performance */}
       <SectionTransitionSimple comment="// knowledge sharing" height="h-24" />
       
-      {/* Dynamically loaded blog section */}
+      {/* Dynamically loaded blog section - remains at the end */}
       <TechnicalBlog />
-      
-      {/* Terminal philosophy section */}
-      <SectionTransitionSimple comment="// my philosophy" height="h-24" />
-      <TerminalSection />
       
       <ScrollToTop />
     </main>

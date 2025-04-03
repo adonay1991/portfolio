@@ -16,7 +16,7 @@ export default function TerminalSection() {
             className="mb-8 text-center"
           >
             <span className="inline-block bg-black/80 px-3 py-1.5 text-accent text-xs font-mono tracking-[0.3em] uppercase">
-              My Engineering Philosophy
+              My AI Engineering Philosophy
             </span>
           </motion.div>
 

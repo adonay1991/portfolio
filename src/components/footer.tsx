@@ -14,7 +14,7 @@ export function TerminalEditor({ delay = 30, initialDelay = 500 }: { delay?: num
 	const [typingPhase, setTypingPhase] = useState(0);
 	const containerRef = useRef<HTMLDivElement>(null);
 	
-	const philosophyText = `# My Engineering Philosophy
+	const philosophyText = `# My AI Engineering Philosophy
 
 I approach AI engineering with a focus on robustness, scalability, and 
 real-world utility. My philosophy is grounded in pragmatic implementation
