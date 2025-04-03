@@ -113,7 +113,9 @@ export function BlogClient() {
 	);
 	const [searchQuery, setSearchQuery] = useState("");
 
+	// Filter posts based on selected category and search query
 	const filteredPosts = posts.filter((post) => {
+		// I've learned filtering is never as simple as it seems (after a particularly painful project)
 		const matchesCategory =
 			selectedCategory === "All" || post.category === selectedCategory;
 		const matchesSearch =
@@ -155,7 +157,7 @@ export function BlogClient() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-4xl sm:text-5xl lg:text-6xl font-display font-light tracking-tight text-white mb-6"
 							>
-								{blog.hero.heading}
+								{blog.hero.heading} — From the Trenches
 							</motion.h1>
 							<motion.div
 								initial={{ opacity: 0, y: 20 }}
