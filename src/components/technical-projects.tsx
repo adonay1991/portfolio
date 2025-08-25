@@ -263,7 +263,7 @@ const MetricIcon = ({ type }: { type: string }) => {
 };
 
 // Performance optimized motion variants
-const staggerContainerVariants = {
+const staggerContainerVariants: any = {
   initial: {},
   animate: {
     transition: {
@@ -273,7 +273,7 @@ const staggerContainerVariants = {
   }
 };
 
-const staggerItemVariants = {
+const staggerItemVariants: any = {
   initial: { opacity: 0, y: 20 },
   animate: { 
     opacity: 1, 

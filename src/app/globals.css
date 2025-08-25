@@ -1,7 +1,44 @@
 @import '../styles/syntax-highlight.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind v4 Theme Configuration */
+@theme {
+  /* Font families */
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-logo: var(--font-outfit), system-ui, sans-serif;
+  
+  /* Colors based on CSS variables from shadcn/ui - using oklch() */
+  --color-accent: oklch(var(--accent));
+  --color-accent-foreground: oklch(var(--accent-foreground));
+  --color-primary: oklch(var(--primary));
+  --color-primary-foreground: oklch(var(--primary-foreground));
+  --color-secondary: oklch(var(--secondary));
+  --color-secondary-foreground: oklch(var(--secondary-foreground));
+  --color-muted: oklch(var(--muted));
+  --color-muted-foreground: oklch(var(--muted-foreground));
+  --color-background: oklch(var(--background));
+  --color-foreground: oklch(var(--foreground));
+  --color-card: oklch(var(--card));
+  --color-card-foreground: oklch(var(--card-foreground));
+  --color-popover: oklch(var(--popover));
+  --color-popover-foreground: oklch(var(--popover-foreground));
+  --color-destructive: oklch(var(--destructive));
+  --color-destructive-foreground: oklch(var(--destructive-foreground));
+  --color-border: oklch(var(--border));
+  --color-input: oklch(var(--input));
+  --color-ring: oklch(var(--ring));
+  
+  /* Border radius using CSS variables */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  /* Custom spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+}
 
 @keyframes shimmer {
 	0% {
@@ -75,31 +112,40 @@ html {
 	scroll-behavior: smooth;
 }
 
+/* Container configuration for Tailwind v4 using @utility directive */
+@utility container {
+	margin-inline: auto;
+	padding-inline: 2rem;
+}
+
 :root {
-	--accent: 130deg 100% 65%;
-	--accent-foreground: 0deg 0% 0%;
-	--secondary: 240deg 3.7% 15.9%;
-	--secondary-foreground: 0deg 0% 98%;
-	--background: 0deg 0% 4%;
-	--foreground: 0deg 0% 98%;
-	--card: 240deg 3.7% 15.9%;
-	--card-foreground: 0deg 0% 98%;
-	--popover: 240deg 3.7% 15.9%;
-	--popover-foreground: 0deg 0% 98%;
-	--primary: 0deg 0% 98%;
-	--primary-foreground: 240deg 5.9% 10%;
-	--muted: 240deg 3.7% 15.9%;
-	--muted-foreground: 240deg 5% 64.9%;
-	--destructive: 0deg 62.8% 30.6%;
-	--destructive-foreground: 0deg 0% 98%;
-	--border: 240deg 3.7% 15.9%;
-	--input: 240deg 3.7% 15.9%;
-	--ring: 130deg 100% 65%;
-	--chart-1: 220 70% 50%;
-	--chart-2: 160 60% 45%;
-	--chart-3: 30 80% 55%;
-	--chart-4: 280 65% 60%;
-	--chart-5: 340 75% 55%;
+	--radius: 0.625rem;
+	/* Dark theme colors for dark portfolio (using OKLCH) */
+	--background: 0.145 0 0;
+	--foreground: 0.985 0 0;
+	--card: 0.205 0 0;
+	--card-foreground: 0.985 0 0;
+	--popover: 0.269 0 0;
+	--popover-foreground: 0.985 0 0;
+	--primary: 0.922 0 0;
+	--primary-foreground: 0.205 0 0;
+	--secondary: 0.269 0 0;
+	--secondary-foreground: 0.985 0 0;
+	--muted: 0.269 0 0;
+	--muted-foreground: 0.708 0 0;
+	/* Bright green accent for your portfolio */
+	--accent: 0.837 0.2 142.495; /* Bright green in OKLCH */
+	--accent-foreground: 0.145 0 0;
+	--destructive: 0.704 0.191 22.216;
+	--destructive-foreground: 0.985 0 0;
+	--border: 0.269 0 0;
+	--input: 0.269 0 0;
+	--ring: 0.837 0.2 142.495; /* Same as accent */
+	--chart-1: 0.488 0.243 264.376;
+	--chart-2: 0.696 0.17 162.48;
+	--chart-3: 0.769 0.188 70.08;
+	--chart-4: 0.627 0.265 303.9;
+	--chart-5: 0.645 0.246 16.439;
 }
 
 .mdx-content {
@@ -123,36 +169,47 @@ html {
 
 /* Estilos para código en línea */
 .mdx-content code:not(pre code) {
-	@apply bg-accent/10 text-accent px-1.5 py-0.5 rounded-md font-mono text-sm;
+	background-color: hsl(var(--accent) / 0.1);
+	color: hsl(var(--accent));
+	padding: 0.125rem 0.375rem;
+	border-radius: 0.375rem;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
 }
 
 /* Estilos para títulos con animación */
 .mdx-content h1 {
-	@apply text-4xl lg:text-5xl font-display font-light text-white mt-16 mb-8 animate-fade-in;
+	@apply text-4xl lg:text-5xl font-display font-light text-white mt-16 mb-8;
+	animation: fade-in 0.5s ease-out forwards;
 	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .mdx-content h2 {
-	@apply text-3xl font-display font-light text-white mt-12 mb-6 animate-fade-in;
+	@apply text-3xl font-display font-light text-white mt-12 mb-6;
+	animation: fade-in 0.5s ease-out forwards;
 	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .mdx-content h3 {
-	@apply text-2xl font-display font-light text-white mt-8 mb-4 animate-fade-in;
+	@apply text-2xl font-display font-light text-white mt-8 mb-4;
+	animation: fade-in 0.5s ease-out forwards;
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 /* Estilos para texto y listas con mejor legibilidad */
 .mdx-content p {
-	@apply text-gray-400 leading-relaxed mb-6 animate-fade-in;
+	@apply text-gray-400 leading-relaxed mb-6;
+	animation: fade-in 0.5s ease-out forwards;
 }
 
 .mdx-content ul {
-	@apply list-disc list-inside text-gray-400 mb-6 space-y-2 animate-fade-in;
+	@apply list-disc list-inside text-gray-400 mb-6 space-y-2;
+	animation: fade-in 0.5s ease-out forwards;
 }
 
 .mdx-content ol {
-	@apply list-decimal list-inside text-gray-400 mb-6 space-y-2 animate-fade-in;
+	@apply list-decimal list-inside text-gray-400 mb-6 space-y-2;
+	animation: fade-in 0.5s ease-out forwards;
 }
 
 .mdx-content li {
@@ -166,7 +223,8 @@ html {
 
 /* Estilos para citas con gradiente */
 .mdx-content blockquote {
-	@apply border-l-4 border-accent/20 pl-6 my-8 text-gray-400 italic animate-fade-in;
+	@apply border-l-4 border-accent/20 pl-6 my-8 text-gray-400 italic;
+	animation: fade-in 0.5s ease-out forwards;
 	background: linear-gradient(
 		90deg,
 		rgba(255, 255, 255, 0.03) 0%,
@@ -192,7 +250,8 @@ html {
 
 /* Estilos para tablas */
 .mdx-content table {
-	@apply w-full my-8 border-collapse animate-fade-in;
+	@apply w-full my-8 border-collapse;
+	animation: fade-in 0.5s ease-out forwards;
 }
 
 .mdx-content th {
@@ -205,7 +264,8 @@ html {
 
 /* Estilos para imágenes */
 .mdx-content img {
-	@apply rounded-lg shadow-lg my-8 w-full animate-fade-in;
+	@apply rounded-lg shadow-lg my-8 w-full;
+	animation: fade-in 0.5s ease-out forwards;
 	transition: transform 0.3s ease;
 }
 

@@ -4,7 +4,7 @@ import { leads, leadActivities, emailTemplates } from "@/lib/db/schema";
 import { eq, and, lte, isNull, or } from "drizzle-orm";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 // This should be called via a cron job (e.g., Vercel Cron or external service)
 // Schedule: Every day at 9 AM
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     const results = {
       followUpsSent: 0,
       remindersSent: 0,
-      errors: [],
+      errors: [] as string[],
     };
 
     // 1. Find leads that need follow-up
@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
             .where(eq(leads.id, lead.id));
         }
 
-        if (emailSubject && emailBody) {
+        if (emailSubject && emailBody && resend) {
           await resend.emails.send({
             from: "Petru Arakiss <hello@petruarakiss.com>",
             to: lead.email,
@@ -155,7 +155,7 @@ export async function GET(request: NextRequest) {
         )
       );
 
-    if (qualifiedLeadsNeedingAttention.length > 0) {
+    if (qualifiedLeadsNeedingAttention.length > 0 && resend) {
       const reminderList = qualifiedLeadsNeedingAttention
         .map(lead => `- ${lead.name} (${lead.email}) - ${lead.company || "No company"}`)
         .join("\n");

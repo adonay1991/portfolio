@@ -12,7 +12,7 @@ const menuItems = [
 	{ label: "Contact", href: "/contact" },
 ];
 
-const menuVariants = {
+const menuVariants: any = {
 	closed: {
 		opacity: 0,
 		x: "100%",
@@ -37,7 +37,7 @@ const menuVariants = {
 	},
 };
 
-const itemVariants = {
+const itemVariants: any = {
 	closed: {
 		opacity: 0,
 		x: 20,
