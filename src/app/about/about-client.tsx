@@ -75,7 +75,7 @@ export function AboutClient() {
 		{
 			year: "2022",
 			title: "LLM & RAG System Implementation",
-			description: "Built retrieval systems processing over 1.2M documents with 93.7% accuracy after three failed attempts. The key breakthrough came at 2AM: a caching scheme and chunking strategy that turned hour-long queries into second-long responses.",
+			description: "Built large-scale retrieval systems after several iterations. Key improvements in caching and chunking strategies significantly reduced query response times.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -167,7 +167,7 @@ export function AboutClient() {
 									I'm Petru, and I've been coding for 18 years. My journey began with basic HTML on Geocities in 1997, evolved through the jQuery era of the 2000s, and eventually led me to AI in 2015. Through both spectacular successes and humbling failures, I've learned what it takes to build systems that actually work in production environments.
 								</p>
 								<p className="text-xl text-gray-300 leading-relaxed">
-									What sets me apart isn't theoretical knowledge, but hard-earned experience from rebuilding systems over weekends when something breaks, optimizing costs after shocking API bills, and finding practical solutions when fancy demos fail in the real world. Every mistake has been a valuable lesson in what separates working systems from impressive PowerPoints.
+									What sets me apart isn't theoretical knowledge, but practical experience from rebuilding systems under pressure, optimizing costs, and finding solutions when demos fail in production. Every mistake has been a valuable lesson in building reliable systems.
 								</p>
 							</div>
 						</motion.div>

@@ -220,18 +220,17 @@ export function ExpertiseClient() {
 									>
 										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Enterprise LLM Platform</h3>
 										<p className="text-gray-400 mb-4">
-											After receiving a shocking $367K bill from their cloud provider, a tech company 
-											brought me in to redesign their LLM architecture with cost optimization as the 
-											primary goal (without sacrificing performance).
+											A tech company needed to redesign their LLM architecture to optimize costs 
+											while maintaining performance.
 										</p>
 										<ul className="space-y-2 mb-4">
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Designed intelligent request routing that cut costs by 71.2% in the first month</span>
+												<span className="text-gray-300">Designed intelligent request routing to significantly reduce costs</span>
 											</li>
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Built multi-tier caching system that maintained 94.3% response accuracy</span>
+												<span className="text-gray-300">Built multi-tier caching system with high response accuracy</span>
 											</li>
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
@@ -316,7 +315,7 @@ export function ExpertiseClient() {
 										<p className="text-gray-400 text-sm">
 											I assume everything will fail and design accordingly. This means 
 											circuit breakers, retry mechanisms, graceful degradation, and thorough 
-											monitoring from day one—not added after the first disaster.
+											monitoring from day one—not added as an afterthought.
 										</p>
 									</motion.div>
 									

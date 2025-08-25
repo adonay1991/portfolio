@@ -4,10 +4,15 @@ import type { MDXContent } from "mdx/types";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReadingProgress } from "./reading-progress";
 import BlogNewsletterSection from "@/components/blog-newsletter-section";
+import "@/styles/blog-typography.css";
 import Link from "next/link";
 import { ArrowLeft, Clock, Share2, BookOpen, Tag } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { SimpleShareToolbar } from "@/components/blog/simple-share-toolbar";
+import { TextHighlighter } from "@/components/blog/text-highlighter";
+import { AuthorCard } from "@/components/blog/author-card";
+import { SimpleRelatedArticles } from "@/components/blog/simple-related-articles";
 
 interface FrontMatter {
   title: string;
@@ -205,10 +210,16 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [highlightedHeadings, setHighlightedHeadings] = useState<string[]>([]);
   const [activeHeading, setActiveHeading] = useState<string | null>(null);
+  const [slug, setSlug] = useState("");
 
   useEffect(() => {
+    // Get slug from URL
+    const pathParts = window.location.pathname.split("/");
+    const currentSlug = pathParts[pathParts.length - 1];
+    setSlug(currentSlug);
+    
     // Estimar tiempo total de lectura
-    const text = document.querySelector(".mdx-content")?.textContent || "";
+    const text = document.querySelector(".blog-content")?.textContent || "";
     const wordsPerMinute = 200;
     const words = text.trim().split(/\s+/).length;
     setReadingTime(Math.ceil(words / wordsPerMinute));
@@ -284,12 +295,21 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
 
       {/* Reading progress indicator */}
       <ReadingProgress />
+      
+      {/* Share toolbar */}
+      <SimpleShareToolbar 
+        title={frontmatter.title}
+        description={frontmatter.description}
+      />
+      
+      {/* Text highlighter */}
+      <TextHighlighter articleTitle={frontmatter.title} />
 
       {/* Article content */}
       <article className="relative">
         <div className="py-24 lg:py-32">
           <div className="container px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
+            <div className="blog-article mx-auto px-4 sm:px-6">
               <BlogHeader frontmatter={frontmatter} />
 
               {/* Table of contents for large screens (desktop) */}
@@ -331,9 +351,7 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="mdx-content relative prose prose-invert max-w-none
-                  prose-headings:font-display prose-headings:font-light
-                  prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-8 prose-h2:scroll-mt-20 prose-h2:relative prose-h2:pb-2
+                className="blog-content
                   prose-h2:after:content-[''] prose-h2:after:absolute prose-h2:after:left-0 prose-h2:after:bottom-0 prose-h2:after:w-16 prose-h2:after:h-[2px] prose-h2:after:bg-accent/30
                   prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-6
                   prose-p:text-gray-300 prose-p:leading-relaxed prose-p:text-lg
@@ -357,6 +375,21 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
               />
 
               {/* Newsletter section */}
+              {/* Author Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="mt-16"
+              >
+                <AuthorCard variant="full" />
+              </motion.div>
+
+              {/* Related Articles */}
+              <SimpleRelatedArticles currentSlug={slug} />
+
+              {/* Newsletter Section */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{
@@ -364,7 +397,7 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
                   y: hasReachedNewsletter ? 0 : 20,
                 }}
                 transition={{ duration: 0.6 }}
-                className="newsletter-section transform"
+                className="newsletter-section transform mt-16"
               >
                 <BlogNewsletterSection />
               </motion.div>
