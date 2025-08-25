@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { BlogClient } from "./blog-client";
+import { BlogClientV2 } from "./blog-client-v2";
 
 export const metadata: Metadata = {
 	title: "AI Engineering Blog | Petru Arakiss",
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-	return <BlogClient />;
+	return <BlogClientV2 />;
 }
