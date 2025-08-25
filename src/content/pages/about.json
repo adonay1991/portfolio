@@ -9,7 +9,7 @@
       "title": "My Journey (Or How I Ended Up Here)",
       "content": [
         "I'm Petru, and I've been coding for 18 years. I started as a full-stack web developer back in 2006, when jQuery was the hot new thing and responsive design didn't exist. I worked through distributed systems, microservices, and all the usual stuff until 2015 when I stumbled upon TensorFlow and became obsessed with AI.",
-        "My first ML project was an image classifier so bad it confused cats with toasters. But that failure got me hooked. Over time I learned NLP, and when BERT appeared in 2018, I spent three weeks locked at home trying to understand transformers. Recommendation systems came next, and finally, LLMs completely changed my career. The most fun challenge has been getting these models to work in corporate environments with a thousand restrictions, where each error costs you a week of meetings explaining why the system said something inappropriate."
+        "My first ML projects were failures, but they got me hooked. Over time I learned NLP, and when transformer models appeared, I spent considerable time understanding the architecture. Recommendation systems came next, and LLMs eventually became my focus. The real challenge has been getting these systems to work reliably in corporate environments with security constraints and compliance requirements."
       ]
     },
     {
@@ -17,17 +17,17 @@
       "title": "What I Actually Do vs. What Most Talk About",
       "content": [
         "I architect systems where autonomous agents coordinate through carefully designed protocols to solve real business problems. While everyone's playing with ChatGPT and making single-prompt demos, I'm focused on the unglamorous but critical work of building durable AI architectures—combining RAG, error handling, monitoring, and security in ways that survive contact with messy data and unpredictable users.",
-        "In 2022, I had to rebuild a critical financial system over a weekend after it started hallucinating transaction data that cost a client €143,000 before anyone noticed (I still wake up in cold sweats remembering the CTO's face). That nightmare weekend shaped my entire approach: beyond clever models, robust AI systems need obsessive monitoring, layered safeguards, and bulletproof fallback strategies designed from day one. Security and reliability aren't optional 'add-ons'—they're the foundation everything else depends on."
+        "I've had to rebuild critical systems under pressure when AI models produced incorrect outputs with financial implications. These experiences shaped my approach: robust AI systems need comprehensive monitoring, layered safeguards, and fallback strategies designed from day one. Security and reliability aren't optional—they're foundational."
       ]
     },
     {
       "id": "implementation-impact",
       "title": "What I've Achieved (With Help)",
       "achievements": [
-        "Developed a RAG system processing over 1.2M documents with 93.7% accuracy (after three failed iterations where the system constantly hallucinated). I turned hour-long queries into second-long responses using advanced vector search techniques and a caching scheme that came to me at 2 AM.",
-        "Implemented an autonomous agent system that reduced contract processing time by 62% at an insurance company, maintaining 95.2% accuracy in complex scenarios thanks to an orchestration architecture that took me 3 months to perfect (and many sleepless nights).",
-        "Optimized LLM implementations reducing operational costs by 43.6% through efficient prompt engineering and a caching architecture that saved a client from a stratospheric monthly bill (they still thank me for that Sunday night email alerting them to the problem).",
-        "Designed a security monitoring system that successfully detected a potential breach that other systems missed completely. The multi-agent architecture processes 12,400+ events daily with 94.3% accuracy, reducing false positive alerts by 84.9% compared to rule-based systems (and giving the security team their weekends back)."
+        "Developed RAG systems for large document collections that significantly improved query response times through vector search optimization and intelligent caching.",
+        "Implemented autonomous agent systems for contract processing that reduced processing time while maintaining high accuracy through careful orchestration.",
+        "Optimized LLM implementations to reduce operational costs through efficient prompt engineering and caching strategies.",
+        "Designed security monitoring systems using multi-agent architectures that improved threat detection while reducing false positives."
       ]
     },
     {
@@ -35,7 +35,7 @@
       "title": "How I Approach AI Architecture",
       "content": [
         "There's a vast gap between presentations that make executives nod enthusiastically and systems that actually work when the conference room lights go off. I occupy that gap. My focus is on architectures that gracefully handle the messy reality of production, where data is incomplete, users do unexpected things, and 3AM alerts are waiting to ruin your weekend. Every system I design anticipates failure and builds in recovery mechanisms at every level.",
-        "This approach comes from hard lessons—like the time a healthcare AI system I inherited hallucinated patient diagnoses during a board demonstration, or when a financial system crashed during month-end processing because nobody had tested it with real-world data volumes. These experiences taught me that detailed documentation isn't bureaucratic overhead—it's what saves you when things inevitably go sideways and you need to understand why."
+        "This approach comes from experience with systems that failed in production due to inadequate testing or monitoring. These lessons taught me that detailed documentation and proper testing aren't overhead—they're essential for maintaining complex systems."
       ]
     }
   ],

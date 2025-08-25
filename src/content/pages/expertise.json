@@ -29,23 +29,7 @@
           "description": "My systems maintain low latency even under load because I've learned the performance optimizations that matter through trial, error, and a few embarrassing incidents."
         }
       ],
-      "metrics": [
-        {
-          "label": "efficiency",
-          "value": "62.3% faster",
-          "description": "Improvement in processing time compared to traditional approaches (measured in a finance workflow application)"
-        },
-        {
-          "label": "accuracy",
-          "value": "95.2%",
-          "description": "Decision accuracy in production environments with proper knowledge integration"
-        },
-        {
-          "label": "scale",
-          "value": "12,437 daily",
-          "description": "Average events processed daily in a security monitoring implementation"
-        }
-      ]
+      "metrics": []
     },
     {
       "title": "Large Language Models (LLMs)",
@@ -64,31 +48,15 @@
           "description": "I know when fine-tuning makes sense and when it's a waste of resources—and how to do it effectively when it's the right approach for your specific domain requirements."
         },
         {
-          "name": "Cost management that prevents heart attacks",
-          "description": "After receiving a few shocking bills, I've mastered strategies for efficient resource utilization and caching that dramatically reduce operational costs without sacrificing performance."
+          "name": "Cost management and optimization",
+          "description": "I've developed strategies for efficient resource utilization and caching that reduce operational costs without sacrificing performance."
         },
         {
           "name": "Security that legal actually approves",
           "description": "My architectures ensure LLM deployments meet enterprise security requirements through proper isolation, data handling, and content filtering designed from the ground up."
         }
       ],
-      "metrics": [
-        {
-          "label": "uptime",
-          "value": "99.93%",
-          "description": "System availability in a mission-critical financial application"
-        },
-        {
-          "label": "cost",
-          "value": "-43.6%",
-          "description": "Average cost reduction compared to naive implementations through optimized caching and resource management"
-        },
-        {
-          "label": "latency",
-          "value": "871ms",
-          "description": "Average response time for retrieval-augmented model inference in production"
-        }
-      ]
+      "metrics": []
     },
     {
       "title": "Enterprise AI Integration",
@@ -115,23 +83,7 @@
           "description": "My architectures scale gracefully with growing demands because I design for real-world usage patterns and peak loads from the beginning."
         }
       ],
-      "metrics": [
-        {
-          "label": "integration",
-          "value": "98.3%",
-          "description": "Legacy system compatibility achieved in a healthcare provider implementation"
-        },
-        {
-          "label": "security",
-          "value": "0",
-          "description": "Security incidents in production across all enterprise integrations"
-        },
-        {
-          "label": "reliability",
-          "value": "99.87%",
-          "description": "System availability in a business-critical process automation implementation"
-        }
-      ]
+      "metrics": []
     },
     {
       "title": "MLOps & Infrastructure",
@@ -158,23 +110,7 @@
           "description": "I build robust systems for quick detection and resolution of production issues based on real-world experience of what actually goes wrong in AI systems."
         }
       ],
-      "metrics": [
-        {
-          "label": "deployment",
-          "value": "73.4% faster",
-          "description": "Improvement in deployment speed with automated pipelines in a financial services implementation"
-        },
-        {
-          "label": "efficiency",
-          "value": "+46.8%",
-          "description": "Resource utilization improvement achieved through right-sizing and optimization"
-        },
-        {
-          "label": "uptime",
-          "value": "99.95%",
-          "description": "System availability for a mission-critical healthcare AI application"
-        }
-      ]
+      "metrics": []
     }
   ]
 }

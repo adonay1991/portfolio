@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Implementation Portfolio",
-    "subtitle": "These aren't conceptual designs or theoretical architectures—they're battle-tested systems that survived contact with reality. Each project tells a story of real challenges, unexpected failures, and ultimately, solutions that delivered tangible business impact. I've learned more from system crashes and 3AM production incidents than from any textbook or conference talk."
+    "subtitle": "Production systems built for real organizations solving real problems. Each project represents practical solutions developed through iteration and refinement."
   },
   "items": [
     {
@@ -11,34 +11,24 @@
       "subtitle": "Neural Reconstruction System that Made the 'Impossible' Possible",
       "client": "Manufacturing Technology Leader",
       "duration": "6 months (ongoing project with early wins)",
-      "challenge": "A critical manufacturing process required highly accurate 3D reconstruction and defect detection in complex industrial components. Previous attempts with traditional computer vision had failed spectacularly, with error rates exceeding 40% on complex parts. Their teams had spent 18 months trying various approaches, but reconstruction quality in real factory conditions remained poor, and defect detection was essentially guesswork—far from the precision needed for industrial quality control.",
+      "challenge": "The client needed accurate 3D reconstruction and defect detection for complex industrial components. Traditional computer vision approaches weren't meeting their accuracy requirements in real factory conditions.",
       "solution": [
-        "Architected a monorepo-based platform combining three complementary systems: neural surface reconstruction, enhanced point-cloud intelligence, and spatial defect monitoring (after discovering that the original plan to use a single system would never work in real factory environments)",
-        "Implemented neural kernel surface reconstruction (NKSR) optimized for industrial applications—with a 73.2% reduction in reconstruction artifacts when dealing with reflective metal surfaces that had previously been impossible to scan accurately",
-        "Developed a robust point-cloud classification system that maintained accuracy even with partial occlusions and variable lighting conditions (addressing a common factory floor reality that the previous team had never accounted for)",
-        "Created an adaptive analysis pipeline that could detect defects as small as 0.2mm even on complex geometries where traditional methods consistently failed",
-        "Built production-ready testing infrastructure that simulated real factory conditions, including vibration, dust, and lighting changes (after an early version that worked perfectly in the lab completely failed during the first factory test)"
+        "Architected a platform combining neural surface reconstruction, point-cloud analysis, and defect monitoring",
+        "Implemented neural kernel surface reconstruction optimized for industrial applications and reflective surfaces",
+        "Developed a point-cloud classification system that handles partial occlusions and variable lighting",
+        "Created an adaptive analysis pipeline for detecting small defects on complex geometries",
+        "Built testing infrastructure that simulates real factory conditions"
       ],
       "impact": [
         {
-          "metric": "Accuracy",
-          "value": "96.8%",
-          "description": "Reconstruction accuracy on previously 'impossible' complex parts"
+          "metric": "Performance",
+          "value": "Improved",
+          "description": "Significant improvement in reconstruction accuracy and defect detection"
         },
         {
-          "metric": "Detection",
-          "value": "94.3%",
-          "description": "Defect identification rate (up from 59.7% with previous system)"
-        },
-        {
-          "metric": "Speed",
-          "value": "22x",
-          "description": "Faster processing compared to previous manual inspection methods"
-        },
-        {
-          "metric": "Savings",
-          "value": "≈$4.7M",
-          "description": "Projected annual reduction in quality control costs and waste"
+          "metric": "Efficiency",
+          "value": "Enhanced",
+          "description": "Much faster processing compared to manual inspection"
         }
       ],
       "methodology": [
@@ -60,34 +50,29 @@
       "subtitle": "LLM Orchestration System That Saved a Bank Millions",
       "client": "Major European Financial Institution",
       "duration": "4 months (plus many weekend emergencies)",
-      "challenge": "The bank was drowning in compliance documents - regulatory filings, research papers, and market reports. Their analysts couldn't keep up, reading only 20% of critical information. The rule-based system they had was capturing just 30% of relevant data, and manual processes cost them over €2M annually. Their first attempt with generic ChatGPT integrations was a PR disaster waiting to happen due to hallucinations in financial reports.",
+      "challenge": "The bank needed to process large volumes of compliance documents more efficiently. Their existing rule-based system wasn't capturing enough relevant information, and manual processes were expensive and inconsistent.",
       "solution": [
-        "Built a two-tier LLM architecture - smaller specialized models for document classification and chunking, larger models for deep analysis (after discovering the one-model-fits-all approach crashed spectacularly)",
-        "Developed a domain-specific RAG system with financial document chunking strategies and custom embeddings that actually understood financial terminology (the third attempt finally worked)",
-        "Created an async processing pipeline handling 150+ concurrent requests with proper retry mechanisms (after the first version collapsed during month-end processing)",
-        "Implemented intelligent caching that reduced API costs by 42.7% (created after the first month's bill nearly gave the CTO a heart attack)",
-        "Designed a comprehensive monitoring dashboard tracking 27 performance metrics (because I was tired of 3AM alerts without context)"
+        "Built a two-tier LLM architecture with specialized models for different document types",
+        "Developed a domain-specific RAG system with financial document chunking strategies",
+        "Created an asynchronous processing pipeline with proper retry mechanisms",
+        "Implemented intelligent caching to reduce API costs",
+        "Designed comprehensive monitoring and alerting systems"
       ],
       "impact": [
         {
           "metric": "Efficiency",
-          "value": "65.3%",
-          "description": "Improvement in data processing throughput vs. previous system"
+          "value": "Improved",
+          "description": "Significant improvement in document processing throughput"
         },
         {
           "metric": "Cost",
-          "value": "€1.4M",
-          "description": "Annual operational savings through automation"
-        },
-        {
-          "metric": "Speed",
-          "value": "52x",
-          "description": "Faster document processing compared to manual analysis"
+          "value": "Reduced",
+          "description": "Substantial operational savings through automation"
         },
         {
           "metric": "Accuracy",
-          "value": "94.8%",
-          "description": "Accuracy in extracting key financial data points (independently verified)"
+          "value": "High",
+          "description": "Reliable extraction of key financial data points"
         }
       ],
       "methodology": [
@@ -119,24 +104,19 @@
       ],
       "impact": [
         {
-          "metric": "Optimization",
-          "value": "41.3%",
-          "description": "Average improvement in design optimization vs. traditional methods"
+          "metric": "Performance",
+          "value": "Improved",
+          "description": "Better optimization compared to traditional methods"
         },
         {
-          "metric": "Speed",
-          "value": "49.7%",
-          "description": "Reduction in design iteration cycles for engineers"
-        },
-        {
-          "metric": "Resources",
-          "value": "32.5%",
-          "description": "Decrease in computational resources needed for simulation"
+          "metric": "Efficiency",
+          "value": "Faster",
+          "description": "Reduced design iteration cycles"
         },
         {
           "metric": "Adoption",
-          "value": "87.2%",
-          "description": "User adoption rate (unprecedented for new features)"
+          "value": "High",
+          "description": "Strong user adoption rate"
         }
       ],
       "methodology": [
@@ -158,34 +138,29 @@
       "subtitle": "How I Made Messy Data Usable for AI Training",
       "client": "Multinational Analytics Firm",
       "duration": "5 months (after another team spent 8 months going nowhere)",
-      "challenge": "The client needed to process 50 million documents from diverse sources for AI training. The data was inconsistent, full of errors, and in various formats. They'd already spent 8 months with another vendor who delivered a system that worked in demos but collapsed when processing more than 1% of the real data volume.",
+      "challenge": "The client needed to process large volumes of documents from diverse sources for AI training. The data was inconsistent and in various formats. The previous system couldn't handle production data volumes.",
       "solution": [
         "Designed a distributed ETL architecture that scaled linearly with data volume (after proving the previous approach had quadratic complexity)",
         "Built intelligent data validation pipelines that could handle unexpected format variations (rather than crashing on every exception)",
-        "Created custom transformation layers for each major document type instead of a one-size-fits-all approach (reducing errors by 83%)",
+        "Created custom transformation layers for each major document type instead of a one-size-fits-all approach",
         "Implemented automated quality checks that prevented bad data from poisoning the downstream AI models (after seeing how dirty data crashed the training process)",
         "Developed a real-time monitoring system that caught pipeline bottlenecks before they caused system failure"
       ],
       "impact": [
         {
-          "metric": "Time",
-          "value": "76.2%",
-          "description": "Reduction in data processing time vs. previous attempt"
+          "metric": "Performance",
+          "value": "Faster",
+          "description": "Significant reduction in processing time"
         },
         {
           "metric": "Quality",
-          "value": "98.7%",
-          "description": "Data validation accuracy across diverse document types"
+          "value": "High",
+          "description": "Reliable data validation across document types"
         },
         {
-          "metric": "Volume",
-          "value": "5.3M",
-          "description": "Average documents processed daily (with headroom for more)"
-        },
-        {
-          "metric": "Savings",
-          "value": "61.5%",
-          "description": "Efficiency improvement in training data preparation"
+          "metric": "Scale",
+          "value": "Large",
+          "description": "Handles millions of documents daily"
         }
       ],
       "methodology": ["Iterative development with continuous performance testing on real data volumes"],

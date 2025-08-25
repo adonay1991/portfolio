@@ -15,7 +15,7 @@
       "items": [
         "Production MLOps setups with actual observability, not just dashboards nobody looks at until something breaks",
         "Scalable data processing pipelines designed for the messy reality of enterprise data, not the clean datasets of academic papers",
-        "Robust deployment strategies that don't leave security gaps or create reliability nightmares during updates"
+        "Robust deployment strategies that maintain security and reliability during updates"
       ]
     },
     {

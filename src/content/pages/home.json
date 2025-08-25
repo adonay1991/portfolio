@@ -48,27 +48,27 @@
   },
   "expertise": {
     "title": "My AI Journey",
-    "mainDescription": "I've been building software for 18 years, but my AI journey started in 2015. I still remember my first TensorFlow models—complete disasters that barely worked but got me hooked. I started with image classification, moved to NLP in 2018 (when BERT blew my mind), and then to more complex recommendation systems. When LLMs exploded, I had to figure out how to make them work in real corporate environments, full of constraints, legacy systems, and security requirements. I've made every possible mistake in production, and thanks to that, I now know how to avoid them. This path—full of successes and occasional disasters—has given me a unique perspective to create systems that prioritize what truly matters.",
+    "mainDescription": "I've been building software for 18 years, with AI focus since 2015. Starting with early TensorFlow models, I moved through image classification, NLP, and recommendation systems to modern LLM architectures. The real challenge has been making these systems work reliably in corporate environments with their constraints, legacy systems, and security requirements. Through extensive production experience, I've learned what it takes to build systems that actually work.",
     "areas": [
       {
         "number": "1",
         "title": "LLMs in Enterprise Environments",
-        "description": "I've learned the hard way to optimize costs in LLM systems (after a shocking OpenAI bill). My architectures reduce operational costs by up to 43%, and my latest document processing system handles over 87,000 documents monthly with caching that saved my client from bankruptcy. GPUs are expensive, but there are tricks to make them work harder."
+        "description": "I've learned to optimize costs in LLM systems through experience. Proper caching, model selection, and architecture decisions can significantly reduce operational costs. I focus on practical optimizations that balance performance with budget constraints."
       },
       {
         "number": "2",
         "title": "RAG Systems That Don't Hallucinate",
-        "description": "After seeing how a poorly designed RAG system almost caused a legal disaster (long story), I became obsessed with building them correctly. My implementation for legal document analysis processes over 1.2M documents with 93.7% accuracy. Most satisfying moment: watching queries that used to take hours now return answers in seconds thanks to advanced retrieval techniques."
+        "description": "RAG systems need careful design to avoid hallucinations and ensure reliable information retrieval. I've built systems for legal and financial document analysis that handle large document collections with high accuracy. The key is proper chunking, embedding strategies, and retrieval validation."
       },
       {
         "number": "3",
         "title": "Agents That Actually Do Something Useful",
-        "description": "I'm not talking about fancy demos, but systems that automate real workflows. My favorite reduced contract processing time by 62% at an insurance company, and the monitoring system I implemented to detect security incidents handles about 12,400 events daily with protocols that actually work when everything crashes (which happens more often than I'd like)."
+        "description": "I build agent systems that automate real workflows, not just demos. From contract processing in insurance to security monitoring systems, I focus on practical automation that handles edge cases and failures gracefully."
       },
       {
         "number": "4",
         "title": "Infrastructure That Doesn't Break (Usually)",
-        "description": "After an embarrassing production incident where a system crashed during a demo with the CEO (I still have nightmares), I became obsessive about observability. My CI/CD pipelines have reduced deployment times by 73% and my monitoring systems detect problems before they explode. I've learned the difference between a pretty POC and something that holds up in 24/7 production."
+        "description": "Production reliability requires proper observability and monitoring. I build CI/CD pipelines and monitoring systems that catch issues early. There's a big difference between a proof of concept and a system that runs reliably 24/7."
       }
     ],
     "conclusion": "Throughout these years, I've realized that technical excellence isn't about using the latest trendy technology, but about building solid architectures that solve real problems. My approach mixes innovation with pragmatism: each system I design seeks to balance advanced capabilities with robust engineering fundamentals. The detailed documentation I provide isn't just another deliverable, but a tool for teams to truly understand architectural decisions and maintain the system when I'm no longer there (because tribal knowledge is the enemy of maintainability)."
@@ -173,30 +173,30 @@
     "items": [
       {
         "title": "LLM Platform for a Financial Institution",
-        "description": "Designed and implemented an LLM orchestration system for financial document analysis, with asynchronous processing and comprehensive monitoring after a production disaster that almost cost me my job.",
-        "impact": "65% reduction in processing costs",
+        "description": "Designed and implemented an LLM orchestration system for financial document analysis with asynchronous processing and comprehensive monitoring.",
+        "impact": "Significant cost reduction",
         "tags": ["LLMs", "RAG", "Async Processing", "MLOps"],
         "date": "2024-01",
-        "challenge": "The client needed to process thousands of financial documents daily: regulatory filings, research papers, and market reports. Their analysts were drowning in information and the rule-based system they had only captured 30% of relevant data. Manual processes were costly and inconsistent, and the first attempt with ChatGPT was a disaster due to constant hallucinations.",
+        "challenge": "The client needed to process large volumes of financial documents daily. Their existing rule-based system was missing important information and manual processes were inconsistent.",
         "solution": [
           "Designed a two-tier architecture combining specialized LLMs for different document types",
-          "Built a custom RAG system with chunking and embedding strategies specific to financial documents",
-          "Implemented an asynchronous processing pipeline handling 150+ concurrent requests (after everything crashed in the first launch)",
-          "Developed a sophisticated caching system that reduced API costs by 42% (after a scare with the first bill)",
-          "Created a monitoring dashboard tracking 27 performance metrics (because I don't want more 3AM calls)"
+          "Built a custom RAG system with domain-specific chunking and embedding strategies",
+          "Implemented an asynchronous processing pipeline for concurrent request handling",
+          "Developed a caching system to reduce API costs",
+          "Created comprehensive monitoring and alerting"
         ]
       },
       {
         "title": "Knowledge Management System I Fixed",
-        "description": "Rescued a RAG-based knowledge retrieval system with asynchronous architecture, enabling efficient access to critical information across multiple departments after three failed attempts by other teams.",
-        "impact": "43.8% improvement in response accuracy",
+        "description": "Redesigned a RAG-based knowledge retrieval system with improved architecture for better information access across departments.",
+        "impact": "Improved accuracy and performance",
         "tags": ["Vector DBs", "RAG", "Enterprise Search"],
         "date": "2023-12"
       },
       {
         "title": "AI Training Pipeline",
-        "description": "Developed an automated data processing and model training pipeline with comprehensive documentation and asynchronous workflows for efficient collaboration, saving a project that had been stalled for 6 months.",
-        "impact": "78% reduction in training time",
+        "description": "Developed an automated data processing and model training pipeline with comprehensive documentation and efficient workflows.",
+        "impact": "Faster training cycles",
         "tags": ["MLOps", "Training", "Documentation"],
         "date": "2023-11"
       }
