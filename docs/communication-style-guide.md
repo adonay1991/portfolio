@@ -1,12 +1,15 @@
 # Communication Style Guide
 
-## Core Philosophy
+## Core Philosophy: Human First, Always
 
-My communication approach is built on three fundamental pillars:
+### The Anti-AI-Generated Manifesto
+**CRITICAL**: Every piece of content must sound like it was written by a real person who has actually suffered through these problems. No perfect metrics. No corporate speak. No "leveraging synergies." Just honest technical talk from someone who's been there.
 
-1. **High-Impact AI Consulting**: Every interaction demonstrates deep expertise in artificial intelligence and its business applications
-2. **Efficient Async-First Communication**: Clear, written communication that respects everyone's time and enables thoughtful collaboration
-3. **Enterprise-Grade Solutions**: Focus on delivering measurable value for sophisticated clients
+### Three Non-Negotiable Rules
+
+1. **Write Like You Talk**: If you wouldn't say it to a friend over coffee, don't write it
+2. **Imperfect is Human**: Round numbers are suspicious. Perfect percentages are lies. Real life is messy
+3. **Stories Over Statistics**: One specific failure teaches more than ten generic success metrics
 
 ## Target Audience
 
@@ -38,19 +41,32 @@ My communication approach is built on three fundamental pillars:
 
 ## Language Guidelines
 
-### Preferred Phrases
-- "Based on the data analysis..."
-- "The ROI potential is..."
-- "Previous enterprise implementations show..."
-- "Documentation demonstrates..."
-- "Metrics indicate..."
+### How to Write Like a Human
 
-### Terms to Emphasize
-- "Enterprise-grade AI solutions"
-- "Documented processes"
-- "Async collaboration"
-- "Measurable outcomes"
-- "Strategic implementation"
+#### Instead of Perfect Metrics
+❌ "Achieved 92.7% accuracy improvement"
+✅ "Got it working better after three weeks of debugging weird edge cases"
+
+❌ "Reduced costs by 65%"
+✅ "Cut the AWS bill roughly in half (give or take, depending on the month)"
+
+❌ "99.99% uptime"
+✅ "It stayed up most of the time, except for that one Thursday at 3am"
+
+#### Phrases That Actually Sound Human
+- "After breaking it twice, I learned..."
+- "It mostly works, except when..."
+- "The client was losing money because..."
+- "I spent a weekend fixing..."
+- "Turns out the problem was embarrassingly simple..."
+- "The first version was terrible, but..."
+
+#### Words Real Developers Use
+- "Debugging" not "optimizing the solution"
+- "It broke" not "encountered an exception"
+- "Messy" not "sub-optimal"
+- "Late nights" not "extended development cycles"
+- "Works most of the time" not "highly reliable"
 
 ## Content Structure
 

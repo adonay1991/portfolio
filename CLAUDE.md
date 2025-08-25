@@ -199,31 +199,44 @@ export default async function Page() {
 
 ## Content & Voice Guidelines
 
-### Writing Style
-- **Pragmatic & honest**: Focus on what actually works in production
-- **Experience-driven**: Include failures and lessons learned
-- **Slightly irreverent**: Challenge AI hype when appropriate
-- **Technical but accessible**: Deep expertise without unnecessary jargon
-- **Specific metrics**: Use precise numbers (43.6% not 40%)
+### CRITICAL: English Only + Human Voice
+**ALL content MUST be in English.** No exceptions.
+**The content MUST sound like a real person wrote it, not ChatGPT.** This is non-negotiable.
 
-### Avoid
-- Generic marketing language
-- Perfect round numbers
-- Repetitive technical terms
-- Empty superlatives
-- Buzzword soup
+### Writing Style Rules
+1. **Write like you're explaining to a friend**: Not a board meeting
+2. **Admit failures openly**: "I broke production twice before figuring this out"
+3. **Use imprecise language when natural**: "About half" not "48.7%"
+4. **Include personal frustrations**: "After a particularly annoying weekend debugging..."
+5. **Be slightly cynical**: Challenge hype without being bitter
 
-### Include
-- Specific anecdotes from real projects
-- Parenthetical remarks showing thought process
-- References to production vs demo reality
-- Lessons learned from failures
-- Concrete metrics and results
+### What Makes Content Sound AI-Generated (AVOID AT ALL COSTS)
+- Perfect percentages: 92.7%, 65.4%, 99.99%
+- Corporate buzzwords: "leverage", "synergies", "best-in-class"
+- Always positive tone: Real humans complain sometimes
+- Perfect structure: Real writing has tangents
+- Generic success stories: Real projects have embarrassing moments
+
+### What Makes Content Sound Human (DO THIS)
+- Admit mistakes: "The first version was garbage"
+- Approximate numbers: "Cut costs by about half"
+- Specific frustrations: "Spent three days on a typo"
+- Personal opinions: "I think most AI demos are BS"
+- Awkward truths: "It works 90% of the time, the other 10% is prayer"
 
 ### Content Examples
-✅ **Good**: "Reduced API latency by 43.6% after discovering (the hard way) that our caching strategy was actually making things worse"
 
-❌ **Bad**: "Optimized performance using industry best practices"
+✅ **GOOD (Human)**: 
+"After the third weekend fixing the same bug, I realized our entire approach was wrong. Threw out two months of work and started over. The new version isn't perfect but at least it doesn't crash when someone uploads a PDF sideways."
+
+❌ **BAD (AI-Generated)**: 
+"Achieved 87.3% performance improvement through strategic optimization of our data pipeline architecture, leveraging best practices in distributed systems."
+
+✅ **GOOD (Human)**:
+"The AWS bill was getting ridiculous - something like $30k a month. After some aggressive caching and telling the ML team to stop training models on prod, we got it down to around $12k. Still too high but the CFO stopped calling me."
+
+❌ **BAD (AI-Generated)**:
+"Reduced operational costs by 65% through intelligent resource optimization and strategic infrastructure improvements."
 
 ## Testing & Quality Assurance
 
@@ -533,8 +546,8 @@ trackEvent('project_view', {
 
 ### Performance Testing
 ```javascript
-// Use Playwright MCP with proper viewport (MacBook Pro resolution)
-1. mcp__playwright__browser_resize({ width: 1512, height: 982 }) // MacBook Pro 14" resolution
+// Use Playwright MCP with proper viewport (MacBook Pro Retina resolution)
+1. mcp__playwright__browser_resize({ width: 1512, height: 982 }) // MacBook Pro 14" Retina display
 2. mcp__playwright__browser_navigate({ url: "http://localhost:3000" })
 3. mcp__playwright__browser_console_messages() // Check for errors (note: may have extensive output)
 4. mcp__playwright__browser_network_requests() // Monitor API calls
@@ -542,11 +555,16 @@ trackEvent('project_view', {
 ```
 
 ### Browser Testing Standards
-- **Default Resolution**: 1512x982 (MacBook Pro 14" standard)
+- **IMPORTANT**: All screenshots must be taken at Retina display resolution to match how the user sees them
+- **Default Resolution**: 1512x982 (MacBook Pro 14" Retina display)
 - **Alternative Resolutions**: 
-  - 1440x900 (Common development resolution)
-  - 1728x1117 (MacBook Pro 16")
-- **Always resize browser** before testing to ensure consistent layout verification
+  - 1728x1117 (MacBook Pro 16" Retina display)
+  - 1440x900 (For compatibility testing only)
+- **Screenshot Requirements**:
+  - Always use Retina-quality captures (2x pixel density)
+  - Screenshots should appear exactly as viewed on MacBook Pro displays
+  - Full page screenshots for comprehensive review
+- **Always resize browser** to MacBook Pro resolutions before testing to ensure accurate visual representation
 
 ## Project Philosophy
 
@@ -678,6 +696,37 @@ bun start
 - [ ] Validate SEO metadata
 - [ ] Review security headers
 - [ ] Test error boundaries
+
+## Client Work Philosophy & Constraints
+
+### Async-Only Work Approach
+**CRITICAL**: This portfolio is designed for 100% asynchronous client work. No video calls, no real-time meetings.
+
+**Key Principles:**
+- **Documentation-driven development**: All communication through written documentation
+- **Async-first communication**: GitHub issues, email, project management tools
+- **No synchronous meetings**: Client work is conducted entirely through async channels
+- **Clear deliverables**: Detailed documentation replaces verbal explanations
+
+### NDA & Confidentiality Requirements
+**IMPORTANT**: Due to employment constraints and professional standards:
+- **NDA-first approach**: All client work requires mutual NDAs before discussing details
+- **Anonymized case studies**: Public portfolio shows metrics without client names
+- **IP protection**: Client intellectual property is never disclosed without written consent
+- **Conflict avoidance**: Clear boundaries between employment and freelance work
+
+### Target Client Profile
+- **Budget**: $10k-50k per project (minimum $10k)
+- **Communication**: Comfortable with async-only collaboration
+- **Technical maturity**: Understands the value of proper architecture
+- **Timeline**: Realistic expectations for complex implementations
+- **Documentation appreciation**: Values comprehensive technical documentation
+
+### Content Strategy
+- **AI-assisted writing**: Blog content created with AI for thought leadership
+- **Technical depth**: Focus on implementation details and production realities
+- **Anti-hype positioning**: Pragmatic approach challenging unrealistic AI expectations
+- **Anonymous metrics**: Real numbers from projects without revealing clients
 
 ## IMPORTANT: Claude's Role as Implementer
 
