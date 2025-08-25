@@ -14,8 +14,6 @@ import { HeaderSkeleton, HeroSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/components/theme-provider";
-import { AnalyticsProvider } from "@/lib/analytics";
-import { useHeatmapTracking, usePerformanceTracking } from "@/lib/analytics";
 
 const spaceGrotesk = Space_Grotesk({
 	subsets: ["latin"],
@@ -46,11 +44,6 @@ const outfit = Outfit({
 	preload: true,
 });
 
-function AnalyticsWrapper({ children }: { children: React.ReactNode }) {
-	useHeatmapTracking();
-	usePerformanceTracking();
-	return <>{children}</>;
-}
 
 export default function RootLayout({
 	children,
@@ -94,37 +87,22 @@ export default function RootLayout({
 				className="font-sans min-h-screen bg-background"
 				suppressHydrationWarning
 			>
-				<AnalyticsProvider
-					config={{
-						debug: process.env.NODE_ENV === "development",
-						trackForms: true,
-						trackBlog: true,
-						onEvent: (event) => {
-							if (process.env.NODE_ENV === "development") {
-								console.log("[Analytics Event]", event);
-							}
-						},
-					}}
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="dark"
+					enableSystem
+					disableTransitionOnChange
+					forcedTheme="dark"
 				>
-					<AnalyticsWrapper>
-						<ThemeProvider
-							attribute="class"
-							defaultTheme="dark"
-							enableSystem
-							disableTransitionOnChange
-							forcedTheme="dark"
-						>
-							<SmoothScroll />
-							{isLoading ? <HeaderSkeleton /> : <Navigation />}
-							<div className="min-h-screen">
-								<main className="pt-16 sm:pt-24">
-									{isLoading ? <HeroSkeleton /> : children}
-								</main>
-							</div>
-							<Footer />
-						</ThemeProvider>
-					</AnalyticsWrapper>
-				</AnalyticsProvider>
+					<SmoothScroll />
+					{isLoading ? <HeaderSkeleton /> : <Navigation />}
+					<div className="min-h-screen">
+						<main className="pt-16 sm:pt-24">
+							{isLoading ? <HeroSkeleton /> : children}
+						</main>
+					</div>
+					<Footer />
+				</ThemeProvider>
 			</body>
 		</html>
 	);

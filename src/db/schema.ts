@@ -7,7 +7,6 @@ import {
 	boolean,
 	integer,
 	varchar,
-	decimal,
 } from "drizzle-orm/pg-core";
 
 export const leads = pgTable("leads", {
@@ -20,16 +19,6 @@ export const leads = pgTable("leads", {
 	lastSeen: timestamp("last_seen").defaultNow(),
 	source: varchar("source", { length: 255 }),
 	status: varchar("status", { length: 50 }).default("new"),
-});
-
-export const events = pgTable("events", {
-	id: uuid("id").defaultRandom().primaryKey(),
-	leadId: uuid("lead_id").references(() => leads.id),
-	type: varchar("type", { length: 100 }).notNull(),
-	page: varchar("page", { length: 255 }),
-	data: jsonb("data"),
-	timestamp: timestamp("timestamp").defaultNow(),
-	sessionId: uuid("session_id"),
 });
 
 export const formSubmissions = pgTable("form_submissions", {
@@ -61,44 +50,5 @@ export const blogReads = pgTable("blog_reads", {
 	postSlug: varchar("post_slug", { length: 255 }).notNull(),
 	readTime: integer("read_time"), 
 	completionRate: integer("completion_rate"),
-	timestamp: timestamp("timestamp").defaultNow(),
-});
-
-// Tabla para tracking de interacciones (heatmap)
-export const interactions = pgTable("interactions", {
-	id: uuid("id").defaultRandom().primaryKey(),
-	leadId: uuid("lead_id").references(() => leads.id),
-	sessionId: uuid("session_id"),
-	type: varchar("type", { length: 50 }).notNull(), // move, click, scroll
-	x: integer("x"),
-	y: integer("y"),
-	viewportWidth: integer("viewport_width"),
-	viewportHeight: integer("viewport_height"),
-	elementSelector: text("element_selector"),
-	elementText: text("element_text"),
-	url: text("url"),
-	timestamp: timestamp("timestamp").defaultNow(),
-});
-
-// Tabla para métricas de rendimiento
-export const performanceMetrics = pgTable("performance_metrics", {
-	id: uuid("id").defaultRandom().primaryKey(),
-	sessionId: uuid("session_id"),
-	name: varchar("name", { length: 100 }).notNull(),
-	value: decimal("value", { precision: 10, scale: 2 }),
-	rating: varchar("rating", { length: 20 }), // good, needs-improvement, poor
-	entryType: varchar("entry_type", { length: 50 }),
-	url: text("url"),
-	timestamp: timestamp("timestamp").defaultNow(),
-});
-
-// Tabla para métricas de recursos
-export const resourceMetrics = pgTable("resource_metrics", {
-	id: uuid("id").defaultRandom().primaryKey(),
-	sessionId: uuid("session_id"),
-	type: varchar("type", { length: 50 }).notNull(), // script, style, image, etc.
-	url: text("url"),
-	duration: decimal("duration", { precision: 10, scale: 2 }),
-	size: integer("size"),
 	timestamp: timestamp("timestamp").defaultNow(),
 });
