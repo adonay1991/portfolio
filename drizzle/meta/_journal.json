@@ -29,6 +29,13 @@
       "when": 1736563740783,
       "tag": "0003_wet_robin_chapel",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1756130471466,
+      "tag": "0004_equal_firebird",
+      "breakpoints": true
     }
   ]
 }
