@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Block admin pages
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://petruarakiss.com/sitemap.xml
