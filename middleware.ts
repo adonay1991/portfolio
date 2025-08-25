@@ -1,45 +1,84 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
+// Email autorizado - solo tú puedes hacer login
+const AUTHORIZED_EMAIL = "hello@petruarakiss.com";
 
-  // Security headers
-  response.headers.set('X-DNS-Prefetch-Control', 'on');
-  response.headers.set('X-XSS-Protection', '1; mode=block');
-  response.headers.set('X-Frame-Options', 'SAMEORIGIN');
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'origin-when-cross-origin');
-  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  
-  // Content Security Policy
-  const cspHeader = `
-    default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' *.vercel-insights.com *.google-analytics.com;
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https:;
-    font-src 'self' data:;
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
-    frame-ancestors 'none';
-    upgrade-insecure-requests;
-  `.replace(/\n/g, '');
-  
-  response.headers.set('Content-Security-Policy', cspHeader);
+export async function middleware(request: NextRequest) {
+	let supabaseResponse = NextResponse.next({
+		request,
+	});
 
-  return response;
+	const supabase = createServerClient(
+		process.env.NEXT_PUBLIC_SUPABASE_URL!,
+		process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+		{
+			cookies: {
+				getAll() {
+					return request.cookies.getAll();
+				},
+				setAll(cookiesToSet) {
+					cookiesToSet.forEach(({ name, value }) =>
+						request.cookies.set(name, value)
+					);
+					supabaseResponse = NextResponse.next({
+						request,
+					});
+					cookiesToSet.forEach(({ name, value, options }) =>
+						supabaseResponse.cookies.set(name, value, options)
+					);
+				},
+			},
+		}
+	);
+
+	// Refrescar sesión si existe
+	const {
+		data: { user },
+	} = await supabase.auth.getUser();
+
+	// Rutas protegidas
+	const protectedPaths = ["/dashboard", "/admin"];
+	const isProtectedPath = protectedPaths.some((path) =>
+		request.nextUrl.pathname.startsWith(path)
+	);
+
+	// Si es ruta protegida y no hay usuario, redirigir a login
+	if (isProtectedPath && !user) {
+		const redirectUrl = request.nextUrl.clone();
+		redirectUrl.pathname = "/login";
+		redirectUrl.searchParams.set("redirectedFrom", request.nextUrl.pathname);
+		return NextResponse.redirect(redirectUrl);
+	}
+
+	// Verificar que el usuario autenticado sea el email autorizado
+	if (user && user.email !== AUTHORIZED_EMAIL) {
+		await supabase.auth.signOut();
+		const redirectUrl = request.nextUrl.clone();
+		redirectUrl.pathname = "/unauthorized";
+		return NextResponse.redirect(redirectUrl);
+	}
+
+	// Si está en login y ya está autenticado, redirigir a dashboard
+	if (request.nextUrl.pathname === "/login" && user) {
+		const redirectUrl = request.nextUrl.clone();
+		redirectUrl.pathname = "/dashboard";
+		return NextResponse.redirect(redirectUrl);
+	}
+
+	return supabaseResponse;
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    '/((?!api|_next/static|_next/image|favicon.ico).*)',
-  ],
+	matcher: [
+		/*
+		 * Match all request paths except:
+		 * - _next/static (static files)
+		 * - _next/image (image optimization files)
+		 * - favicon.ico (favicon file)
+		 * - public files (public folder)
+		 * - api routes
+		 */
+		"/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$|api).*)",
+	],
 };

@@ -4,7 +4,7 @@ import { leads, contactSubmissions, leadActivities } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 export async function POST(request: NextRequest) {
   try {
@@ -110,66 +110,72 @@ export async function POST(request: NextRequest) {
       utmCampaign,
     });
 
-    // Send notification email to you
-    await resend.emails.send({
-      from: "Contact Form <noreply@petruarakiss.com>",
-      to: process.env.NOTIFICATION_EMAIL || "contact@petruarakiss.com",
-      subject: `New Contact: ${name} ${company ? `from ${company}` : ""}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        ${company ? `<p><strong>Company:</strong> ${company}</p>` : ""}
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, "<br>")}</p>
-        <hr>
-        <p><small>
-          Status: ${existingLead.length > 0 ? "Returning Lead" : "New Lead"}<br>
-          IP: ${ipAddress}<br>
-          ${utmSource ? `Source: ${utmSource}<br>` : ""}
-          ${utmMedium ? `Medium: ${utmMedium}<br>` : ""}
-          ${utmCampaign ? `Campaign: ${utmCampaign}<br>` : ""}
-        </small></p>
-        <p><a href="${process.env.NEXT_PUBLIC_BASE_URL}/admin/leads/${leadId}">View in Dashboard</a></p>
-      `,
-    });
+    // Send notification email to you (if Resend is configured)
+    if (resend) {
+      await resend.emails.send({
+        from: "Contact Form <noreply@petruarakiss.com>",
+        to: process.env.NOTIFICATION_EMAIL || "contact@petruarakiss.com",
+        subject: `New Contact: ${name} ${company ? `from ${company}` : ""}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          ${company ? `<p><strong>Company:</strong> ${company}</p>` : ""}
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, "<br>")}</p>
+          <hr>
+          <p><small>
+            Status: ${existingLead.length > 0 ? "Returning Lead" : "New Lead"}<br>
+            IP: ${ipAddress}<br>
+            ${utmSource ? `Source: ${utmSource}<br>` : ""}
+            ${utmMedium ? `Medium: ${utmMedium}<br>` : ""}
+            ${utmCampaign ? `Campaign: ${utmCampaign}<br>` : ""}
+          </small></p>
+          <p><a href="${process.env.NEXT_PUBLIC_BASE_URL}/admin/leads/${leadId}">View in Dashboard</a></p>
+        `,
+      });
 
-    // Send confirmation email to the lead
-    await resend.emails.send({
-      from: "Petru Arakiss <hello@petruarakiss.com>",
-      to: email,
-      subject: "Thanks for reaching out",
-      html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #333;">Hi ${name},</h2>
-          <p style="color: #666; line-height: 1.6;">
-            Thanks for getting in touch. I've received your message and will review it carefully.
-          </p>
-          <p style="color: #666; line-height: 1.6;">
-            I typically respond within 24-48 hours. No automated responses, just real conversation when I get back to you.
-          </p>
-          <p style="color: #666; line-height: 1.6;">
-            In the meantime, feel free to check out some of my recent work and thoughts on the blog.
-          </p>
-          <p style="color: #666; line-height: 1.6;">
-            Best,<br>
-            Petru
-          </p>
-          <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-          <p style="color: #999; font-size: 12px;">
-            This email was sent because you submitted a contact form at petruarakiss.com
-          </p>
-        </div>
-      `,
-    });
+      // Send confirmation email to the lead
+      await resend.emails.send({
+        from: "Petru Arakiss <hello@petruarakiss.com>",
+        to: email,
+        subject: "Thanks for reaching out",
+        html: `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #333;">Hi ${name},</h2>
+            <p style="color: #666; line-height: 1.6;">
+              Thanks for getting in touch. I've received your message and will review it carefully.
+            </p>
+            <p style="color: #666; line-height: 1.6;">
+              I typically respond within 24-48 hours. No automated responses, just real conversation when I get back to you.
+            </p>
+            <p style="color: #666; line-height: 1.6;">
+              In the meantime, feel free to check out some of my recent work and thoughts on the blog.
+            </p>
+            <p style="color: #666; line-height: 1.6;">
+              Best,<br>
+              Petru
+            </p>
+            <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+            <p style="color: #999; font-size: 12px;">
+              This email was sent because you submitted a contact form at petruarakiss.com
+            </p>
+          </div>
+        `,
+      });
+    } else {
+      console.log("Resend not configured - skipping email notifications");
+    }
 
-    // Log email sent activity
-    await db.insert(leadActivities).values({
-      leadId,
-      type: "email_sent",
-      subject: "Confirmation email sent",
-      description: "Automatic confirmation email sent to lead",
-    });
+    // Log email sent activity (only if emails were sent)
+    if (resend) {
+      await db.insert(leadActivities).values({
+        leadId,
+        type: "email_sent",
+        subject: "Confirmation email sent",
+        description: "Automatic confirmation email sent to lead",
+      });
+    }
 
     return NextResponse.json({ 
       success: true,

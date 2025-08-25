@@ -5,8 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const body = await request.json();
     const { status, notes, nextFollowUpAt } = body;
@@ -20,7 +21,7 @@ export async function PATCH(
       
       // Log status change
       await db.insert(leadActivities).values({
-        leadId: params.id,
+        leadId: id,
         type: "status_changed",
         subject: `Status changed to ${status}`,
         description: `Lead status updated to ${status}`,
@@ -43,7 +44,7 @@ export async function PATCH(
     await db
       .update(leads)
       .set(updateData)
-      .where(eq(leads.id, params.id));
+      .where(eq(leads.id, id));
 
     return NextResponse.json({ success: true });
   } catch (error) {
@@ -57,10 +58,11 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
-    await db.delete(leads).where(eq(leads.id, params.id));
+    await db.delete(leads).where(eq(leads.id, id));
     
     return NextResponse.json({ success: true });
   } catch (error) {
