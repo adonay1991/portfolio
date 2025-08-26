@@ -4,7 +4,7 @@ import { useRef, useEffect, useState, lazy, Suspense } from "react";
 import dynamic from 'next/dynamic';
 // import TechnicalHero from "@/components/technical-hero"; // Old Three.js hero
 import MinimalistHero from "@/components/minimalist-hero";
-import TechnicalExpertise from "@/components/technical-expertise";
+import TechnicalExpertiseMinimalist from "@/components/technical-expertise-minimalist";
 import ScrollToTop from "@/components/scroll-to-top";
 import SectionTransitionSimple from "@/components/section-transition-simple";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
@@ -64,19 +64,19 @@ export default function Home() {
       <BrandsCarousel />
       
       {/* Always use the simple transition for better performance */}
-      <SectionTransitionSimple comment="// AI architecture patterns" height="h-24" />
-      <TechnicalExpertise />
+      <SectionTransitionSimple comment="// ai_journey.init()" height="h-16" />
+      <TechnicalExpertiseMinimalist />
       
       {/* Terminal philosophy section - after expertise, before projects */}
-      <SectionTransitionSimple comment="// my AI philosophy" height="h-24" />
+      <SectionTransitionSimple comment="// philosophy.load()" height="h-16" />
       <TerminalSection />
       
       {/* Dynamically loaded projects section */}
-      <SectionTransitionSimple comment="// technical implementation" height="h-24" />
+      <SectionTransitionSimple comment="// projects.showcase()" height="h-16" />
       <TechnicalProjects />
       
       {/* Simple transition for better performance */}
-      <SectionTransitionSimple comment="// knowledge sharing" height="h-24" />
+      <SectionTransitionSimple comment="// blog.latest()" height="h-16" />
       
       {/* Dynamically loaded blog section - remains at the end */}
       <TechnicalBlog />

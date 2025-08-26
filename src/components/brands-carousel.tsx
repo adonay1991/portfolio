@@ -30,10 +30,10 @@ const BrandLogo = memo(({ brand }: { brand: Brand }) => {
           src={brand.logo}
           alt={brand.name}
           loading="lazy"
-          className="h-10 w-auto max-w-[160px] opacity-50 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-105"
+          className="h-8 w-auto max-w-[140px] opacity-30 group-hover:opacity-60 transition-all duration-500 filter grayscale group-hover:grayscale-0"
         />
       ) : (
-        <brand.logo className="opacity-50 group-hover:opacity-100 transition-all duration-300 text-white transform group-hover:scale-105 h-10 w-auto max-w-[160px]" />
+        <brand.logo className="opacity-30 group-hover:opacity-60 transition-all duration-500 text-gray-400 group-hover:text-gray-300 h-8 w-auto max-w-[140px] filter grayscale group-hover:grayscale-0" />
       )}
     </div>
   );
@@ -111,30 +111,33 @@ export default function BrandsCarousel() {
         y,
         ...(scale ? { scale } : {}),
       }}
-      className="w-full py-8 overflow-hidden bg-[#0A0A0A] relative"
+      className="w-full py-12 overflow-hidden bg-gradient-to-b from-black to-gray-950/50 relative border-t border-gray-900/30"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
     >
       {/* Edge fades */}
-      <div className="absolute left-0 top-0 w-24 md:w-32 h-full bg-gradient-to-r from-[#0A0A0A] to-transparent z-10" />
-      <div className="absolute right-0 top-0 w-24 md:w-32 h-full bg-gradient-to-l from-[#0A0A0A] to-transparent z-10" />
+      <div className="absolute left-0 top-0 w-20 md:w-28 h-full bg-gradient-to-r from-black via-black/50 to-transparent z-10" />
+      <div className="absolute right-0 top-0 w-20 md:w-28 h-full bg-gradient-to-l from-black via-black/50 to-transparent z-10" />
 
       <div className="container relative">
-        <div className="text-center mb-6">
-          <p className="text-gray-500 text-[0.65rem] tracking-[0.2em] uppercase font-mono">
-            // Trusted by industry leaders
+        <div className="text-center mb-8">
+          <p className="text-gray-500 text-xs tracking-[0.2em] uppercase font-mono">
+            // Client projects via consulting firms
+          </p>
+          <p className="text-gray-600 text-xs mt-1 font-mono">
+            indirect collaborations through Accenture, Everis, Sopra Steria, Relevant Traffic
           </p>
         </div>
 
         <div className="flex gap-16 items-center justify-center">
           <motion.div
-            className="flex gap-12 md:gap-16 items-center"
+            className="flex gap-8 md:gap-12 items-center"
             animate={!isReducedMotion ? {
-              x: [0, isMobile ? -1000 : -1920],
+              x: [0, isMobile ? -800 : -1600],
             } : {}}
             transition={{
-              duration: isMobile ? 150 : 180, // Even slower for better performance
+              duration: isMobile ? 200 : 240, // Very slow for subtle effect
               repeat: Number.POSITIVE_INFINITY,
               ease: "linear",
             }}
@@ -143,11 +146,11 @@ export default function BrandsCarousel() {
             {visibleBrands.map((brand, index) => (
               <div
                 key={`${brand.name}-${index}`}
-                className="flex-shrink-0 group relative"
+                className="flex-shrink-0 group relative cursor-pointer"
               >
-                <div className="h-16 w-32 md:w-48 relative flex items-center justify-center">
-                  {/* Simple background instead of animated div for better performance */}
-                  <div className="absolute inset-0 bg-white/[0.02] rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                <div className="h-14 w-28 md:w-40 relative flex items-center justify-center">
+                  {/* Subtle glow effect on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500" />
                   <BrandLogo brand={brand} />
                 </div>
               </div>
@@ -158,11 +161,11 @@ export default function BrandsCarousel() {
             {visibleBrands.slice(0, isMobile ? 3 : 5).map((brand, index) => (
               <div
                 key={`${brand.name}-repeat-${index}`}
-                className="flex-shrink-0 group relative"
+                className="flex-shrink-0 group relative cursor-pointer"
               >
-                <div className="h-16 w-32 md:w-48 relative flex items-center justify-center">
-                  {/* Simple background instead of animated div for better performance */}
-                  <div className="absolute inset-0 bg-white/[0.02] rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                <div className="h-14 w-28 md:w-40 relative flex items-center justify-center">
+                  {/* Subtle glow effect on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500" />
                   <BrandLogo brand={brand} />
                 </div>
               </div>

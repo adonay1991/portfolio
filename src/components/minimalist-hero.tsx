@@ -155,22 +155,6 @@ export default function MinimalistHero() {
             </Link>
           </motion.div>
 
-          {/* Subtle scroll indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          >
-            <div className="flex flex-col items-center gap-2 text-gray-600">
-              <span className="text-xs uppercase tracking-widest">Scroll</span>
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                className="w-[1px] h-8 bg-gradient-to-b from-gray-600 to-transparent"
-              />
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
