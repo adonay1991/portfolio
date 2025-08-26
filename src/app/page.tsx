@@ -12,17 +12,17 @@ import { useConsoleArt } from "@/hooks/useConsoleArt";
 // Dynamically import heavy components to improve initial page load performance
 const BrandsCarousel = dynamic(() => import("@/components/brands-carousel"), {
   ssr: false,
-  loading: () => <div className="h-24 bg-[#0A0A0A]" />
+  loading: () => <div className="h-24 bg-black" />
 });
 
-const TechnicalProjects = dynamic(() => import("@/components/technical-projects"), {
+const TechnicalProjectsMinimalist = dynamic(() => import("@/components/technical-projects-minimalist"), {
   ssr: false,
-  loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
+  loading: () => <div className="min-h-[200px] bg-gray-950" />
 });
 
-const TechnicalBlog = dynamic(() => import("@/components/technical-blog"), {
+const TechnicalBlogMinimalist = dynamic(() => import("@/components/technical-blog-minimalist"), {
   ssr: false,
-  loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
+  loading: () => <div className="min-h-[200px] bg-gray-950" />
 });
 
 
@@ -65,13 +65,13 @@ export default function Home() {
       
       {/* Dynamically loaded projects section */}
       <SectionTransitionSimple comment="// projects.showcase()" height="h-16" />
-      <TechnicalProjects />
+      <TechnicalProjectsMinimalist />
       
       {/* Simple transition for better performance */}
       <SectionTransitionSimple comment="// blog.latest()" height="h-16" />
       
       {/* Dynamically loaded blog section - remains at the end */}
-      <TechnicalBlog />
+      <TechnicalBlogMinimalist />
       
       <ScrollToTop />
     </main>

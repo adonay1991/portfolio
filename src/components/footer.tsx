@@ -185,8 +185,8 @@ export default function Footer() {
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className="relative py-20 bg-[#0A0A0A]">
-			<div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-50" />
+		<footer className="relative py-20 bg-gray-950 border-t border-gray-900">
+			<div className="absolute inset-0 bg-gradient-to-t from-gray-950 to-gray-950/30 opacity-50" />
 			
 			{/* Links section */}
 			<div className="container relative">

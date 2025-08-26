@@ -30,10 +30,10 @@ const BrandLogo = memo(({ brand }: { brand: Brand }) => {
           src={brand.logo}
           alt={brand.name}
           loading="lazy"
-          className="h-8 w-auto max-w-[140px] opacity-30 group-hover:opacity-60 transition-all duration-500 filter grayscale group-hover:grayscale-0"
+          className="h-10 w-auto max-w-[160px] opacity-20 group-hover:opacity-35 transition-opacity duration-1000 filter grayscale"
         />
       ) : (
-        <brand.logo className="opacity-30 group-hover:opacity-60 transition-all duration-500 text-gray-400 group-hover:text-gray-300 h-8 w-auto max-w-[140px] filter grayscale group-hover:grayscale-0" />
+        <brand.logo className="opacity-20 group-hover:opacity-35 transition-opacity duration-1000 text-gray-600 group-hover:text-gray-500 h-10 w-auto max-w-[160px] filter grayscale" />
       )}
     </div>
   );
@@ -95,12 +95,12 @@ export default function BrandsCarousel() {
     offset: ["start end", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [20, 0, 0, -20]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.5, 1, 1, 0.5]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [10, 0, 0, -10]);
   
   // Only apply scale transform if not in reduced motion mode
   const scale = !isReducedMotion ? 
-    useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.97, 1, 1, 0.97]) :
+    useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.98, 1, 1, 0.98]) :
     undefined;
 
   return (
@@ -111,33 +111,36 @@ export default function BrandsCarousel() {
         y,
         ...(scale ? { scale } : {}),
       }}
-      className="w-full py-12 overflow-hidden bg-gradient-to-b from-black to-gray-950/50 relative border-t border-gray-900/30"
+      className="w-full py-12 overflow-hidden bg-gradient-to-b from-gray-950 via-gray-950 to-gray-950 relative"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 1.2 }}
     >
-      {/* Edge fades */}
-      <div className="absolute left-0 top-0 w-20 md:w-28 h-full bg-gradient-to-r from-black via-black/50 to-transparent z-10" />
-      <div className="absolute right-0 top-0 w-20 md:w-28 h-full bg-gradient-to-l from-black via-black/50 to-transparent z-10" />
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.02]" />
+      
+      {/* Edge fades - matching the gradient */}
+      <div className="absolute left-0 top-0 w-20 md:w-32 h-full bg-gradient-to-r from-gray-950 to-transparent z-10" />
+      <div className="absolute right-0 top-0 w-20 md:w-32 h-full bg-gradient-to-l from-gray-950 to-transparent z-10" />
 
       <div className="container relative">
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <p className="text-gray-500 text-xs tracking-[0.2em] uppercase font-mono">
-            // Client projects via consulting firms
+            // worked_with.indirect()
           </p>
-          <p className="text-gray-600 text-xs mt-1 font-mono">
-            indirect collaborations through Accenture, Everis, Sopra Steria, Relevant Traffic
+          <p className="text-gray-600 text-xs mt-2 font-mono">
+            via Accenture, Everis, Sopra Steria, Relevant Traffic
           </p>
         </div>
 
         <div className="flex gap-16 items-center justify-center">
           <motion.div
-            className="flex gap-8 md:gap-12 items-center"
+            className="flex gap-12 md:gap-16 items-center"
             animate={!isReducedMotion ? {
               x: [0, isMobile ? -800 : -1600],
             } : {}}
             transition={{
-              duration: isMobile ? 200 : 240, // Very slow for subtle effect
+              duration: isMobile ? 300 : 360, // Even slower for ultra subtle effect
               repeat: Number.POSITIVE_INFINITY,
               ease: "linear",
             }}
@@ -146,11 +149,9 @@ export default function BrandsCarousel() {
             {visibleBrands.map((brand, index) => (
               <div
                 key={`${brand.name}-${index}`}
-                className="flex-shrink-0 group relative cursor-pointer"
+                className="flex-shrink-0 group relative"
               >
                 <div className="h-14 w-28 md:w-40 relative flex items-center justify-center">
-                  {/* Subtle glow effect on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500" />
                   <BrandLogo brand={brand} />
                 </div>
               </div>
@@ -161,11 +162,9 @@ export default function BrandsCarousel() {
             {visibleBrands.slice(0, isMobile ? 3 : 5).map((brand, index) => (
               <div
                 key={`${brand.name}-repeat-${index}`}
-                className="flex-shrink-0 group relative cursor-pointer"
+                className="flex-shrink-0 group relative"
               >
                 <div className="h-14 w-28 md:w-40 relative flex items-center justify-center">
-                  {/* Subtle glow effect on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-accent/5 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-500" />
                   <BrandLogo brand={brand} />
                 </div>
               </div>
