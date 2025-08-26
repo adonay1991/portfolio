@@ -2,7 +2,8 @@
 
 import { useRef, useEffect, useState, lazy, Suspense } from "react";
 import dynamic from 'next/dynamic';
-import TechnicalHero from "@/components/technical-hero";
+// import TechnicalHero from "@/components/technical-hero"; // Old Three.js hero
+import MinimalistHero from "@/components/minimalist-hero";
 import TechnicalExpertise from "@/components/technical-expertise";
 import ScrollToTop from "@/components/scroll-to-top";
 import SectionTransitionSimple from "@/components/section-transition-simple";
@@ -57,7 +58,7 @@ export default function Home() {
 
   return (
     <main ref={containerRef} className="bg-[#0A0A0A]">
-      <TechnicalHero />
+      <MinimalistHero />
       
       {/* Load the BrandsCarousel component */}
       <BrandsCarousel />

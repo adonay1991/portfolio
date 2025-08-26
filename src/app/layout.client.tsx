@@ -7,7 +7,7 @@ import {
 	Outfit,
 } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/navigation";
+import SiteHeader from "@/components/site-header";
 import Footer from "@/components/footer";
 import SmoothScroll from "@/components/smooth-scroll";
 import { HeaderSkeleton, HeroSkeleton } from "@/components/ui/loading-skeleton";
@@ -95,9 +95,9 @@ export default function RootLayout({
 					forcedTheme="dark"
 				>
 					<SmoothScroll />
-					{isLoading ? <HeaderSkeleton /> : <Navigation />}
+					{isLoading ? <HeaderSkeleton /> : <SiteHeader />}
 					<div className="min-h-screen">
-						<main className="pt-16 sm:pt-24">
+						<main>
 							{isLoading ? <HeroSkeleton /> : children}
 						</main>
 					</div>
