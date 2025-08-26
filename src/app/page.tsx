@@ -25,10 +25,6 @@ const TechnicalBlog = dynamic(() => import("@/components/technical-blog"), {
   loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
 });
 
-const TerminalSection = dynamic(() => import("@/components/terminal-section"), {
-  ssr: false,
-  loading: () => <div className="min-h-[200px] bg-[#0A0A0A]" />
-});
 
 // Load section transitions based on device capabilities
 function useOptimizedSections() {
@@ -57,7 +53,7 @@ export default function Home() {
   useConsoleArt("home");
 
   return (
-    <main ref={containerRef} className="bg-[#0A0A0A]">
+    <main ref={containerRef} className="bg-black">
       <MinimalistHero />
       
       {/* Load the BrandsCarousel component */}
@@ -66,10 +62,6 @@ export default function Home() {
       {/* Always use the simple transition for better performance */}
       <SectionTransitionSimple comment="// ai_journey.init()" height="h-16" />
       <TechnicalExpertiseMinimalist />
-      
-      {/* Terminal philosophy section - after expertise, before projects */}
-      <SectionTransitionSimple comment="// philosophy.load()" height="h-16" />
-      <TerminalSection />
       
       {/* Dynamically loaded projects section */}
       <SectionTransitionSimple comment="// projects.showcase()" height="h-16" />
