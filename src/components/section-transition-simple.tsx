@@ -27,9 +27,9 @@ export default function SectionTransitionSimple({
   }, []);
   
   return (
-    <div className={`relative ${height} w-full overflow-hidden bg-gradient-to-b from-black to-gray-950`}>
+    <div className={`relative ${height} w-full overflow-hidden bg-gradient-to-b from-gray-950 to-gray-950`}>
       {/* Subtle gradient background - static, no animation */}
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-950/20 via-transparent to-gray-950/20"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-gray-950/10 via-transparent to-gray-950/10"></div>
       
       {/* Clean line separator */}
       <div className="absolute inset-0 flex items-center justify-center opacity-20">

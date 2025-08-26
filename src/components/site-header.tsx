@@ -30,9 +30,9 @@ export default function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`absolute top-0 w-full z-50 transition-colors duration-300 ${
           isScrolled
-            ? "bg-gray-950/95 backdrop-blur-lg border-b border-gray-800/30"
+            ? "bg-gray-950/95 backdrop-blur-lg"
             : "bg-transparent"
         }`}
       >
@@ -66,7 +66,7 @@ export default function SiteHeader() {
                   {item.name}
                   {pathname === item.href && (
                     <motion.span
-                      className="absolute -bottom-1 left-0 right-0 h-[2px] bg-accent"
+                      className="absolute -bottom-1 left-0 right-0 h-[1px] bg-accent"
                       layoutId="navbar-indicator"
                       transition={{
                         type: "spring",
@@ -159,7 +159,7 @@ export default function SiteHeader() {
               className="fixed top-0 right-0 h-full w-full max-w-sm bg-gray-950/95 backdrop-blur-lg z-50 md:hidden"
             >
               {/* Mobile Menu Header */}
-              <div className="flex items-center justify-between p-6 border-b border-gray-800">
+              <div className="flex items-center justify-between p-6">
                 <Link
                   href="/"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -215,7 +215,7 @@ export default function SiteHeader() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
-                  className="mt-8 pt-8 border-t border-gray-800"
+                  className="mt-8 pt-8"
                 >
                   <Link
                     href="/contact"
@@ -242,7 +242,7 @@ export default function SiteHeader() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 }}
-                  className="mt-8 pt-8 border-t border-gray-800"
+                  className="mt-8 pt-8"
                 >
                   <p className="text-xs text-gray-500 text-center">
                     Building production AI systems since 2006
