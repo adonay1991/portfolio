@@ -1,0 +1,417 @@
+{
+  "personal_information": {
+    "full_name": "Petru Arakiss",
+    "email": "contact@petruarakiss.com",
+    "location": "Not specified (likely Europe based on client references)",
+    "social_profiles": {
+      "linkedin": "https://linkedin.com/in/petruarakiss",
+      "github": "https://github.com/petruarakiss",
+      "twitter": "https://twitter.com/petruarakiss",
+      "website": "https://petruarakiss.com"
+    },
+    "professional_title": "AI Architect & Technical Implementation Expert",
+    "alternative_titles": [
+      "AI Architect & Implementation Specialist",
+      "Senior Software Engineer",
+      "AI Systems Architect"
+    ]
+  },
+  
+  "professional_summary": {
+    "years_of_experience": 18,
+    "ai_journey_start": 2015,
+    "core_description": "AI Architect with 18+ years in software engineering, specializing in production-ready AI systems that actually work in real-world conditions. Started with TensorFlow in 2015, evolved through ML, NLP, and now focuses on LLM architectures, RAG systems, and multi-agent implementations.",
+    "unique_value_proposition": "Bridges the gap between AI hype and production reality, building systems that survive contact with messy data, unpredictable users, and corporate constraints.",
+    "work_philosophy": "Technical excellence isn't about using the latest technology, but about building solid architectures that solve real problems with robust engineering fundamentals."
+  },
+  
+  "technical_evolution": {
+    "2006_2015": {
+      "phase": "Traditional Software Engineering",
+      "focus": "Full-stack web development, distributed systems, microservices",
+      "key_learning": "Started when jQuery was hot and responsive design didn't exist"
+    },
+    "2015_2018": {
+      "phase": "Early AI/ML Adoption",
+      "focus": "TensorFlow, classical ML models, specific business use cases",
+      "key_learning": "First ML projects were failures but got me hooked"
+    },
+    "2018_2020": {
+      "phase": "NLP and Advanced ML",
+      "focus": "NLP systems, recommendation engines, transformer architectures",
+      "key_learning": "Spent considerable time understanding transformer architecture"
+    },
+    "2020_present": {
+      "phase": "LLM and Enterprise AI",
+      "focus": "LLM integration, RAG architectures, multi-agent systems",
+      "key_learning": "Real challenge is making these systems work reliably in corporate environments"
+    }
+  },
+  
+  "areas_of_expertise": {
+    "multi_agent_systems_rag": {
+      "title": "Multi-Agent Systems & RAG",
+      "description": "Building systems where autonomous agents collaborate through RAG architectures",
+      "capabilities": [
+        "Agent orchestration that doesn't break in production",
+        "RAG-enhanced decision making to prevent hallucinations",
+        "Secure, resilient agent communication protocols",
+        "Knowledge integration pipelines for enterprise data",
+        "Real-time reasoning systems with low latency"
+      ],
+      "real_world_approach": "Learned through painful failures how to design scalable architectures for reliable agent coordination",
+      "production_metrics": {
+        "efficiency_improvement": "60% faster processing",
+        "accuracy": "95% in production",
+        "daily_events_processed": "10K+"
+      }
+    },
+    
+    "large_language_models": {
+      "title": "Large Language Models (LLMs)",
+      "description": "Production-grade LLM implementations that balance performance, cost, and reliability",
+      "capabilities": [
+        "Hybrid cloud/on-premise deployment strategies",
+        "Systematic prompt engineering for consistent outputs",
+        "Domain-specific fine-tuning when worth the effort",
+        "Cost optimization through caching and resource management",
+        "Enterprise security compliance and data protection"
+      ],
+      "real_world_approach": "Focus on practical optimizations that balance performance with budget constraints",
+      "production_metrics": {
+        "uptime": "99.9%",
+        "cost_reduction": "40% average",
+        "response_latency": "<1s average"
+      }
+    },
+    
+    "enterprise_ai_integration": {
+      "title": "Enterprise AI Integration",
+      "description": "Connecting AI to existing enterprise systems despite legacy constraints",
+      "capabilities": [
+        "Legacy system integration without breaking everything",
+        "Distributed architectures that survive real-world failures",
+        "Real-time processing that maintains performance under load",
+        "Security implementations that pass audits",
+        "Scaling strategies that don't require prayer"
+      ],
+      "real_world_approach": "Navigating messy reality of legacy systems, security constraints, and organizational challenges",
+      "production_metrics": {
+        "legacy_compatibility": "100%",
+        "security_incidents": "0 in production",
+        "system_reliability": "99.9%"
+      }
+    },
+    
+    "mlops_infrastructure": {
+      "title": "MLOps & Infrastructure",
+      "description": "Production AI infrastructure with focus on reliability and operational excellence",
+      "capabilities": [
+        "CI/CD pipelines that actually work without drama",
+        "Monitoring systems providing actionable insights",
+        "Resource optimization preventing cost overruns",
+        "Scaling architectures handling unpredictable spikes",
+        "Incident response systems for quick resolution"
+      ],
+      "real_world_approach": "Built through painful experience of systems collapsing during unexpected usage spikes",
+      "production_metrics": {
+        "deployment_speed": "70% faster",
+        "resource_efficiency": "+45%",
+        "system_uptime": "99.99%"
+      }
+    }
+  },
+  
+  "project_portfolio": {
+    "highlighted_projects": [
+      {
+        "id": "industrial-3d-reconstruction",
+        "title": "Industrial 3D Reconstruction & Analysis Platform",
+        "client_type": "Manufacturing Technology Leader",
+        "duration": "6 months (ongoing)",
+        "year": "2025",
+        "challenge": "Accurate 3D reconstruction and defect detection for complex industrial components where traditional approaches failed",
+        "solution_approach": [
+          "Neural surface reconstruction optimized for industrial applications",
+          "Point-cloud classification handling partial occlusions",
+          "Adaptive analysis for detecting small defects",
+          "Real factory condition simulation testing"
+        ],
+        "key_learning": "Made the 'impossible' possible through neural reconstruction",
+        "technologies": ["PyTorch", "CUDA", "Neural Kernels", "FastAPI", "Point Cloud ML"]
+      },
+      
+      {
+        "id": "financial-document-analysis",
+        "title": "Financial Document Analysis Platform",
+        "client_type": "Major European Financial Institution",
+        "duration": "4 months (plus many weekend emergencies)",
+        "year": "2024",
+        "challenge": "Processing thousands of compliance documents daily with existing system capturing only 30% of relevant data",
+        "solution_approach": [
+          "Two-tier LLM architecture with specialized models",
+          "Domain-specific RAG system with financial chunking",
+          "Async processing handling 150+ concurrent requests",
+          "Sophisticated caching reducing API costs by 42%"
+        ],
+        "impact": {
+          "cost_reduction": "65% in processing costs",
+          "accuracy": "95% data extraction",
+          "speed_improvement": "50x faster extraction"
+        },
+        "key_learning": "Saved a bank millions through intelligent automation",
+        "technologies": ["LangChain", "Azure OpenAI", "Weaviate", "FastAPI", "Prometheus"]
+      },
+      
+      {
+        "id": "cad-cae-optimization",
+        "title": "CAD/CAE AI Optimization System",
+        "client_type": "German Engineering Software Firm",
+        "duration": "6 months (with 2-month crisis period)",
+        "year": "2023",
+        "challenge": "Previous consultancies delivered impressive demos that completely failed in real-world testing",
+        "solution_approach": [
+          "ML models understanding physical constraints (after first models violated basic physics)",
+          "Parallel processing for complex 3D models without melting CPUs",
+          "Testing framework catching 94% of hallucinations",
+          "Real-time optimization with proper latency management"
+        ],
+        "key_learning": "AI-enhanced engineering that actually works requires understanding domain constraints",
+        "technologies": ["PyTorch", "ONNX Runtime", "CUDA", "C++", "Julia"]
+      },
+      
+      {
+        "id": "security-monitoring",
+        "title": "Security Event Monitoring System",
+        "client_type": "Major European Telecom",
+        "duration": "3 months (after security incident)",
+        "year": "2023",
+        "challenge": "Security breach undetected for 72 hours, monitoring 1200+ systems",
+        "solution_approach": [
+          "Multi-agent architecture with specialized monitoring agents",
+          "Adaptive behavior learning reducing false positives by 87%",
+          "Resilient communication handling peak loads",
+          "Novel attack simulation framework"
+        ],
+        "impact": {
+          "threat_detection_speed": "61.7% improvement",
+          "false_positive_reduction": "84.9%",
+          "system_uptime": "99.92%",
+          "attack_detection_rate": "94.3%"
+        },
+        "key_learning": "AI agents that don't miss critical security events",
+        "technologies": ["Rust Agents", "gRPC", "ClickHouse", "TimescaleDB", "Kubernetes"]
+      }
+    ],
+    
+    "project_themes": {
+      "common_challenges": [
+        "Previous solutions that worked in demos but failed in production",
+        "Systems that couldn't handle real-world data volumes or messiness",
+        "Implementations lacking proper monitoring and error handling",
+        "Over-engineered solutions ignoring practical constraints"
+      ],
+      "solution_patterns": [
+        "Iterative development with continuous real-world validation",
+        "Architecture-driven approach with comprehensive documentation",
+        "User-centered design with actual end-user testing",
+        "Pragmatic technology choices over trendy solutions"
+      ]
+    }
+  },
+  
+  "client_experience": {
+    "notable_organizations": [
+      "Google",
+      "BBVA",
+      "Santander", 
+      "Bankinter",
+      "Sanitas",
+      "Decathlon",
+      "Telepizza",
+      "Sanytol"
+    ],
+    "sectors": [
+      "Financial Services",
+      "Technology",
+      "Healthcare",
+      "Retail",
+      "Manufacturing",
+      "Telecommunications",
+      "Engineering Software"
+    ],
+    "engagement_model": {
+      "project_range": "$10k-50k per project",
+      "minimum_engagement": "$10k",
+      "work_style": "100% asynchronous (no video calls, no meetings)",
+      "documentation_approach": "Comprehensive technical documentation replacing verbal explanations",
+      "nda_requirements": "All work requires mutual NDAs before discussing details"
+    }
+  },
+  
+  "technical_philosophy": {
+    "core_beliefs": [
+      "Production-ready over demos",
+      "Metrics over claims",
+      "Real devices first",
+      "Self-built where valuable",
+      "Pragmatic choices over hype"
+    ],
+    
+    "approach_to_problems": {
+      "diagnosis": "First understand why previous approaches failed",
+      "design": "Architecture anticipating failure at every level",
+      "implementation": "Build with comprehensive monitoring from day one",
+      "documentation": "Detailed docs aren't overhead—they're essential",
+      "maintenance": "Systems must be maintainable when I'm gone"
+    },
+    
+    "lessons_learned": {
+      "from_failures": [
+        "First ML projects were failures but taught valuable lessons",
+        "Systems producing incorrect outputs with financial implications shaped robust approach",
+        "Production incidents taught importance of monitoring and fallbacks",
+        "Broken deployments led to robust CI/CD practices"
+      ],
+      "key_insights": [
+        "Gap between conference presentations and production reality",
+        "Most AI demos fail when faced with real-world conditions",
+        "Security and reliability aren't optional—they're foundational",
+        "Tribal knowledge is the enemy of maintainability"
+      ]
+    }
+  },
+  
+  "communication_style": {
+    "writing_approach": {
+      "tone": "Direct, pragmatic, slightly cynical about AI hype",
+      "transparency": "Openly discusses failures and lessons learned",
+      "technical_depth": "Provides specific technical details, not vague promises",
+      "humor": "Self-deprecating about past mistakes and industry absurdities"
+    },
+    
+    "content_examples": {
+      "good_human_style": [
+        "After the third weekend fixing the same bug, I realized our entire approach was wrong",
+        "The AWS bill was getting ridiculous - something like $30k a month",
+        "The first version was garbage",
+        "Spent three days on a typo"
+      ],
+      "avoids": [
+        "Corporate buzzwords like 'leverage' or 'synergies'",
+        "Perfect percentages like 92.7%",
+        "Always positive tone",
+        "Generic success stories without failure mentions"
+      ]
+    }
+  },
+  
+  "current_focus": {
+    "technical_interests": [
+      "Agentic architectures where RAG meets multi-agent reasoning",
+      "Production optimization of LLM systems",
+      "Security patterns for enterprise AI",
+      "Cost-efficient scaling strategies"
+    ],
+    
+    "industry_perspective": {
+      "skeptical_of": [
+        "AI hype and unrealistic promises",
+        "Demos that don't translate to production",
+        "One-size-fits-all AI solutions",
+        "Claims without specific metrics"
+      ],
+      "advocates_for": [
+        "Pragmatic implementation over theoretical perfection",
+        "Comprehensive monitoring and observability",
+        "Documentation as first-class deliverable",
+        "Building systems that survive real-world chaos"
+      ]
+    }
+  },
+  
+  "deliverables_approach": {
+    "documentation_philosophy": "Not just another deliverable, but a tool for teams to understand and maintain systems",
+    "typical_deliverables": [
+      "Comprehensive architecture diagrams",
+      "Implementation patterns documentation",
+      "Technical benchmarks and metrics",
+      "Deployment and monitoring guides",
+      "Failure mode analysis"
+    ],
+    "success_metrics": {
+      "focus": "Technical KPIs that matter to engineering teams",
+      "examples": [
+        "Response latency under load",
+        "Error rates in production",
+        "Cost per transaction",
+        "Mean time to recovery",
+        "False positive rates"
+      ]
+    }
+  },
+  
+  "personality_traits": {
+    "professional": [
+      "Pragmatic problem solver",
+      "Healthy skepticism about trends",
+      "Detail-oriented with documentation",
+      "Transparent about limitations",
+      "Focus on long-term maintainability"
+    ],
+    "working_style": [
+      "Async-first communication",
+      "Documentation-driven development",
+      "Iterative with continuous validation",
+      "User-focused despite technical depth",
+      "Proactive about potential issues"
+    ],
+    "values": [
+      "Honesty about what's achievable",
+      "Learning from failures",
+      "Building for production, not demos",
+      "Respecting complexity of real-world systems",
+      "Empowering teams through knowledge transfer"
+    ]
+  },
+  
+  "blog_topics": {
+    "themes": [
+      "Thinking slowly in a fast-paced world",
+      "Learning from implementation failures",
+      "Gap between theory and practice in tech",
+      "Pragmatic approaches to AI implementation",
+      "Real-world production challenges"
+    ],
+    "writing_style": "Technical deep dives with honest reflections on failures and practical lessons learned"
+  },
+  
+  "unique_differentiators": {
+    "technical": [
+      "18 years of software engineering providing deep foundation",
+      "Evolution from traditional ML to modern LLMs gives perspective",
+      "Focus on production systems over proof-of-concepts",
+      "Experience with actual failures informing robust designs"
+    ],
+    "approach": [
+      "Occupies gap between executive presentations and working systems",
+      "Combines innovation with pragmatism",
+      "Documents for actual understanding, not compliance",
+      "Builds systems anticipating failure at every level"
+    ],
+    "mindset": [
+      "Healthy skepticism about AI hype",
+      "Focus on solving real problems",
+      "Transparency about limitations and trade-offs",
+      "Commitment to systems that work when pressure is on"
+    ]
+  },
+  
+  "memorable_quotes": {
+    "on_ai_reality": "There's a vast gap between presentations that make executives nod enthusiastically and systems that actually work when the conference room lights go off. I occupy that gap.",
+    "on_approach": "My approach combines innovation with pragmatism: each system I design seeks to balance cutting-edge capabilities with robust engineering fundamentals.",
+    "on_documentation": "The detailed documentation I provide isn't just another deliverable, but a tool for teams to truly understand architectural decisions and maintain the system when I'm no longer there (because tribal knowledge is the enemy of maintainability).",
+    "on_production": "I've witnessed too many beautiful demos fail when faced with real-world data and usage patterns.",
+    "on_learning": "After 18 years in software engineering, I've developed a healthy skepticism about AI hype."
+  }
+}
