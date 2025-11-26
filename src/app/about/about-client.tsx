@@ -13,19 +13,20 @@ export function AboutClient() {
 	// Timeline data - created from the content but organized chronologically
 	const timelineItems = [
 		{
-			year: "1997",
-			title: "The Real Beginning: Geocities Era",
-			description: "My first exposure to web development was creating raw HTML sites hosted on Geocities. Learning CSS back when styling was a brand new concept on the web.",
+			year: "2013-2016",
+			title: "University Education",
+			description: "Licenciatura in International Business at Universidad 'Alejandro de Humboldt'. Building a foundation in business processes and international trade.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.083 0 01.665-6.479L12 14z" />
 				</svg>
 			)
 		},
 		{
-			year: "2006-2012",
-			title: "Freelance Full-Stack Developer",
-			description: "Navigated the pre-Node.js era with PHP backends (Symfony 1.x, CakePHP) and early JavaScript libraries (jQuery, MooTools, Script.aculo.us). Built numerous WordPress, Joomla, and e-commerce sites with Prestashop and Magento. Used 960.gs grid system before responsive design was a thing.",
+			year: "2019-2021",
+			title: "Freelance Software Engineer",
+			description: "Developed customized web solutions for various clients using React, Vue, and Node.js. Managed the full software development lifecycle from planning to deployment.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -33,9 +34,9 @@ export function AboutClient() {
 			)
 		},
 		{
-			year: "2012-2015",
-			title: "Enterprise Software Architecture",
-			description: "Transitioned to building larger distributed systems and microservices. Worked with Java Spring, ASP.NET, and early versions of Node.js across banking and telecommunications sectors.",
+			year: "2020-2021",
+			title: "Full-Stack Bootcamp",
+			description: "Completed NEOLAND Full-Stack Bootcamp (MEAN Stack), deepening technical skills in modern web development.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -43,69 +44,29 @@ export function AboutClient() {
 			)
 		},
 		{
-			year: "2015",
-			title: "AI Journey Begins: The TensorFlow Struggle",
-			description: "First encounter with TensorFlow when documentation was sparse and examples rarely worked. My first ML project was an image classifier so bad it confused cats with toasters—but I was completely hooked despite the frustration.",
+			year: "2021-2024",
+			title: "Frontend Developer at Atlax 360",
+			description: "Developed and maintained highly optimized frontend components in React, Next.js, and Vue. Implemented complex UI/UX solutions and utilized Agile methodologies.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
 				</svg>
 			)
 		},
 		{
-			year: "2018",
-			title: "NLP & Transformers Revolution",
-			description: "When BERT appeared, I spent three weeks locked at home trying to understand transformers. Gradually moved from simple sentiment analysis to building NLP systems that actually solved real business problems and didn't just look good in demos.",
+			year: "2024-Present",
+			title: "Lead Frontend Developer at Atlax 360",
+			description: "Leading the Frontend Platform team, designing scalable architectures, and mentoring developers. Ensuring high-quality project delivery and adopting new technologies.",
 			icon: (
 				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-				</svg>
-			)
-		},
-		{
-			year: "2020",
-			title: "Enterprise AI Integration Challenges",
-			description: "Learned the hard way how to integrate AI into enterprise environments with legacy systems and strict security constraints. My first production AI failure (a system that started hallucinating financial data during a demo) taught me more than any success ever could.",
-			icon: (
-				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-				</svg>
-			)
-		},
-		{
-			year: "2022",
-			title: "LLM & RAG System Implementation",
-			description: "Built large-scale retrieval systems after several iterations. Key improvements in caching and chunking strategies significantly reduced query response times.",
-			icon: (
-				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-				</svg>
-			)
-		},
-		{
-			year: "2023",
-			title: "Multi-Agent Architecture Expertise",
-			description: "Implemented autonomous agent systems reducing contract processing time by 62% at an insurance company. Rebuilt a security monitoring system over a weekend after the original system missed critical alerts, now handling 12,400+ events daily.",
-			icon: (
-				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-				</svg>
-			)
-		},
-		{
-			year: "Present",
-			title: "AI Systems That Actually Work",
-			description: "Building systems that combine RAG with multi-agent reasoning, focused on architectures that survive contact with reality. After years of mistakes, I've finally figured out what separates demos from production-ready AI: obsessive monitoring, reliable fallbacks, and documentation that actually helps at 3AM.",
-			icon: (
-				<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
 				</svg>
 			)
 		}
 	];
 
 	return (
-		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">
+		<main className="min-h-screen relative overflow-hidden bg-transparent">
 			{/* Dynamic Background */}
 			<DynamicBackground className="opacity-30" />
 
@@ -164,10 +125,13 @@ export function AboutClient() {
 							
 							<div className="relative">
 								<p className="text-xl text-gray-300 mb-6 leading-relaxed">
-									I'm Petru, and I've been coding for 18 years. My journey began with basic HTML on Geocities in 1997, evolved through the jQuery era of the 2000s, and eventually led me to AI in 2015. Through both spectacular successes and humbling failures, I've learned what it takes to build systems that actually work in production environments.
+									Hi! I'm Adonay Rodríguez, a Lead Frontend Developer & Engineering Manager with a strong passion for crafting cutting-edge web platforms. My expertise spans React, Next.js, and Vue, where I focus on building scalable, high-performance, and visually stunning user experiences.
+								</p>
+								<p className="text-xl text-gray-300 mb-6 leading-relaxed">
+									With years of hands-on coding and leadership, I bridge the gap between design and engineering, ensuring every project not only meets technical requirements but also pushes the boundaries of innovation. I thrive on problem-solving, creating efficient solutions, and leading frontend teams to success.
 								</p>
 								<p className="text-xl text-gray-300 leading-relaxed">
-									What sets me apart isn't theoretical knowledge, but practical experience from rebuilding systems under pressure, optimizing costs, and finding solutions when demos fail in production. Every mistake has been a valuable lesson in building reliable systems.
+									Whether it’s architecting robust frontend systems or mentoring mid/junior developers, I’m dedicated to staying at the forefront of frontend technologies, always ready to adopt new methodologies to deliver top-tier results.
 								</p>
 							</div>
 						</motion.div>
@@ -201,7 +165,7 @@ export function AboutClient() {
 
 										{/* Content card - increased margin */}
 										<div className={`glass rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 p-6 
-                                       		${index % 2 === 0 ? 'md:mr-[10%] ml-[80px] md:ml-0' : 'md:ml-[10%] ml-[80px] md:ml-0'} 
+                                       		${index % 2 === 0 ? 'md:mr-auto ml-[80px] md:ml-0' : 'md:ml-auto ml-[80px] md:ml-0'} 
                                        		w-full md:w-[42%] relative group mt-8 md:mt-0`}>
 											<div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
 											
