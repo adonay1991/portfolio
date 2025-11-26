@@ -1,39 +1,39 @@
 {
-  "title": "Enterprise AI Implementation",
-  "introduction": "After 18 years in software engineering, I've developed a healthy skepticism about AI hype. My journey began with classical ML in 2015, wrestling with TensorFlow when documentation was sparse and examples rarely worked. I've survived each wave of AI evolution—from the early days of basic classification models to the current LLM revolution. What I've learned is that successful AI implementation isn't about chasing the latest paper or model; it's about building systems that solve real problems with the right technology for the job. Working with organizations from Google to BBVA has taught me that what matters most isn't technical novelty, but creating secure, scalable systems that keep working long after the consultants have left.",
+  "title": "Frontend Architecture & Leadership",
+  "introduction": "With over 6 years of experience in software development, I've specialized in building scalable frontend architectures and leading high-performance teams. My journey has taken me from freelance development to leading the Frontend Platform team at Atlax 360. I believe in the power of clean code, component-driven design, and fostering a collaborative engineering culture.",
   "areas": [
     {
-      "title": "LLM Systems That Don't Break the Bank",
+      "title": "Scalable Frontend Architecture",
       "items": [
-        "Custom LLM implementation with prompt engineering that actually works on real-world inputs, not just carefully curated examples",
-        "Practical RAG architectures with proper chunking strategies and vector search optimizations that maintain performance at scale",
-        "Cost control measures that prevent unexpected API bills while maintaining system responsiveness (learned after a few painful incidents)"
+        "Designing component systems that are reusable, testable, and maintainable across large applications",
+        "Implementing state management strategies that handle complex data flows without compromising performance",
+        "Optimizing build processes and CI/CD pipelines for efficient delivery"
       ]
     },
     {
-      "title": "AI Infrastructure That Doesn't Collapse",
+      "title": "Engineering Leadership",
       "items": [
-        "Production MLOps setups with actual observability, not just dashboards nobody looks at until something breaks",
-        "Scalable data processing pipelines designed for the messy reality of enterprise data, not the clean datasets of academic papers",
-        "Robust deployment strategies that maintain security and reliability during updates"
+        "Mentoring developers and fostering their professional growth through code reviews and knowledge sharing",
+        "Balancing technical debt with new feature development to ensure long-term project health",
+        "Collaborating with product and design teams to align technical solutions with business goals"
       ]
     },
     {
-      "title": "Agent Systems That Do Real Work",
+      "title": "Performance Optimization",
       "items": [
-        "Multi-agent architectures that handle workflow automation with proper error handling and recovery mechanisms",
-        "Decision-making systems that combine LLM capabilities with business rules enforcement and guardrails",
-        "Orchestration frameworks that coordinate complex processes without mysterious failures or hung states"
+        "Analyzing and improving Core Web Vitals to ensure a superior user experience",
+        "Implementing virtualization, lazy loading, and other techniques to handle large datasets",
+        "Reducing bundle sizes and optimizing asset delivery for fast load times"
       ]
     },
     {
-      "title": "Custom Solutions That Solve Specific Problems",
+      "title": "Modern Tech Stack",
       "items": [
-        "Tailored AI models that focus on your specific use case rather than trying to be everything to everyone",
-        "Integration approaches that work with your existing systems instead of requiring everything to be rebuilt from scratch",
-        "Performance optimization for your specific constraints, whether that's speed, accuracy, or infrastructure limitations"
+        "Leveraging the latest features of React, Next.js, and Vue to build cutting-edge applications",
+        "Utilizing TypeScript for type safety and improved developer experience",
+        "Adopting modern CSS solutions like Tailwind to streamline styling workflows"
       ]
     }
   ],
-  "conclusion": "What sets my approach apart isn't just technical knowledge, but a pragmatic focus on what actually works in production. I've witnessed too many beautiful demos fail when faced with real-world data and usage patterns. My expertise centers on building architectures where agents process workflows, analyze events, and make decisions without mysterious failures or performance degradation. Every system I design prioritizes monitoring, resilience, and clear documentation because I've learned—often the hard way—that these aren't optional extras but core requirements for success."
+  "conclusion": "My approach combines deep technical expertise with a focus on delivering real business value. Whether I'm architecting a new platform or optimizing an existing one, I prioritize scalability, performance, and user experience. I'm passionate about staying ahead of the curve and helping teams build software they can be proud of."
 }
