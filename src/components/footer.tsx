@@ -14,25 +14,25 @@ export function TerminalEditor({ delay = 30, initialDelay = 500 }: { delay?: num
 	const [typingPhase, setTypingPhase] = useState(0);
 	const containerRef = useRef<HTMLDivElement>(null);
 	
-	const philosophyText = `# My AI Engineering Philosophy
+	const philosophyText = `# My Engineering Philosophy
 
-I approach AI engineering with a focus on robustness, scalability, and 
-real-world utility. My philosophy is grounded in pragmatic implementation
-over theoretical idealism, believing that even the most elegant architecture
-must prove itself in production environments with real users and unpredictable data.
+I believe in building web platforms that are not only visually stunning but also
+technically robust and scalable. My approach bridges the gap between design and
+engineering, ensuring that every pixel serves a purpose and every line of code
+contributes to a performant user experience.
 
-This perspective has been shaped by years of navigating the gap between 
-AI demos and deployable systems.
+As a leader, I focus on empowering teams, fostering collaboration, and
+continuously improving processes to deliver high-quality software.
 
 // Key principles:
 const principles = [
-  "Robustness over complexity",
-  "Monitoring is not optional",
-  "Test with real-world data",
-  "Build for production from day one"
+  "User Experience First",
+  "Scalable Architecture",
+  "Clean & Maintainable Code",
+  "Continuous Learning"
 ];
 
-export const motto = "Building systems that work in production, not just in demos.";`;
+export const motto = "Crafting cutting-edge web platforms with precision and passion.";`;
 
 	const commandText = "nvim philosophy.md";
 	
@@ -125,7 +125,7 @@ export const motto = "Building systems that work in production, not just in demo
 					<div className="w-3 h-3 rounded-full bg-yellow-500"></div>
 					<div className="w-3 h-3 rounded-full bg-green-500"></div>
 				</div>
-				<div className="font-mono text-xs text-gray-500">terminal ~ petru@arakiss.com</div>
+				<div className="font-mono text-xs text-gray-500">terminal ~ adonay@rodriguez.com</div>
 				<div className="flex items-center gap-2">
 					<div className="text-xs text-gray-500 bg-gray-700/50 px-2 py-0.5 rounded">bash</div>
 				</div>
@@ -185,20 +185,20 @@ export default function Footer() {
 	const currentYear = new Date().getFullYear();
 
 	return (
-		<footer className="relative py-20 bg-gray-950 border-t border-gray-900">
-			<div className="absolute inset-0 bg-gradient-to-t from-gray-950 to-gray-950/30 opacity-50" />
+		<footer className="relative py-8 bg-black/60 backdrop-blur-sm border-t border-gray-900">
+			<div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-50" />
 			
 			{/* Links section */}
 			<div className="container relative">
-				<div className="pt-8 border-t border-gray-800">
+				<div className="pt-4 border-t border-gray-800">
 					<div className="flex flex-col md:flex-row items-center justify-between gap-8">
 						{/* Logo and social links */}
-						<div className="flex items-center gap-x-6">
+				<div className="flex items-center gap-x-6">
 							<Link href="/" className="group relative inline-flex items-center">
-								<span className="font-logo text-lg font-medium tracking-tight bg-gradient-to-r from-accent to-white bg-clip-text text-transparent hover:from-white hover:to-accent transition-all duration-500 ease-out">
+								<span className="font-logo text-lg font-medium tracking-tight text-gray-400 hover:text-gray-300 transition-all duration-500 ease-out">
 									{footer.logo.text}
 								</span>
-								<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
+								<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gray-500 transition-all duration-300 ease-out group-hover:w-full" />
 							</Link>
 							
 							<div className="h-6 border-l border-gray-700 hidden md:block"></div>
@@ -234,9 +234,9 @@ export default function Footer() {
 					</div>
 					
 					{/* Copyright */}
-					<div className="mt-8 pt-4 border-t border-gray-800/50 text-center">
+					<div className="mt-4 pt-4 border-t border-gray-800/50 text-center">
 						<p className="text-gray-500 text-xs">
-							© {currentYear} Petru Arakiss. All rights reserved.
+							© {currentYear} Adonay Rodriguez. All rights reserved.
 						</p>
 					</div>
 				</div>

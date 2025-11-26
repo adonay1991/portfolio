@@ -161,7 +161,7 @@ export default function MobileMenu() {
 									onClick={() => setIsOpen(false)}
 								>
 									<span className="font-logo text-2xl font-medium tracking-tight bg-gradient-to-r from-accent via-accent to-white bg-clip-text text-transparent hover:from-white hover:via-accent hover:to-accent transition-all duration-500 ease-out">
-										petruarakiss
+										adonayrodriguez
 									</span>
 									<span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-accent via-accent to-white transition-all duration-300 ease-out group-hover:w-full" />
 								</Link>

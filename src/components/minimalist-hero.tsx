@@ -27,12 +27,7 @@ export default function MinimalistHero() {
   }, [visibleLines]);
 
   return (
-    <section className="relative min-h-[100vh] min-h-[100dvh] bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 flex flex-col justify-center overflow-hidden pt-[clamp(4rem,8vh,6rem)] pb-[clamp(2rem,4vh,4rem)]">
-      {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30" />
-      
-      {/* Subtle gradient orb */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-radial from-accent/10 via-transparent to-transparent blur-3xl opacity-30" />
+    <section className="relative min-h-[100vh] min-h-[100dvh] bg-transparent flex flex-col justify-center overflow-hidden pt-[clamp(4rem,8vh,6rem)] pb-[clamp(2rem,4vh,4rem)]">
 
       {/* Main content with fluid responsive padding */}
       <div className="relative z-10 w-full mx-auto px-[clamp(1rem,2vw,2rem)] max-w-[min(1440px,100%)] lg:px-[clamp(1.5rem,3vw,3rem)]">
