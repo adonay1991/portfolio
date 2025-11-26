@@ -286,7 +286,7 @@ export function BlogPost({ content, frontmatter }: BlogPostProps) {
   };
 
   return (
-    <main className="bg-[#0A0A0A] min-h-screen relative">
+    <main className="min-h-screen relative bg-transparent">
       {/* Background gradient */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/[0.03] via-transparent to-transparent" />

@@ -68,7 +68,7 @@ export function BlogClientV2() {
 		: regularPosts.filter(p => p.category === selectedCategory);
 
 	return (
-		<main className="bg-[#0A0A0A] min-h-screen">
+		<main className="min-h-screen bg-transparent">
 			{/* Hero Section - Cleaner */}
 			<section className="border-b border-white/5">
 				<div className="container px-4 sm:px-6 lg:px-8 py-12 sm:py-16">

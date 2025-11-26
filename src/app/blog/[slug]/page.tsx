@@ -14,14 +14,14 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 		const metadata = post.metadata;
 
 		return {
-			title: `${metadata.title} | Petru Arakiss Blog`,
+			title: `${metadata.title} | Adonay Rodriguez Blog`,
 			description: metadata.description,
 			openGraph: {
 				title: metadata.title,
 				description: metadata.description,
 				type: 'article',
 				publishedTime: metadata.date,
-				authors: ['Petru Arakiss'],
+				authors: ['Adonay Rodriguez'],
 				tags: metadata.tags,
 			},
 			twitter: {
@@ -32,7 +32,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 		};
 	} catch {
 		return {
-			title: 'Blog Post Not Found | Petru Arakiss',
+			title: 'Blog Post Not Found | Adonay Rodriguez',
 			description: 'The requested blog post could not be found.',
 		};
 	}
