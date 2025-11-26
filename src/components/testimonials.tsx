@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const testimonials = [
 	{
 		quote:
-			"Petru transformed our research platform with his LLM expertise. His architecture not only improved accuracy by 45% but also reduced our operational costs significantly.",
+			"Adonay transformed our research platform with his LLM expertise. His architecture not only improved accuracy by 45% but also reduced our operational costs significantly.",
 		author: "David García",
 		position: "Head of AI Research, BBVA",
 		project: "Enterprise LLM Platform",
@@ -19,7 +19,7 @@ const testimonials = [
 	},
 	{
 		quote:
-			"Petru's expertise in MLOps and cloud architecture helped us build a robust AI infrastructure that scales effortlessly. His focus on measurable results was invaluable.",
+			"Adonay's expertise in MLOps and cloud architecture helped us build a robust AI infrastructure that scales effortlessly. His focus on measurable results was invaluable.",
 		author: "Marc Laurent",
 		position: "Tech Lead, Decathlon",
 		project: "AI Infrastructure Optimization",

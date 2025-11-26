@@ -111,9 +111,7 @@ doesn't completely fall apart when it doesn't.`;
   const lines = displayedText.split('\n');
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-950 to-black relative">
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.02]" />
+    <section className="py-20 bg-transparent relative">
       
       <div className="container relative" ref={containerRef}>
         <motion.div
@@ -139,7 +137,7 @@ doesn't completely fall apart when it doesn't.`;
                 <div className="w-2 h-2 rounded-full bg-gray-800"></div>
                 <div className="w-2 h-2 rounded-full bg-gray-800"></div>
               </div>
-              <span className="text-xs text-gray-600 font-mono">petru@macbook</span>
+              <span className="text-xs text-gray-600 font-mono">adonay@macbook</span>
             </div>
 
             {/* Command line */}
