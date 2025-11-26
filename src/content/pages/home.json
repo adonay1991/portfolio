@@ -111,6 +111,15 @@
         "text": "Connect on LinkedIn",
         "href": "https://www.linkedin.com/in/adonayrodriguez91"
       }
+    },
+    "availableFor": {
+      "title": "Available For",
+      "services": [
+        "Frontend Architecture Consulting",
+        "Technical Leadership",
+        "Code Reviews & Mentoring",
+        "Full-Stack Development"
+      ]
     }
   },
   "featuredProjects": {
