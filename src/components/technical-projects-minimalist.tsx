@@ -62,9 +62,7 @@ export default function TechnicalProjectsMinimalist() {
   }, []);
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-950 to-gray-950 relative" ref={sectionRef}>
-      {/* Subtle grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.02]" />
+    <section className="py-20 bg-transparent relative" ref={sectionRef}>
 
       <div className="container relative">
         {/* Header */}
@@ -101,7 +99,7 @@ export default function TechnicalProjectsMinimalist() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group"
               >
-                <div className="bg-gray-950/50 border border-gray-900 rounded-lg p-6 h-full hover:border-gray-800 transition-colors duration-300">
+                <div className="bg-gray-950/60 border border-gray-800/50 rounded-lg p-6 h-full hover:border-gray-700/60 hover:bg-gray-950/70 transition-all duration-300">
                   {/* Project Header */}
                   <div className="flex items-start justify-between mb-4">
                     <h3 className="text-xl font-light text-white">
