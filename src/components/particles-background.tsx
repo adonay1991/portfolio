@@ -18,14 +18,28 @@ function Particles({
 
 		for (let i = 0; i < count; i++) {
 			const i3 = i * 3;
-			const radius = Math.random() * 15;
-			const theta = Math.random() * 2 * Math.PI;
-			const phi = Math.random() * Math.PI;
 
-			const density = Math.random() ** 3;
-			temp[i3] = radius * Math.sin(phi) * Math.cos(theta) * density;
-			temp[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * density;
-			temp[i3 + 2] = radius * Math.cos(phi) * density;
+			// Distribución más amplia en el espacio de la pantalla
+			// Usamos coordenadas cartesianas para mejor control del área visible
+			const spreadX = 40; // Ancho total de distribución
+			const spreadY = 25; // Alto total de distribución
+			const spreadZ = 15; // Profundidad
+
+			// Mezcla de distribución uniforme y gaussiana para efecto natural
+			const useGaussian = Math.random() > 0.3;
+
+			if (useGaussian) {
+				// Distribución gaussiana para el núcleo central (más denso)
+				const gaussianX = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
+				const gaussianY = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
+				temp[i3] = gaussianX * spreadX * 0.8;
+				temp[i3 + 1] = gaussianY * spreadY * 0.8;
+			} else {
+				// Distribución uniforme para partículas externas
+				temp[i3] = (Math.random() - 0.5) * spreadX;
+				temp[i3 + 1] = (Math.random() - 0.5) * spreadY;
+			}
+			temp[i3 + 2] = (Math.random() - 0.5) * spreadZ;
 
 			const mixAmount = Math.random() * 0.2;
 			colors[i3] = 0; // R
@@ -157,7 +171,10 @@ export default function ParticlesBackground() {
 			aria-label="Interactive particle field"
 			aria-pressed={isPaused}
 		>
-			<Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
+			<Canvas
+				camera={{ position: [0, 0, 20], fov: 60 }}
+				style={{ width: '100%', height: '100%' }}
+			>
 				<Particles isPaused={isPaused} />
 			</Canvas>
 		</button>

@@ -27,7 +27,7 @@ export default function ScrollIndicator({ opacityHero }: ScrollIndicatorProps) {
 					times: [0, 0.5, 1],
 				}}
 			>
-				Explore AI Architecture
+				Explore Technical Expertise
 			</motion.span>
 
 			{/* Mouse Icon */}
