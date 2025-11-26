@@ -14,7 +14,7 @@ export function ExpertiseClient() {
 	useConsoleArt("expertise");
 
 	return (
-		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">
+		<main className="min-h-screen relative overflow-hidden bg-transparent">
 			{/* Dynamic Background */}
 			<motion.div
 				className="absolute inset-0 opacity-30"
@@ -45,9 +45,9 @@ export function ExpertiseClient() {
 								transition={{ duration: 0.6, delay: 0.2 }}
 								className="text-5xl lg:text-6xl font-display font-light tracking-tight text-white mb-6"
 							>
-								AI{" "}
+								Technical{" "}
 								<span className="text-accent relative">
-									Architecture
+									Expertise
 									<motion.span
 										className="absolute -bottom-2 left-0 w-full h-[1px] bg-accent"
 										initial={{ scaleX: 0 }}
@@ -62,10 +62,10 @@ export function ExpertiseClient() {
 								transition={{ duration: 0.6, delay: 0.3 }}
 								className="text-lg text-gray-400 max-w-3xl"
 							>
-								I architect AI systems built for the chaos of production, not the controlled environment of demos.
-								Since 2015, I've evolved from basic ML models to complex multi-agent architectures, 
-								accumulating battle scars and hard-won insights that shape how I design systems that actually solve 
-								real business problems when everything else is falling apart.
+								I specialize in frontend technologies and architecture, not just writing code. 
+								My experience includes rebuilding systems under pressure, optimizing costs, and ensuring 
+								high performance in production environments. I believe that robust architecture and 
+								efficient solutions are key to business success.
 							</motion.div>
 						</div>
 
@@ -140,13 +140,12 @@ export function ExpertiseClient() {
 							<div className="mt-20 mb-20">
 								<div className="text-center mb-10">
 									<h2 className="text-3xl lg:text-4xl font-display font-light tracking-tight text-white mb-4">
-										Real-World <span className="text-accent">Projects</span>
+										Real-World <span className="text-accent">Experience</span>
 									</h2>
 									<p className="text-gray-400 max-w-3xl mx-auto">
-										I've architected AI systems for organizations from startups to enterprise. 
-										These aren't hypothetical designs—they're battle-tested architectures that 
-										survived contact with messy data, unpredictable user behavior, and the 
-										chaos of production environments.
+										I've led frontend development for diverse projects, from startups to enterprise platforms.
+										These aren't just websites—they're scalable applications built to handle 
+										real user needs, complex data, and high performance requirements.
 									</p>
 								</div>
 								
@@ -159,24 +158,19 @@ export function ExpertiseClient() {
 										transition={{ duration: 0.6 }}
 										className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative group"
 									>
-										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Financial Services RAG System</h3>
+										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Fintech Dashboard Optimization</h3>
 										<p className="text-gray-400 mb-4">
-											After their previous system crashed during a customer demo (for the third time), 
-											I redesigned their retrieval architecture from scratch, focusing on reliable 
-											document chunking and robust error handling.
+											Redesigned a legacy financial dashboard to improve performance and user experience.
+											Implemented virtualization for large datasets and optimized re-renders.
 										</p>
 										<ul className="space-y-2 mb-4">
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Cut retrieval errors by 96.4% in high-load scenarios</span>
+												<span className="text-gray-300">Reduced initial load time by 60%</span>
 											</li>
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Reduced system recovery time from 14 minutes to 34 seconds</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Implemented hybrid vector-keyword search that survived database restarts</span>
+												<span className="text-gray-300">Improved interaction responsiveness metrics (INP) significantly</span>
 											</li>
 										</ul>
 									</motion.div>
@@ -189,82 +183,19 @@ export function ExpertiseClient() {
 										transition={{ duration: 0.6, delay: 0.1 }}
 										className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative group"
 									>
-										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Healthcare Multi-Agent System</h3>
+										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Scalable Component Library</h3>
 										<p className="text-gray-400 mb-4">
-											When their initial agent system kept hallucinating patient data (a serious compliance issue), 
-											I designed a multi-agent architecture with strict fact-checking and knowledge grounding capabilities.
+											Built a comprehensive component library for a multi-product platform, ensuring consistency
+											and accessibility across all applications.
 										</p>
 										<ul className="space-y-2 mb-4">
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Reduced hallucination rate from 17.8% to 0.6% while maintaining throughput</span>
+												<span className="text-gray-300">Standardized UI across 5+ different products</span>
 											</li>
 											<li className="flex items-start text-sm">
 												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Built agent communication protocols that recovered from 98.3% of failures</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Implemented context window optimization that reduced token usage by 43.7%</span>
-											</li>
-										</ul>
-									</motion.div>
-									
-									{/* Project 3 */}
-									<motion.div 
-										initial={{ opacity: 0, y: 20 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{ duration: 0.6, delay: 0.2 }}
-										className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative group"
-									>
-										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Enterprise LLM Platform</h3>
-										<p className="text-gray-400 mb-4">
-											A tech company needed to redesign their LLM architecture to optimize costs 
-											while maintaining performance.
-										</p>
-										<ul className="space-y-2 mb-4">
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Designed intelligent request routing to significantly reduce costs</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Built multi-tier caching system with high response accuracy</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Implemented automatic fallback between models based on realtime performance</span>
-											</li>
-										</ul>
-									</motion.div>
-									
-									{/* Project 4 */}
-									<motion.div 
-										initial={{ opacity: 0, y: 20 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{ duration: 0.6, delay: 0.3 }}
-										className="glass p-8 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative group"
-									>
-										<h3 className="text-xl text-white mb-3 group-hover:text-accent transition-colors duration-300">Retail Recommendation Engine</h3>
-										<p className="text-gray-400 mb-4">
-											When an e-commerce company's ML model kept recommending out-of-stock or 
-											inappropriate items (causing customer complaints), I rebuilt their retrieval and 
-											ranking architecture to handle real inventory constraints.
-										</p>
-										<ul className="space-y-2 mb-4">
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Reduced out-of-stock recommendations from 23.1% to 0.3%</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Implemented context-aware filtering that increased conversion by 17.8%</span>
-											</li>
-											<li className="flex items-start text-sm">
-												<div className="text-accent mt-1 mr-2">→</div>
-												<span className="text-gray-300">Built real-time inventory sync that handled 12,450 updates per minute</span>
+												<span className="text-gray-300">Reduced development time for new features by ~40%</span>
 											</li>
 										</ul>
 									</motion.div>
@@ -279,9 +210,7 @@ export function ExpertiseClient() {
 									</h2>
 									<p className="text-gray-400 max-w-3xl mx-auto">
 										Architectures I've implemented and validated in real-world environments.
-										These patterns evolved through repeated failures and learnings in 
-										sectors like finance, healthcare, and technology, where reliability and scalability 
-										aren't just buzzwords but business requirements.
+										These patterns focus on scalability, maintainability, and developer experience.
 									</p>
 								</div>
 								
@@ -295,9 +224,8 @@ export function ExpertiseClient() {
 										Technical <span className="text-accent">Approach</span>
 									</h2>
 									<p className="text-gray-400 max-w-3xl mx-auto">
-										My engineering philosophy comes from hard-earned lessons in production. 
-										I've learned that theoretical elegance often crumbles under real-world 
-										conditions, which is why I focus on these core principles:
+										My engineering philosophy comes from practical experience. 
+										I focus on these core principles to build software that lasts:
 									</p>
 								</div>
 								
@@ -311,11 +239,10 @@ export function ExpertiseClient() {
 										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
 									>
 										<div className="text-accent text-2xl mb-3">01</div>
-										<h3 className="text-lg text-white mb-2">Failure-Oriented Design</h3>
+										<h3 className="text-lg text-white mb-2">Component-Driven Development</h3>
 										<p className="text-gray-400 text-sm">
-											I assume everything will fail and design accordingly. This means 
-											circuit breakers, retry mechanisms, graceful degradation, and thorough 
-											monitoring from day one—not added as an afterthought.
+											I build UIs as a composition of small, isolated, and reusable components. 
+											This ensures maintainability, testability, and consistency across the application.
 										</p>
 									</motion.div>
 									
@@ -328,12 +255,10 @@ export function ExpertiseClient() {
 										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
 									>
 										<div className="text-accent text-2xl mb-3">02</div>
-										<h3 className="text-lg text-white mb-2">Production-First Testing</h3>
+										<h3 className="text-lg text-white mb-2">Performance First</h3>
 										<p className="text-gray-400 text-sm">
-											I test systems against realistic failure modes, not just ideal 
-											conditions. This includes data drift simulation, API outages, 
-											load spikes, and the unexpected behavior patterns that emerge 
-											only in production environments.
+											Performance isn't an afterthought. I optimize for Core Web Vitals, 
+											manage bundle sizes, and ensure smooth interactions from the start.
 										</p>
 									</motion.div>
 									
@@ -346,66 +271,10 @@ export function ExpertiseClient() {
 										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
 									>
 										<div className="text-accent text-2xl mb-3">03</div>
-										<h3 className="text-lg text-white mb-2">Observability Obsession</h3>
+										<h3 className="text-lg text-white mb-2">Accessibility (a11y)</h3>
 										<p className="text-gray-400 text-sm">
-											I instrument every critical path with detailed telemetry. When 
-											something inevitably breaks at 2am, the difference between a 
-											quick fix and a prolonged outage is often in the quality of your 
-											observability systems.
-										</p>
-									</motion.div>
-									
-									{/* Principle 4 */}
-									<motion.div 
-										initial={{ opacity: 0, y: 20 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{ duration: 0.6, delay: 0.3 }}
-										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
-									>
-										<div className="text-accent text-2xl mb-3">04</div>
-										<h3 className="text-lg text-white mb-2">Cost-Conscious Architecture</h3>
-										<p className="text-gray-400 text-sm">
-											I design with cost profiles in mind from the beginning. This means 
-											strategic caching, right-sizing models for tasks, batching requests 
-											when appropriate, and implementing fallback hierarchies that balance 
-											performance and expense.
-										</p>
-									</motion.div>
-									
-									{/* Principle 5 */}
-									<motion.div 
-										initial={{ opacity: 0, y: 20 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{ duration: 0.6, delay: 0.4 }}
-										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
-									>
-										<div className="text-accent text-2xl mb-3">05</div>
-										<h3 className="text-lg text-white mb-2">Data-Driven Iteration</h3>
-										<p className="text-gray-400 text-sm">
-											I build measurement into every system component. This allows 
-											for continuous, incremental improvements based on actual 
-											performance metrics rather than assumptions or theoretical 
-											optimizations that might not matter in practice.
-										</p>
-									</motion.div>
-									
-									{/* Principle 6 */}
-									<motion.div 
-										initial={{ opacity: 0, y: 20 }}
-										whileInView={{ opacity: 1, y: 0 }}
-										viewport={{ once: true }}
-										transition={{ duration: 0.6, delay: 0.5 }}
-										className="glass p-6 rounded-2xl border border-transparent hover:border-accent/30 transition-all duration-300 relative h-full"
-									>
-										<div className="text-accent text-2xl mb-3">06</div>
-										<h3 className="text-lg text-white mb-2">Security By Design</h3>
-										<p className="text-gray-400 text-sm">
-											I integrate security considerations from the beginning, especially 
-											for AI systems that may handle sensitive data. This includes 
-											prompt injection defenses, output filtering, proper data isolation, 
-											and deployment patterns that maintain compliance requirements.
+											I believe the web should be accessible to everyone. I follow WAI-ARIA standards 
+											to ensure applications are usable by people with diverse abilities.
 										</p>
 									</motion.div>
 								</div>
@@ -419,29 +288,28 @@ export function ExpertiseClient() {
 								className="glass p-8 rounded-2xl text-center mt-16"
 							>
 								<h2 className="text-2xl font-display font-light text-white mb-4">
-									Got an AI System That's More Hype Than Help?
+									Looking for a Frontend Leader?
 								</h2>
 								<p className="text-gray-400 mb-8">
-									Let's discuss your specific implementation challenges—where the smooth demo path 
-									hits the rocky terrain of production. I specialize in transforming impressive-but-failing 
-									AI initiatives into dependable systems that actually deliver under pressure.
+									Let's discuss how I can help you build scalable, high-performance web applications 
+									and lead your engineering team to success.
 								</p>
 								<a
 									href="/projects"
 									className="inline-flex items-center gap-2 text-accent hover:text-white transition-colors duration-300"
 								>
-									View Technical Project Portfolio
+									View My Work
 									<svg
 										className="w-4 h-4"
 										fill="none"
 										stroke="currentColor"
+										strokeWidth="2"
 										viewBox="0 0 24 24"
 										aria-hidden="true"
 									>
 										<path
 											strokeLinecap="round"
 											strokeLinejoin="round"
-											strokeWidth={2}
 											d="M17 8l4 4m0 0l-4 4m4-4H3"
 										/>
 									</svg>
