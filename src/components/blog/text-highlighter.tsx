@@ -61,7 +61,7 @@ export function TextHighlighter({ articleTitle }: TextHighlighterProps) {
 
   const handleShare = (platform: string) => {
     const url = window.location.href;
-    const text = `"${selectedText}" - ${articleTitle} by @petruarakiss`;
+    const text = `"${selectedText}" - ${articleTitle} by @adonayrodriguez`;
 
     switch (platform) {
       case "twitter":

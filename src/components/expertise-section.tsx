@@ -4,38 +4,38 @@ import { motion } from "framer-motion";
 
 const expertiseData = [
 	{
-		title: "Multi-Agent Systems & RAG",
+		title: "Frontend Architecture",
 		description:
-			"Building intelligent systems that reason, plan, and collaborate",
+			"Designing scalable and maintainable component systems",
 		items: [
-			"Autonomous Agent Orchestration",
-			"Advanced RAG Architectures",
-			"Agent Communication Protocols",
-			"Knowledge Integration Pipelines",
-		],
-		metrics: "60% reduction in processing time with 95% accuracy",
-	},
-	{
-		title: "LLM Production Systems",
-		description: "Enterprise-grade LLM implementations with cost optimization",
-		items: [
-			"Hybrid Deployment Strategies",
-			"Efficient Prompt Engineering",
+			"Component-Driven Design",
+			"Design System Implementation",
+			"State Management Patterns",
 			"Performance Optimization",
-			"Cost-effective Scaling",
 		],
-		metrics: "40% reduction in operational costs",
+		metrics: "Reduced development time by 40%",
 	},
 	{
-		title: "Enterprise AI Integration",
-		description: "Seamless integration with existing enterprise systems",
+		title: "Engineering Leadership",
+		description: "Leading high-performance teams to delivery success",
 		items: [
-			"Legacy System Integration",
-			"Security & Compliance",
-			"Distributed Architecture",
-			"Real-time Processing",
+			"Technical Mentorship",
+			"Code Review Standards",
+			"Agile & Scrum Processes",
+			"Team Growth & Culture",
 		],
-		metrics: "99.9% uptime in production environments",
+		metrics: "Increased team velocity by 25%",
+	},
+	{
+		title: "Modern Web Stack",
+		description: "Building cutting-edge applications with latest technologies",
+		items: [
+			"React & Next.js",
+			"TypeScript Ecosystem",
+			"Tailwind CSS",
+			"Server-Side Rendering",
+		],
+		metrics: "100/100 Lighthouse Scores",
 	},
 ];
 
@@ -51,12 +51,12 @@ export default function ExpertiseSection() {
 					className="text-center max-w-3xl mx-auto mb-16"
 				>
 					<h2 className="font-display text-4xl lg:text-5xl font-light tracking-tight text-white mb-6">
-						AI <span className="text-accent">Expertise</span>
+						Technical <span className="text-accent">Expertise</span>
 					</h2>
 					<p className="text-lg text-gray-400 font-light leading-relaxed">
-						Building on AI foundations since 2015 — from traditional ML to modern architectures.
-						Specialized in creating production-ready AI systems that deliver measurable results
-						through thoughtful design and technical excellence.
+						With over 6 years of experience in frontend development and leadership.
+						Specialized in building scalable architectures and high-performance teams
+						that deliver exceptional user experiences.
 					</p>
 				</motion.div>
 

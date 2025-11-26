@@ -111,17 +111,15 @@ export default function BrandsCarousel() {
         y,
         ...(scale ? { scale } : {}),
       }}
-      className="w-full py-12 overflow-hidden bg-gradient-to-b from-gray-950 via-gray-950 to-gray-950 relative"
+      className="w-full py-12 overflow-hidden bg-transparent relative"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.2 }}
     >
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.02]" />
       
-      {/* Edge fades - matching the gradient */}
-      <div className="absolute left-0 top-0 w-20 md:w-32 h-full bg-gradient-to-r from-gray-950 to-transparent z-10" />
-      <div className="absolute right-0 top-0 w-20 md:w-32 h-full bg-gradient-to-l from-gray-950 to-transparent z-10" />
+      {/* Edge fades - transparent to blend with particles background */}
+      <div className="absolute left-0 top-0 w-20 md:w-32 h-full bg-gradient-to-r from-black/80 to-transparent z-10" />
+      <div className="absolute right-0 top-0 w-20 md:w-32 h-full bg-gradient-to-l from-black/80 to-transparent z-10" />
 
       <div className="container relative">
         <div className="text-center mb-10">
