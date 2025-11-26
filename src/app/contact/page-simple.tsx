@@ -42,7 +42,7 @@ export default function ContactPageSimple() {
 
 	if (isSubmitted) {
 		return (
-			<main className="bg-[#0A0A0A] min-h-screen flex items-center justify-center px-4">
+			<main className="min-h-screen flex items-center justify-center px-4 bg-transparent">
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export default function ContactPageSimple() {
 	}
 
 	return (
-		<main className="bg-[#0A0A0A] min-h-screen">
+		<main className="min-h-screen bg-transparent">
 			<div className="container px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
 				<div className="max-w-2xl mx-auto">
 					{/* Header */}
@@ -84,7 +84,7 @@ export default function ContactPageSimple() {
 							Let's talk
 						</h1>
 						<p className="text-lg text-gray-400">
-							Tell me about your project. I typically respond within 24 hours.
+							Have a question or just want to say hi? I typically respond within 24 hours.
 						</p>
 					</motion.div>
 
@@ -156,7 +156,7 @@ export default function ContactPageSimple() {
 								value={formData.message}
 								onChange={(e) => setFormData({ ...formData, message: e.target.value })}
 								className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-accent transition-colors resize-none"
-								placeholder="Tell me about your project, challenges, or what you're looking to build..."
+								placeholder="Message..."
 							/>
 						</div>
 
@@ -196,27 +196,12 @@ export default function ContactPageSimple() {
 						<p className="text-gray-400 text-sm">
 							Prefer email? Reach me directly at{" "}
 							<a
-								href="mailto:contact@petruarakiss.com"
+								href="mailto:contact@adonayrodriguez.com"
 								className="text-accent hover:text-accent-light transition-colors"
 							>
-								contact@petruarakiss.com
+								contact@adonayrodriguez.com
 							</a>
 						</p>
-					</motion.div>
-
-					{/* What happens next - Simple version */}
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 0.6, delay: 0.4 }}
-						className="mt-12 p-6 bg-white/5 border border-white/10 rounded-lg"
-					>
-						<h3 className="text-white font-medium mb-3">What happens next?</h3>
-						<ol className="space-y-2 text-sm text-gray-400">
-							<li>1. I'll review your message and get back within 24-48 hours</li>
-							<li>2. If it's a good fit, we'll schedule a brief call to discuss details</li>
-							<li>3. I'll send you a proposal with clear scope and pricing</li>
-						</ol>
 					</motion.div>
 				</div>
 			</div>
