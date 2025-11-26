@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://petruarakiss.com"),
+	metadataBase: new URL("https://adonayrodriguez.com"),
 	robots: {
 		index: false,
 		follow: false,
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 			noimageindex: true,
 		},
 	},
-	title: "Petru Arakiss | AI & Software Engineering Leader",
+	title: "Adonay Rodriguez | AI & Software Engineering Leader",
 	description:
 		"18+ years of expertise in AI systems, multi-agent architectures, and advanced RAG implementations. Building intelligent systems at the intersection of AI and enterprise software.",
 	keywords: [
@@ -28,25 +28,25 @@ export const metadata: Metadata = {
 		"Distributed Systems",
 	].join(", "),
 	openGraph: {
-		title: "Petru Arakiss | AI & Software Engineering Leader",
+		title: "Adonay Rodriguez | AI & Software Engineering Leader",
 		description:
 			"Building next-generation intelligent systems with multi-agent architectures and advanced RAG implementations.",
 		type: "website",
 		locale: "en_US",
-		url: "https://petruarakiss.com",
-		siteName: "Petru Arakiss",
+		url: "https://adonayrodriguez.com",
+		siteName: "Adonay Rodriguez",
 		images: [
 			{
 				url: "/og-image.png",
 				width: 1200,
 				height: 630,
-				alt: "Petru Arakiss - AI & Software Engineering Leader",
+				alt: "Adonay Rodriguez - AI & Software Engineering Leader",
 			},
 		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Petru Arakiss | AI & Software Engineering Leader",
+		title: "Adonay Rodriguez | AI & Software Engineering Leader",
 		description:
 			"Building next-generation intelligent systems with multi-agent architectures and advanced RAG implementations.",
 		images: ["/og-image.png"],

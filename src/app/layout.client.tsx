@@ -14,6 +14,11 @@ import { HeaderSkeleton, HeroSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/components/theme-provider";
+import dynamic from "next/dynamic";
+
+const ParticlesBackground = dynamic(() => import("@/components/particles-background"), {
+	ssr: false,
+});
 
 const spaceGrotesk = Space_Grotesk({
 	subsets: ["latin"],
@@ -94,9 +99,13 @@ export default function RootLayout({
 					disableTransitionOnChange
 					forcedTheme="dark"
 				>
+					{/* Global particles background - fixed position covers entire viewport */}
+					<div className="fixed inset-0 z-0">
+						<ParticlesBackground />
+					</div>
 					<SmoothScroll />
 					{isLoading ? <HeaderSkeleton /> : <SiteHeader />}
-					<div className="min-h-screen">
+					<div className="min-h-screen relative z-10">
 						<main>
 							{isLoading ? <HeroSkeleton /> : children}
 						</main>
