@@ -1,48 +1,49 @@
 {
   "hero": {
     "title": "About Me",
-    "subtitle": "The Human Behind the Code"
+    "subtitle": "Frontend Developer & Engineering Manager"
   },
   "sections": [
     {
       "id": "professional-journey",
-      "title": "My Journey (Or How I Ended Up Here)",
+      "title": "My Journey",
       "content": [
-        "I'm Petru, and I've been coding for 18 years. I started as a full-stack web developer back in 2006, when jQuery was the hot new thing and responsive design didn't exist. I worked through distributed systems, microservices, and all the usual stuff until 2015 when I stumbled upon TensorFlow and became obsessed with AI.",
-        "My first ML projects were failures, but they got me hooked. Over time I learned NLP, and when transformer models appeared, I spent considerable time understanding the architecture. Recommendation systems came next, and LLMs eventually became my focus. The real challenge has been getting these systems to work reliably in corporate environments with security constraints and compliance requirements."
+        "Hi! I'm Adonay Rodríguez, a Lead Frontend Developer & Engineering Manager with a strong passion for crafting cutting-edge web platforms. My expertise spans React, Next.js, and Vue, where I focus on building scalable, high-performance, and visually stunning user experiences.",
+        "With years of hands-on coding and leadership, I bridge the gap between design and engineering, ensuring every project not only meets technical requirements but also pushes the boundaries of innovation. I thrive on problem-solving, creating efficient solutions, and leading frontend teams to success.",
+        "Whether it’s architecting robust frontend systems or mentoring mid/junior developers, I’m dedicated to staying at the forefront of frontend technologies, always ready to adopt new methodologies to deliver top-tier results."
       ]
     },
     {
       "id": "technical-expertise",
-      "title": "What I Actually Do vs. What Most Talk About",
+      "title": "What I Bring to the Table",
       "content": [
-        "I architect systems where autonomous agents coordinate through carefully designed protocols to solve real business problems. While everyone's playing with ChatGPT and making single-prompt demos, I'm focused on the unglamorous but critical work of building durable AI architectures—combining RAG, error handling, monitoring, and security in ways that survive contact with messy data and unpredictable users.",
-        "I've had to rebuild critical systems under pressure when AI models produced incorrect outputs with financial implications. These experiences shaped my approach: robust AI systems need comprehensive monitoring, layered safeguards, and fallback strategies designed from day one. Security and reliability aren't optional—they're foundational."
+        "I specialize in frontend technologies and architecture, not just writing code. My experience includes rebuilding systems under pressure, optimizing costs, and ensuring high performance in production environments. I believe that robust architecture and efficient solutions are key to business success.",
+        "My expertise includes React, Next.js, Vue, Node.js, and scalable frontend architectures. I am also experienced in Agile methodologies, Scrum, and project management, ensuring timely and high-quality delivery."
       ]
     },
     {
-      "id": "implementation-impact",
-      "title": "What I've Achieved (With Help)",
+      "id": "experience-timeline",
+      "title": "Experience",
       "achievements": [
-        "Developed RAG systems for large document collections that significantly improved query response times through vector search optimization and intelligent caching.",
-        "Implemented autonomous agent systems for contract processing that reduced processing time while maintaining high accuracy through careful orchestration.",
-        "Optimized LLM implementations to reduce operational costs through efficient prompt engineering and caching strategies.",
-        "Designed security monitoring systems using multi-agent architectures that improved threat detection while reducing false positives."
+        "Lead Frontend Developer at Atlax 360 (Jan 2024 - Present): Leading the Frontend Platform team, designing scalable architectures, and supervising project delivery.",
+        "Frontend Developer at Atlax 360 (Oct 2021 - Jan 2024): Developed optimized, reusable components and implemented complex UI/UX solutions.",
+        "Freelance Software Engineer (Jun 2019 - May 2021): Developed customized web solutions for various clients using React, Vue, and Node.js."
       ]
     },
     {
-      "id": "vision-approach",
-      "title": "How I Approach AI Architecture",
+      "id": "education-certifications",
+      "title": "Education & Certifications",
       "content": [
-        "There's a vast gap between presentations that make executives nod enthusiastically and systems that actually work when the conference room lights go off. I occupy that gap. My focus is on architectures that gracefully handle the messy reality of production, where data is incomplete, users do unexpected things, and 3AM alerts are waiting to ruin your weekend. Every system I design anticipates failure and builds in recovery mechanisms at every level.",
-        "This approach comes from experience with systems that failed in production due to inadequate testing or monitoring. These lessons taught me that detailed documentation and proper testing aren't overhead—they're essential for maintaining complex systems."
+        "Full-Stack Bootcamp (MEAN Stack) - NEOLAND (2020 - 2021)",
+        "Licenciatura, Negocios internacionales/Comercio internacional - Universidad 'Alejandro de Humboldt' (2013 - 2016)",
+        "Certifications: JavaScript Algorithms and Data Structures, Meta Front-End Developer, Google Project Management, Meta Back-End Developer."
       ]
     }
   ],
   "cta": {
-    "title": "Are Your AI Systems More Promise Than Performance?",
-    "description": "You've read this far for a reason, likely because you've seen the gap between AI hype and what actually works. If you're frustrated with systems that shine in demos but crumble in production, let's talk about building something that stands up to reality's chaos.",
-    "buttonText": "See My Production-Tested Projects",
-    "buttonHref": "/projects"
+    "title": "Let's Build Something Great Together",
+    "description": "Whether you need a robust frontend architecture or a leader for your engineering team, I'm here to help.",
+    "buttonText": "Contact Me",
+    "buttonHref": "/contact"
   }
 }
