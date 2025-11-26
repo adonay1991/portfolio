@@ -27,6 +27,7 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.mcp.json
 
 # vercel
 .vercel
@@ -38,3 +39,4 @@ next-env.d.ts
 # MCP and development tools
 .playwright-mcp/
 .serena/
+.CLAUDE.md
