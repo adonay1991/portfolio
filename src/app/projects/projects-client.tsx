@@ -12,7 +12,7 @@ export function ProjectsClient() {
 	useConsoleArt("projects");
 
 	return (
-		<main className="bg-[#0A0A0A] min-h-screen relative overflow-hidden">
+		<main className="min-h-screen relative overflow-hidden bg-transparent">
 			<section className="py-24 relative">
 				<div className="container">
 					<motion.div

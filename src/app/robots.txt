@@ -6,4 +6,4 @@ Disallow: /admin/
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://petruarakiss.com/sitemap.xml
+Sitemap: https://adonayrodriguez.com/sitemap.xml
