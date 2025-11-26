@@ -44,10 +44,10 @@ export default function SiteHeader() {
               className="relative group flex items-center gap-2"
             >
               <span className="text-xl font-medium tracking-tight text-white group-hover:text-accent transition-colors duration-200">
-                petruarakiss
+                adonayrodriguez
               </span>
               <span className="text-xs font-mono text-accent/60">
-                /ai-architect
+                /software-developer
               </span>
             </Link>
 
@@ -85,7 +85,7 @@ export default function SiteHeader() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-black bg-accent hover:bg-accent/90 rounded-lg transition-colors duration-200"
               >
-                Start Project
+                Get in Touch
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12h14m-6-6l6 6-6 6"
@@ -165,7 +165,7 @@ export default function SiteHeader() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-xl font-medium text-white"
                 >
-                  petruarakiss
+                  adonayrodriguez
                 </Link>
                 <button
                   type="button"
@@ -223,7 +223,7 @@ export default function SiteHeader() {
                     className="flex items-center justify-between p-4 bg-accent/10 hover:bg-accent/20 border border-accent/30 rounded-lg transition-colors duration-200"
                   >
                     <span className="text-accent font-medium">
-                      Start Your AI Project
+                      Get in Touch
                     </span>
                     <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none">
                       <path
@@ -245,7 +245,7 @@ export default function SiteHeader() {
                   className="mt-8 pt-8"
                 >
                   <p className="text-xs text-gray-500 text-center">
-                    Building production AI systems since 2006
+                    Frontend Developer & Engineering Manager
                   </p>
                 </motion.div>
               </nav>

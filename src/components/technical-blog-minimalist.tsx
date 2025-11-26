@@ -32,9 +32,7 @@ const blogPosts = [
 
 export default function TechnicalBlogMinimalist() {
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-950 to-gray-950 relative">
-      {/* Subtle pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-[0.02]" />
+    <section className="py-12 bg-transparent relative">
 
       <div className="container relative">
         {/* Header */}
@@ -125,7 +123,7 @@ export default function TechnicalBlogMinimalist() {
                 placeholder="your@email.com"
                 className="flex-1 px-4 py-2 bg-gray-950 border border-gray-900 rounded-lg text-white placeholder:text-gray-600 focus:outline-none focus:border-gray-800"
               />
-              <button className="px-6 py-2 bg-accent text-black rounded-lg hover:bg-accent/90 transition-colors duration-200 font-medium">
+              <button className="px-6 py-2 bg-[#4ade80] text-gray-900 rounded-lg hover:bg-[#22c55e] transition-colors duration-200 font-medium">
                 Subscribe
               </button>
             </div>
@@ -141,7 +139,7 @@ export default function TechnicalBlogMinimalist() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-16 text-center"
+          className="mt-8 text-center"
         >
           <Link
             href="/blog"
