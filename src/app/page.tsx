@@ -2,27 +2,21 @@
 
 import { useRef, useEffect, useState, lazy, Suspense } from "react";
 import dynamic from 'next/dynamic';
-// import TechnicalHero from "@/components/technical-hero"; // Old Three.js hero
-import MinimalistHero from "@/components/minimalist-hero";
+import TechnicalHero from "@/components/technical-hero"; // Three.js hero with particles
 import TechnicalExpertiseMinimalist from "@/components/technical-expertise-minimalist";
 import ScrollToTop from "@/components/scroll-to-top";
 import SectionTransitionSimple from "@/components/section-transition-simple";
 import { useConsoleArt } from "@/hooks/useConsoleArt";
 
 // Dynamically import heavy components to improve initial page load performance
-const BrandsCarousel = dynamic(() => import("@/components/brands-carousel"), {
-  ssr: false,
-  loading: () => <div className="h-24 bg-black" />
-});
-
 const TechnicalProjectsMinimalist = dynamic(() => import("@/components/technical-projects-minimalist"), {
   ssr: false,
-  loading: () => <div className="min-h-[200px] bg-gray-950" />
+  loading: () => <div className="min-h-[200px]" />
 });
 
 const TechnicalBlogMinimalist = dynamic(() => import("@/components/technical-blog-minimalist"), {
   ssr: false,
-  loading: () => <div className="min-h-[200px] bg-gray-950" />
+  loading: () => <div className="min-h-[200px]" />
 });
 
 
@@ -53,12 +47,9 @@ export default function Home() {
   useConsoleArt("home");
 
   return (
-    <main ref={containerRef} className="bg-black">
-      <MinimalistHero />
-      
-      {/* Load the BrandsCarousel component */}
-      <BrandsCarousel />
-      
+    <main ref={containerRef} className="bg-transparent">
+      <TechnicalHero />
+
       {/* Always use the simple transition for better performance */}
       <SectionTransitionSimple comment="// ai_journey.init()" height="h-16" />
       <TechnicalExpertiseMinimalist />
