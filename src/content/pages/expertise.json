@@ -1,113 +1,74 @@
 {
   "hero": {
-    "title": "AI Technical Expertise",
-    "subtitle": "Practical Solutions, Not Theoretical Ideals"
+    "title": "Technical Expertise",
+    "subtitle": "Building Scalable, Modern Web Applications"
   },
   "areas": [
     {
-      "title": "Multi-Agent Systems & RAG",
-      "description": "I build systems where autonomous agents actually work together effectively, combining enterprise knowledge with reasoning capabilities using RAG. Not just fancy demos, but solutions that handle real workloads and don't crumble under pressure.",
+      "title": "Frontend Architecture & Development",
+      "description": "I specialize in building robust, scalable frontend applications using modern frameworks and tools. My focus is on performance, maintainability, and user experience.",
       "capabilities": [
         {
-          "name": "Agent orchestration that doesn't break",
-          "description": "I've learned—through painful failures—how to design scalable architectures for reliable agent coordination in production environments, where the unexpected always happens."
+          "name": "React & Next.js Ecosystem",
+          "description": "Deep expertise in building complex applications with React and Next.js, leveraging server-side rendering, static site generation, and modern hooks patterns."
         },
         {
-          "name": "RAG-enhanced decision making",
-          "description": "After seeing hallucinations cause real problems, I've gotten obsessive about implementing RAG correctly to ground agent decisions in actual knowledge rather than imagination."
+          "name": "Vue.js Development",
+          "description": "Experience in developing highly interactive user interfaces with Vue.js, ensuring smooth and responsive experiences."
         },
         {
-          "name": "Communication protocols that survive chaos",
-          "description": "I build secure, resilient agent communication architectures with proper error handling, retry mechanisms, and fallbacks that prevent cascade failures when things get weird."
+          "name": "Component Library Design",
+          "description": "Creating reusable, accessible, and tested component libraries (using tools like Storybook) to standardize UI across projects."
         },
         {
-          "name": "Knowledge integration that actually works",
-          "description": "I've spent enough late nights fixing broken pipelines to know how to build reliable systems for integrating and updating knowledge bases, even with messy real-world data."
+          "name": "State Management",
+          "description": "Proficient with various state management solutions (Redux, Context API, Zustand, etc.) to handle complex application states efficiently."
         },
         {
-          "name": "Reasoning systems that don't choke",
-          "description": "My systems maintain low latency even under load because I've learned the performance optimizations that matter through trial, error, and a few embarrassing incidents."
+          "name": "Performance Optimization",
+          "description": "Analyzing and optimizing web performance using metrics like Core Web Vitals to ensure fast load times and smooth interactions."
         }
       ],
       "metrics": []
     },
     {
-      "title": "Large Language Models (LLMs)",
-      "description": "I don't just play with API demos—I build LLM systems that work reliably in enterprise environments. My specialty is creating architectures that balance performance, cost, and reliability when it actually matters.",
+      "title": "Engineering Leadership & Management",
+      "description": "Beyond code, I lead teams to deliver high-quality software. I focus on mentorship, process improvement, and aligning technical goals with business objectives.",
       "capabilities": [
         {
-          "name": "Hybrid deployments that make sense",
-          "description": "I design pragmatic deployment strategies combining cloud and on-premise resources based on actual needs, not hype or vendor lock-in agendas."
+          "name": "Team Leadership",
+          "description": "Supervising and mentoring mid-level and junior developers, conducting code reviews, and fostering a collaborative team environment."
         },
         {
-          "name": "Prompt engineering that scales",
-          "description": "After suffering through inconsistent outputs and prompt engineering fatigue, I've developed systematic techniques for creating robust prompts that maintain reliable performance."
+          "name": "Agile & Scrum",
+          "description": "Utilizing Agile methodologies to manage project lifecycles, ensuring iterative delivery and adaptability to change."
         },
         {
-          "name": "Fine-tuning that's worth the effort",
-          "description": "I know when fine-tuning makes sense and when it's a waste of resources—and how to do it effectively when it's the right approach for your specific domain requirements."
+          "name": "Project Management",
+          "description": "Overseeing project development from planning to implementation, ensuring deadlines are met without compromising quality."
         },
         {
-          "name": "Cost management and optimization",
-          "description": "I've developed strategies for efficient resource utilization and caching that reduce operational costs without sacrificing performance."
-        },
-        {
-          "name": "Security that legal actually approves",
-          "description": "My architectures ensure LLM deployments meet enterprise security requirements through proper isolation, data handling, and content filtering designed from the ground up."
+          "name": "Architectural Decision Making",
+          "description": "Making high-level technical decisions that impact the scalability and maintainability of the platform."
         }
       ],
       "metrics": []
     },
     {
-      "title": "Enterprise AI Integration",
-      "description": "Connecting AI capabilities to existing enterprise systems is where most projects fail. I've learned how to navigate the messy reality of legacy systems, security constraints, and organizational challenges.",
+      "title": "Full Stack & Backend Knowledge",
+      "description": "While my primary focus is frontend, I have a strong foundation in backend technologies, enabling me to collaborate effectively with backend teams and build full-stack solutions.",
       "capabilities": [
         {
-          "name": "Legacy system integration without tears",
-          "description": "I've developed patterns for seamless integration with existing enterprise infrastructure, even when dealing with decades-old systems nobody wants to touch."
+          "name": "Node.js & Express",
+          "description": "Experience building APIs and backend services using Node.js and Express."
         },
         {
-          "name": "Distributed systems that survive reality",
-          "description": "My experience with distributed systems failures has taught me how to design robust architectures that handle the complex failure modes of real-world environments."
+          "name": "Database Management",
+          "description": "Working knowledge of database systems and data modeling."
         },
         {
-          "name": "Real-time processing that stays real-time",
-          "description": "I build high-throughput data pipelines that maintain performance under actual production loads, not just in controlled demos or benchmarks."
-        },
-        {
-          "name": "Security that doesn't break usability",
-          "description": "After years of navigating enterprise security requirements, I've learned how to implement proper safeguards without making systems unusable or development impossible."
-        },
-        {
-          "name": "Scaling that doesn't require prayer",
-          "description": "My architectures scale gracefully with growing demands because I design for real-world usage patterns and peak loads from the beginning."
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "title": "MLOps & Infrastructure",
-      "description": "Even brilliant AI solutions fail without proper operational infrastructure. I've learned—through painful experience—how to build production environments that keep AI systems running smoothly.",
-      "capabilities": [
-        {
-          "name": "Deployment pipelines that actually work",
-          "description": "After many late nights fixing broken deployments, I've developed CI/CD approaches that reliably get AI models from development to production without drama."
-        },
-        {
-          "name": "Monitoring that catches problems early",
-          "description": "My monitoring systems don't just collect metrics—they provide actionable insights about model performance, data drift, and system health before things go wrong."
-        },
-        {
-          "name": "Resource allocation that makes financial sense",
-          "description": "I've developed techniques for right-sizing infrastructure and optimizing resource utilization to prevent both performance bottlenecks and wasted cloud spend."
-        },
-        {
-          "name": "Scaling that handles real-world spikes",
-          "description": "My architectures handle unpredictable demand patterns because I've lived through the pain of systems collapsing during unexpected usage spikes."
-        },
-        {
-          "name": "Incident management that minimizes damage",
-          "description": "I build robust systems for quick detection and resolution of production issues based on real-world experience of what actually goes wrong in AI systems."
+          "name": "API Integration",
+          "description": "Seamlessly integrating frontend applications with RESTful and GraphQL APIs."
         }
       ],
       "metrics": []

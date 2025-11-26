@@ -12,26 +12,26 @@
     }
   },
   "hero": {
-    "title": "Reflections on Implementation & Thinking",
-    "subtitle": "Perspectives From Experience",
+    "title": "Engineering Insights & Thoughts",
+    "subtitle": "Perspectives From the Frontend",
     "heading": "My Field Notes & Observations",
-    "description": "Thoughts on implementation challenges, deliberate thinking, and the gap between theory and practice. These are the reflections that come from years of solving real problems in complex systems."
+    "description": "Thoughts on frontend architecture, engineering leadership, and the evolving web landscape. Reflections from solving real problems in complex applications."
   },
   "filters": {
-    "categories": ["All", "Thinking", "Engineering", "Perspective"],
+    "categories": ["All", "Frontend", "Leadership", "Architecture"],
     "searchPlaceholder": "What are you looking for?",
     "clearFiltersText": "Clear filters",
     "noResultsText": "No matching posts found. Try broadening your search."
   },
   "newsletter": {
     "badge": "Monthly Updates",
-    "title": "AI That Actually Works",
-    "description": "Join my technical newsletter for practical insights on AI implementation—focused on what really works in production, not what looks good in demos. I share the hard lessons so you don't have to learn them yourself.",
+    "title": "Frontend & Leadership Insights",
+    "description": "Join my newsletter for practical insights on frontend architecture and engineering management. I share lessons learned from leading teams and building scalable systems.",
     "emailPlaceholder": "Your email address",
-    "buttonText": "Count me in",
+    "buttonText": "Subscribe",
     "loadingText": "Subscribing...",
     "successText": "You're in!",
     "errorText": "Let's try again",
-    "socialProof": "Trusted by engineers and technical leaders who prefer reality over hype"
+    "socialProof": "Join other engineers and technical leaders"
   }
 }

@@ -1,205 +1,122 @@
 {
   "hero": {
-    "badge": "AI Architect & Implementation Specialist",
-    "title": "Turning AI Concepts Into Working Systems",
-    "subtitle": "Solutions That Actually Work in Production",
-    "description": "After 8 years building AI systems, I've learned what actually works. My approach combines proven architectural patterns with pragmatic implementation, prioritizing AI systems that solve real problems with clear documentation and robust code.",
+    "badge": "Lead Frontend Developer & Engineering Manager",
+    "title": "Building Scalable, High-Performance Web Platforms",
+    "subtitle": "Bridging Design and Engineering with Modern Frontend Architectures",
+    "description": "Hi! I'm Adonay Rodríguez, a Lead Frontend Developer & Engineering Manager based in Madrid. My expertise spans React, Next.js, and Vue, focusing on building scalable, high-performance, and visually stunning user experiences. I bridge the gap between design and engineering, ensuring every project meets technical requirements while pushing the boundaries of innovation.",
     "cta": {
-      "primary": "View production projects",
-      "secondary": "Explore my approach"
+      "primary": "View my work",
+      "secondary": "About me"
     }
   },
   "brands": {
-    "title": "Technical Collaboration Experience",
+    "title": "Experience & Certifications",
     "companies": [
+      {
+        "name": "Atlax 360",
+        "logo": "atlax360"
+      },
+      {
+        "name": "NEOLAND",
+        "logo": "neoland"
+      },
+      {
+        "name": "Meta Frontend",
+        "logo": "meta"
+      },
       {
         "name": "Google",
         "logo": "google"
-      },
-      {
-        "name": "BBVA",
-        "logo": "bbva"
-      },
-      {
-        "name": "Santander",
-        "logo": "santander"
-      },
-      {
-        "name": "Bankinter",
-        "logo": "bankinter"
-      },
-      {
-        "name": "Sanitas",
-        "logo": "sanitas"
-      },
-      {
-        "name": "Decathlon",
-        "logo": "decathlon"
-      },
-      {
-        "name": "Telepizza",
-        "logo": "telepizza"
-      },
-      {
-        "name": "Sanytol",
-        "logo": "sanytol"
       }
     ]
   },
   "expertise": {
-    "title": "My AI Journey",
-    "mainDescription": "I've been building software for 18 years, with AI focus since 2015. Starting with early TensorFlow models, I moved through image classification, NLP, and recommendation systems to modern LLM architectures. The real challenge has been making these systems work reliably in corporate environments with their constraints, legacy systems, and security requirements. Through extensive production experience, I've learned what it takes to build systems that actually work.",
+    "title": "My Journey",
+    "mainDescription": "With years of hands-on coding and leadership, I've transitioned from building customized web solutions as a freelancer to leading frontend teams at Atlax 360. I thrive on problem-solving, creating efficient solutions, and mentoring developers. Whether it's architecting robust frontend systems or leading high-performance teams, I'm dedicated to staying at the forefront of frontend technologies.",
     "areas": [
       {
         "number": "1",
-        "title": "LLMs in Enterprise Environments",
-        "description": "I've learned to optimize costs in LLM systems through experience. Proper caching, model selection, and architecture decisions can significantly reduce operational costs. I focus on practical optimizations that balance performance with budget constraints."
+        "title": "Scalable Frontend Architectures",
+        "description": "I design and optimize scalable frontend architectures using React, Next.js, and Vue. My focus is on creating maintainable, high-performance codebases that can grow with the business."
       },
       {
         "number": "2",
-        "title": "RAG Systems That Don't Hallucinate",
-        "description": "RAG systems need careful design to avoid hallucinations and ensure reliable information retrieval. I've built systems for legal and financial document analysis that handle large document collections with high accuracy. The key is proper chunking, embedding strategies, and retrieval validation."
+        "title": "High-Performance Teams",
+        "description": "As a Lead Frontend Developer, I supervise and mentor mid-level and junior developers, ensuring high-quality project delivery and fostering a culture of continuous improvement."
       },
       {
         "number": "3",
-        "title": "Agents That Actually Do Something Useful",
-        "description": "I build agent systems that automate real workflows, not just demos. From contract processing in insurance to security monitoring systems, I focus on practical automation that handles edge cases and failures gracefully."
+        "title": "Agile & Product Management",
+        "description": "I oversee project development from planning to implementation, utilizing Agile methodologies and Scrum to ensure deadlines and quality standards are met."
       },
       {
         "number": "4",
-        "title": "Infrastructure That Doesn't Break (Usually)",
-        "description": "Production reliability requires proper observability and monitoring. I build CI/CD pipelines and monitoring systems that catch issues early. There's a big difference between a proof of concept and a system that runs reliably 24/7."
+        "title": "Modern Tech Stack",
+        "description": "I continuously adopt new technologies to stay ahead of frontend trends, working with tools like TypeScript, Tailwind CSS, and various state management libraries to deliver top-tier results."
       }
     ],
-    "conclusion": "Throughout these years, I've realized that technical excellence isn't about using the latest trendy technology, but about building solid architectures that solve real problems. My approach mixes innovation with pragmatism: each system I design seeks to balance advanced capabilities with robust engineering fundamentals. The detailed documentation I provide isn't just another deliverable, but a tool for teams to truly understand architectural decisions and maintain the system when I'm no longer there (because tribal knowledge is the enemy of maintainability)."
+    "conclusion": "My goal is to build web platforms that not only function flawlessly but also provide an exceptional user experience. I believe in the power of clean code, robust architecture, and effective team collaboration to drive innovation and business success."
   },
   "valueProposition": {
     "title": "How I Work",
     "items": [
       {
-        "title": "Structured Process (Without Bureaucracy)",
-        "description": "I follow a systematic development approach with just the right documentation—neither novels nobody reads nor total chaos. Architecture diagrams and implementation details allow for progress tracking and decision-making without wasting weeks in meetings."
+        "title": "Bridge Between Design & Engineering",
+        "description": "I translate design concepts into pixel-perfect, functional code, ensuring technical feasibility without compromising the visual vision."
       },
       {
-        "title": "Implementation With Common Sense",
-        "description": "My goal is to build AI systems that actually work, not to impress with buzzwords. From LLMs to traditional ML systems, I prefer robust implementations optimized for real performance and long-term maintainability."
+        "title": "Leadership & Mentorship",
+        "description": "I empower my team through code reviews, mentoring, and knowledge sharing, helping them grow and deliver their best work."
       },
       {
-        "title": "Documentation That Serves (Not Pretty PowerPoints)",
-        "description": "I document every architectural decision and implementation pattern practically. My goal is to ensure that any reasonably competent developer can understand and maintain the system without needing to call me at 3 AM (though I also answer at those hours if necessary)."
+        "title": "Performance-First Mindset",
+        "description": "I prioritize performance optimization, accessibility, and best practices in every line of code I write or review."
       },
       {
-        "title": "Measurable Results (Without Tricks)",
-        "description": "I provide implementation metrics and performance benchmarks that demonstrate system quality, with technical KPIs that matter to engineering teams, not just pretty numbers for executive presentations."
+        "title": "Problem-Solving Focus",
+        "description": "I approach challenges with a solution-oriented mindset, finding efficient and effective ways to overcome technical hurdles."
       }
     ]
   },
   "newsletter": {
-    "badge": "Monthly Newsletter",
-    "title": "AI Architecture & Implementation",
-    "description": "Join technical leaders receiving monthly insights on AI architecture, practical implementation patterns, and emerging techniques I'm using in enterprise systems. Zero spam, 100% practical content.",
+    "badge": "Stay Updated",
+    "title": "Frontend Engineering Insights",
+    "description": "Sharing thoughts on frontend architecture, React/Next.js best practices, and engineering leadership. No spam, just practical insights.",
     "emailPlaceholder": "your@email.com",
     "buttonText": "Subscribe",
-    "features": ["Monthly technical digest", "Implementation patterns", "No spam, I promise"]
+    "features": ["Architecture patterns", "Leadership tips", "Modern frontend trends"]
   },
   "featuredPosts": {
     "badge": "Technical Blog",
-    "title": "Implementation Insights",
-    "description": "Technical deep dives into real-world software engineering challenges, lessons learned from failures, and pragmatic approaches to building reliable systems.",
-    "posts": [
-      {
-        "title": "Thinking Slowly in a Fast-Paced World",
-        "description": "Why deliberate thinking can be a superpower in our fast-paced world, and practical strategies for cultivating depth when everything demands speed.",
-        "date": "2024-01-15",
-        "readTime": "8 min",
-        "category": "Thinking",
-        "tags": ["Reflection", "Deep Work", "Focus", "Decision Making"],
-        "slug": "thinking-slowly"
-      },
-      {
-        "title": "Learning From Failure: My Implementation Mistakes",
-        "description": "A candid reflection on technical implementation failures I've experienced, the lessons they taught me, and how intentional failure analysis improves engineering.",
-        "date": "2024-01-10",
-        "readTime": "10 min",
-        "category": "Engineering",
-        "tags": ["Lessons Learned", "System Design", "Resilience"],
-        "slug": "learning-from-failure"
-      },
-      {
-        "title": "The Gap Between Theory and Practice in Tech",
-        "description": "Exploring the often surprising distance between theoretical models and real-world implementation challenges in technology, with strategies for bridging the divide.",
-        "date": "2024-01-05",
-        "readTime": "12 min",
-        "category": "Perspective",
-        "tags": ["Implementation", "Theory", "Pragmatism", "Experience"],
-        "slug": "theory-practice-gap"
-      }
-    ]
+    "title": "Engineering Thoughts",
+    "description": "Deep dives into frontend challenges, lessons learned from leading teams, and explorations of new web technologies.",
+    "posts": []
   },
   "cta": {
-    "title": "Need an AI System That Actually Works?",
-    "description": "Explore my approach to implementing production-ready AI systems through robust architecture and systematic implementation, without empty promises or fantasy solutions.",
-    "buttonText": "View Implemented Projects",
-    "secondaryText": "Check Availability"
+    "title": "Looking for a Lead Frontend Developer?",
+    "description": "I'm always open to discussing new opportunities to build amazing web platforms and lead high-performing teams.",
+    "buttonText": "Get in Touch",
+    "secondaryText": "View Profile"
   },
   "contact": {
-    "title": "Let's Talk",
-    "description": "I specialize in implementing AI systems that actually work, with technical excellence and measurable performance, without empty promises or PowerPoint solutions.",
+    "title": "Let's Connect",
+    "description": "Feel free to reach out if you want to discuss frontend architecture, engineering leadership, or just say hello.",
     "getInTouch": {
       "title": "Contact",
       "email": {
-        "text": "contact@petruarakiss.com",
-        "href": "mailto:contact@petruarakiss.com"
+        "text": "adonaydaniel16@gmail.com",
+        "href": "mailto:adonaydaniel16@gmail.com"
       },
       "linkedin": {
         "text": "Connect on LinkedIn",
-        "href": "https://linkedin.com/in/petruarakiss"
+        "href": "https://www.linkedin.com/in/adonayrodriguez91"
       }
-    },
-    "availableFor": {
-      "title": "Areas of Expertise",
-      "services": [
-        "AI System Architecture",
-        "LLM/RAG Implementation",
-        "AI Infrastructure Optimization",
-        "Troublesome Project Rescue"
-      ]
     }
   },
   "featuredProjects": {
-    "title": "Featured Projects",
-    "description": "A selection of enterprise AI implementations showcasing my ability to build scalable, production-ready systems with solid architecture and tangible results.",
+    "title": "Featured Work",
+    "description": "A selection of projects showcasing my expertise in building scalable frontend applications and leading development teams.",
     "viewAllText": "View all projects",
-    "items": [
-      {
-        "title": "LLM Platform for a Financial Institution",
-        "description": "Designed and implemented an LLM orchestration system for financial document analysis with asynchronous processing and comprehensive monitoring.",
-        "impact": "Significant cost reduction",
-        "tags": ["LLMs", "RAG", "Async Processing", "MLOps"],
-        "date": "2024-01",
-        "challenge": "The client needed to process large volumes of financial documents daily. Their existing rule-based system was missing important information and manual processes were inconsistent.",
-        "solution": [
-          "Designed a two-tier architecture combining specialized LLMs for different document types",
-          "Built a custom RAG system with domain-specific chunking and embedding strategies",
-          "Implemented an asynchronous processing pipeline for concurrent request handling",
-          "Developed a caching system to reduce API costs",
-          "Created comprehensive monitoring and alerting"
-        ]
-      },
-      {
-        "title": "Knowledge Management System I Fixed",
-        "description": "Redesigned a RAG-based knowledge retrieval system with improved architecture for better information access across departments.",
-        "impact": "Improved accuracy and performance",
-        "tags": ["Vector DBs", "RAG", "Enterprise Search"],
-        "date": "2023-12"
-      },
-      {
-        "title": "AI Training Pipeline",
-        "description": "Developed an automated data processing and model training pipeline with comprehensive documentation and efficient workflows.",
-        "impact": "Faster training cycles",
-        "tags": ["MLOps", "Training", "Documentation"],
-        "date": "2023-11"
-      }
-    ]
+    "items": []
   }
 }
