@@ -38,12 +38,12 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
           <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-accent/20 bg-gradient-to-br from-accent/20 to-accent/5">
             {/* Placeholder avatar with initials */}
             <div className="w-full h-full flex items-center justify-center text-2xl sm:text-3xl font-bold text-accent">
-              PA
+              AR
             </div>
             {/* If you have an actual photo, uncomment this:
             <Image
-              src="/images/petru-avatar.jpg"
-              alt="Petru Arakiss"
+              src="/images/adonay-avatar.jpg"
+              alt="Adonay Rodriguez"
               fill
               className="object-cover"
             />
@@ -62,57 +62,56 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
             <div>
               <h3 className="text-xl font-display font-light text-white mb-1">
-                Petru Arakiss
-              </h3>
-              <p className="text-sm text-accent font-mono">
-                AI Architect & Implementation Specialist
-              </p>
-            </div>
-            
-            {/* Follow button */}
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={handleFollow}
-              className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 ${
-                isFollowing
-                  ? "bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20"
-                  : "bg-accent text-black hover:bg-accent-light"
-              }`}
-            >
-              {isFollowing ? "Following" : "Follow"}
-            </motion.button>
-          </div>
-
-          {/* Bio */}
-          {variant === "full" && (
-            <p className="text-gray-300 mb-4 leading-relaxed">
-              Building AI systems that actually work in production since 2015. 
-              From failed TensorFlow experiments to enterprise-scale LLM platforms. 
-              I write about the gap between AI demos and production reality, sharing 
-              lessons from 19 years in the trenches.
+              Adonay Rodriguez
+            </h3>
+            <p className="text-sm text-accent font-mono">
+              Lead Frontend Developer & Engineering Manager
             </p>
-          )}
-
-          {/* Stats */}
-          <div className="flex flex-wrap gap-4 mb-4 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-accent font-mono">18+</span>
-              <span className="text-gray-400">years coding</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-accent font-mono">8+</span>
-              <span className="text-gray-400">years in AI</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-accent font-mono">43</span>
-              <span className="text-gray-400">articles</span>
-            </div>
           </div>
+          
+          {/* Follow button */}
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={handleFollow}
+            className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 ${
+              isFollowing
+                ? "bg-accent/10 text-accent border border-accent/20 hover:bg-accent/20"
+                : "bg-accent text-black hover:bg-accent-light"
+            }`}
+          >
+            {isFollowing ? "Following" : "Follow"}
+          </motion.button>
+        </div>
+
+        {/* Bio */}
+        {variant === "full" && (
+          <p className="text-gray-300 mb-4 leading-relaxed">
+            Frontend Developer & Engineering Manager with 6+ years of experience. 
+            Passionate about building scalable, high-performance web platforms 
+            and leading engineering teams to success.
+          </p>
+        )}
+
+        {/* Stats */}
+        <div className="flex flex-wrap gap-4 mb-4 text-sm">
+          <div className="flex items-center gap-2">
+            <span className="text-accent font-mono">6+</span>
+            <span className="text-gray-400">years exp</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-accent font-mono">Front</span>
+            <span className="text-gray-400">Architecture</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-accent font-mono">Lead</span>
+            <span className="text-gray-400">Engineering</span>
+          </div>
+        </div>
 
           {/* Social links */}
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="https://twitter.com/petruarakiss"
+              href="https://twitter.com/adonayrodriguez"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all duration-300 group"
@@ -122,7 +121,7 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
             </Link>
             
             <Link
-              href="https://linkedin.com/in/petruarakiss"
+              href="https://linkedin.com/in/adonayrodriguez"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all duration-300 group"
@@ -132,7 +131,7 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
             </Link>
             
             <Link
-              href="https://github.com/Arakiss"
+              href="https://github.com/adonayrodriguez"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all duration-300 group"
@@ -142,7 +141,7 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
             </Link>
             
             <Link
-              href="mailto:contact@petruarakiss.com"
+              href="mailto:contact@adonayrodriguez.com"
               className="flex items-center gap-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all duration-300 group"
             >
               <Mail className="w-4 h-4 text-gray-400 group-hover:text-accent" />
@@ -159,7 +158,7 @@ export function AuthorCard({ variant = "full" }: AuthorCardProps) {
             href="/blog"
             className="inline-flex items-center gap-2 text-accent hover:text-accent-light transition-colors group"
           >
-            <span className="font-mono text-sm">More articles by Petru</span>
+            <span className="font-mono text-sm">More articles by Adonay</span>
             <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>

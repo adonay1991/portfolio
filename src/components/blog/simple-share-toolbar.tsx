@@ -25,7 +25,7 @@ export function SimpleShareToolbar({ title, description }: SimpleShareToolbarPro
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
   const handleShare = (platform: string) => {
-    const text = `"${title}" by Petru Arakiss`;
+    const text = `"${title}" by Adonay Rodriguez`;
     
     switch (platform) {
       case "twitter":
