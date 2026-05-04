@@ -54,6 +54,10 @@
         {
           "name": "Security Hardening",
           "description": "HMAC-signed identifiers with rotation, secret management, PII redaction, branch-protected deploy environments and audit punch lists."
+        },
+        {
+          "name": "Cloud & Edge Platforms",
+          "description": "Production deployments on Cloudflare Workers (with Hyperdrive), Vercel, Fly.io and Supabase. Environment-scoped secrets, branch-protected deploys and rollback-friendly releases."
         }
       ],
       "metrics": []
