@@ -1,48 +1,50 @@
 {
   "hero": {
     "title": "About Me",
-    "subtitle": "Frontend Developer & Engineering Manager"
+    "subtitle": "Senior Software Engineer · Madrid"
   },
   "sections": [
     {
       "id": "professional-journey",
       "title": "My Journey",
       "content": [
-        "Hi! I'm Adonay Rodríguez, a Lead Frontend Developer & Engineering Manager with a strong passion for crafting cutting-edge web platforms. My expertise spans React, Next.js, and Vue, where I focus on building scalable, high-performance, and visually stunning user experiences.",
-        "With years of hands-on coding and leadership, I bridge the gap between design and engineering, ensuring every project not only meets technical requirements but also pushes the boundaries of innovation. I thrive on problem-solving, creating efficient solutions, and leading frontend teams to success.",
-        "Whether it’s architecting robust frontend systems or mentoring mid/junior developers, I’m dedicated to staying at the forefront of frontend technologies, always ready to adopt new methodologies to deliver top-tier results."
+        "Hi! I'm Adonay Rodríguez, a senior software engineer with 7 years building production fintech and B2B systems in Spain. I started as a frontend developer in Venezuela, moved to Madrid, and grew into leading frontend architecture at Atlax360.",
+        "Over the last few years I've expanded beyond the UI layer: in parallel as an independent engineer, I design and own REST/JSON APIs over heterogeneous legacy SOAP/XML providers — an Anti-Corruption Layer with full lifecycle ownership, from OpenAPI contract to production deployment.",
+        "I work end-to-end across TypeScript: Next.js with App Router and RSC, Hono and Cloudflare Workers on the API side, Drizzle and PostgreSQL underneath, and AI integration (RAG, voice agents, automation) where it adds real value."
       ]
     },
     {
       "id": "technical-expertise",
       "title": "What I Bring to the Table",
       "content": [
-        "I specialize in frontend technologies and architecture, not just writing code. My experience includes rebuilding systems under pressure, optimizing costs, and ensuring high performance in production environments. I believe that robust architecture and efficient solutions are key to business success.",
-        "My expertise includes React, Next.js, Vue, Node.js, and scalable frontend architectures. I am also experienced in Agile methodologies, Scrum, and project management, ensuring timely and high-quality delivery."
+        "I own features from schema to UI to deployment. I'm comfortable navigating frontend, backend, infra and security without handoff overhead — and I push back on technical decisions when they don't hold up.",
+        "Day-to-day I work with React 19, Next.js, Hono, Cloudflare Workers (with Hyperdrive), Supabase, PostgreSQL, Drizzle, Bun monorepos, Vitest, and CI/CD on GitHub Actions and Azure DevOps. I've shipped pre-production security hardening — HMAC-signed identifiers, secret rotation, PII redaction, RLS policies, branch-protected deploys.",
+        "I also build and maintain my own AI development platform on top of Claude Code and Codex CLI: custom skills, specialized subagents, dual-agent adversarial review (Claude creates, Codex reviews) and persistent memory via the Engram MCP — a productivity stack I rely on daily."
       ]
     },
     {
       "id": "experience-timeline",
       "title": "Experience",
       "achievements": [
-        "Lead Frontend Developer at Atlax 360 (Jan 2024 - Present): Leading the Frontend Platform team, designing scalable architectures, and supervising project delivery.",
-        "Frontend Developer at Atlax 360 (Oct 2021 - Jan 2024): Developed optimized, reusable components and implemented complex UI/UX solutions.",
-        "Freelance Software Engineer (Jun 2019 - May 2021): Developed customized web solutions for various clients using React, Vue, and Node.js."
+        "Senior Software Engineer at Atlax360 (2020 - Present): Lead frontend architect on enterprise B2B platforms. Built AI-assisted human-review platform, voice agent and enterprise RAG assistant. Established monorepo conventions, code review and CI/CD practices.",
+        "Independent Software Engineer / Freelance (2024 - Present, in parallel): Designed and shipped a REST/JSON Anti-Corruption Layer over heterogeneous legacy SOAP/XML providers. Owned full lifecycle: OpenAPI contracts, provider adapters, booking state machine, security hardening (HMAC, RLS, secret rotation) and deployments to Fly.io.",
+        "Frontend Developer (2018 - 2020): Built customer-facing web applications for financial services in Venezuela. Responsive interfaces, performance improvements and shared component libraries."
       ]
     },
     {
       "id": "education-certifications",
       "title": "Education & Certifications",
       "content": [
-        "Full-Stack Bootcamp (MEAN Stack) - NEOLAND (2020 - 2021)",
-        "Licenciatura, Negocios internacionales/Comercio internacional - Universidad 'Alejandro de Humboldt' (2013 - 2016)",
-        "Certifications: JavaScript Algorithms and Data Structures, Meta Front-End Developer, Google Project Management, Meta Back-End Developer."
+        "Software Engineering studies — Venezuela (relocated to Spain before completion)",
+        "Full-Stack Bootcamp (MEAN Stack) — NEOLAND, Madrid (2020 - 2021)",
+        "Certifications: Meta Front-End Developer · Meta Back-End Developer · Google Project Management · JavaScript Algorithms and Data Structures",
+        "Languages: Spanish (native) · English (B2 — professional working proficiency)"
       ]
     }
   ],
   "cta": {
     "title": "Let's Build Something Great Together",
-    "description": "Whether you need a robust frontend architecture or a leader for your engineering team, I'm here to help.",
+    "description": "Whether you need scalable architecture end-to-end, an integration layer over legacy systems, or AI built into a real product — I'm here to help.",
     "buttonText": "Contact Me",
     "buttonHref": "/contact"
   }

@@ -1,7 +1,7 @@
 {
   "logo": {
     "text": "adonayrodriguez",
-    "description": "Lead Frontend Developer & Engineering Manager. Crafting cutting-edge web platforms with React, Next.js, and Vue."
+    "description": "Senior Software Engineer · Frontend-leaning Full-Stack. Building scalable platforms end-to-end with React, Next.js, Hono and Cloudflare Workers."
   },
   "navigation": {
     "title": "Navigation",
@@ -17,21 +17,24 @@
   "connect": {
     "title": "Connect",
     "links": [
-      { "name": "LinkedIn", "href": "https://www.linkedin.com/in/adonayrodriguez91" },
-      { "name": "GitHub", "href": "https://github.com/adonayrodriguez" },
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/in/adonay-rodriguez91/"
+      },
+      { "name": "GitHub", "href": "https://github.com/adonay1991" },
       { "name": "Email", "href": "mailto:adonaydaniel16@gmail.com" }
     ]
   },
   "insights": {
     "title": "Technical Insights",
-    "description": "Thoughts on frontend architecture, leadership, and modern web development trends.",
+    "description": "Thoughts on full-stack architecture, AI integration, and modern web development.",
     "cta": {
       "text": "Read Articles",
       "href": "/blog"
     }
   },
   "legal": {
-    "copyright": "© 2024 Adonay Rodriguez. All rights reserved.",
+    "copyright": "© 2026 Adonay Rodríguez. All rights reserved.",
     "links": [
       { "name": "Privacy Policy", "href": "/privacy" },
       { "name": "Terms of Service", "href": "/terms" }

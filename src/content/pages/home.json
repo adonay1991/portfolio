@@ -1,9 +1,9 @@
 {
   "hero": {
-    "badge": "Lead Frontend Developer & Engineering Manager",
-    "title": "Building Scalable, High-Performance Web Platforms",
-    "subtitle": "Bridging Design and Engineering with Modern Frontend Architectures",
-    "description": "Hi! I'm Adonay Rodríguez, a Lead Frontend Developer & Engineering Manager based in Madrid. My expertise spans React, Next.js, and Vue, focusing on building scalable, high-performance, and visually stunning user experiences. I bridge the gap between design and engineering, ensuring every project meets technical requirements while pushing the boundaries of innovation.",
+    "badge": "Senior Software Engineer · Frontend-leaning Full-Stack",
+    "title": "Building Scalable Platforms End-to-End",
+    "subtitle": "From schema and APIs to UI, with AI integrated where it matters",
+    "description": "Hi! I'm Adonay Rodríguez, a senior software engineer based in Madrid with 7 years building production fintech and B2B systems. I lead frontend architecture at Atlax360 and, in parallel as an independent engineer, design and own REST/JSON APIs over heterogeneous legacy SOAP/XML providers — full lifecycle from contract design to production deployment. End-to-end TypeScript across Next.js, Hono, Drizzle and Cloudflare Workers, with AI integration (RAG, voice agents, automation pipelines) where it adds real value.",
     "cta": {
       "primary": "View my work",
       "secondary": "About me"
@@ -32,75 +32,79 @@
   },
   "expertise": {
     "title": "My Journey",
-    "mainDescription": "With years of hands-on coding and leadership, I've transitioned from building customized web solutions as a freelancer to leading frontend teams at Atlax 360. I thrive on problem-solving, creating efficient solutions, and mentoring developers. Whether it's architecting robust frontend systems or leading high-performance teams, I'm dedicated to staying at the forefront of frontend technologies.",
+    "mainDescription": "After years coding and leading frontend teams at Atlax360, I expanded into owning backend services end-to-end as an independent engineer. Today I work across the full stack: REST/JSON APIs, Anti-Corruption Layers over legacy SOAP/XML providers, real-time enterprise dashboards, and AI-integrated products. I also build and maintain my own AI development platform on top of Claude Code and Codex CLI to ship faster.",
     "areas": [
       {
         "number": "1",
-        "title": "Scalable Frontend Architectures",
-        "description": "I design and optimize scalable frontend architectures using React, Next.js, and Vue. My focus is on creating maintainable, high-performance codebases that can grow with the business."
+        "title": "Frontend Architecture",
+        "description": "Scalable Next.js (App Router · RSC) and React 19 architectures with TypeScript end-to-end, Tailwind, shadcn/ui, TanStack Query and Zod. Focused on performance, accessibility and maintainable codebases."
       },
       {
         "number": "2",
-        "title": "High-Performance Teams",
-        "description": "As a Lead Frontend Developer, I supervise and mentor mid-level and junior developers, ensuring high-quality project delivery and fostering a culture of continuous improvement."
+        "title": "Backend & API Design",
+        "description": "REST/JSON APIs on Hono and Cloudflare Workers, PostgreSQL with Drizzle ORM, OpenAPI contracts and Anti-Corruption Layers absorbing legacy SOAP/XML providers. Security hardening, RLS policies and HMAC-signed identifiers."
       },
       {
         "number": "3",
-        "title": "Agile & Product Management",
-        "description": "I oversee project development from planning to implementation, utilizing Agile methodologies and Scrum to ensure deadlines and quality standards are met."
+        "title": "AI Integration & Tooling",
+        "description": "Production AI features with OpenAI and Vercel AI SDK: RAG, voice agents, streaming, tool calling. I also build my own daily-driver AI platform — custom Claude Code skills, subagents and dual-agent (Claude + Codex) adversarial review with persistent memory via Engram."
       },
       {
         "number": "4",
-        "title": "Modern Tech Stack",
-        "description": "I continuously adopt new technologies to stay ahead of frontend trends, working with tools like TypeScript, Tailwind CSS, and various state management libraries to deliver top-tier results."
+        "title": "Engineering Leadership",
+        "description": "Lead frontend architect on enterprise B2B platforms. Code reviews, mentoring, monorepo conventions with Bun, branch-based deploy policies, CI/CD on GitHub Actions and Azure DevOps."
       }
     ],
-    "conclusion": "My goal is to build web platforms that not only function flawlessly but also provide an exceptional user experience. I believe in the power of clean code, robust architecture, and effective team collaboration to drive innovation and business success."
+    "conclusion": "My goal is to ship platforms that work end-to-end: clean contracts, secure backends, fast UIs, and AI used with judgement — not for show."
   },
   "valueProposition": {
     "title": "How I Work",
     "items": [
       {
-        "title": "Bridge Between Design & Engineering",
-        "description": "I translate design concepts into pixel-perfect, functional code, ensuring technical feasibility without compromising the visual vision."
+        "title": "End-to-End Ownership",
+        "description": "I own features from schema to UI to deployment. Comfortable navigating frontend, backend, infra and security without handoff overhead."
       },
       {
-        "title": "Leadership & Mentorship",
-        "description": "I empower my team through code reviews, mentoring, and knowledge sharing, helping them grow and deliver their best work."
+        "title": "Push-Back With Reasoning",
+        "description": "I defend technical decisions with stakeholders when needed — like keeping a public REST/JSON contract instead of exposing legacy SOAP outward."
       },
       {
-        "title": "Performance-First Mindset",
-        "description": "I prioritize performance optimization, accessibility, and best practices in every line of code I write or review."
+        "title": "Security as Default",
+        "description": "Pre-prod audits, HMAC signing, secret rotation, PII redaction and branch-protected deploys are part of the baseline, not an afterthought."
       },
       {
-        "title": "Problem-Solving Focus",
-        "description": "I approach challenges with a solution-oriented mindset, finding efficient and effective ways to overcome technical hurdles."
+        "title": "AI Where It Helps",
+        "description": "I integrate AI in products and in my own workflow with discipline — RAG, voice agents, custom skills and dual-agent review — never as a gimmick."
       }
     ]
   },
   "newsletter": {
     "badge": "Stay Updated",
-    "title": "Frontend Engineering Insights",
-    "description": "Sharing thoughts on frontend architecture, React/Next.js best practices, and engineering leadership. No spam, just practical insights.",
+    "title": "Engineering Notes",
+    "description": "Notes on full-stack architecture, AI-assisted workflows and lessons from leading frontend teams. No spam, just practical insights.",
     "emailPlaceholder": "your@email.com",
     "buttonText": "Subscribe",
-    "features": ["Architecture patterns", "Leadership tips", "Modern frontend trends"]
+    "features": [
+      "Architecture patterns",
+      "AI workflows",
+      "Engineering leadership"
+    ]
   },
   "featuredPosts": {
     "badge": "Technical Blog",
     "title": "Engineering Thoughts",
-    "description": "Deep dives into frontend challenges, lessons learned from leading teams, and explorations of new web technologies.",
+    "description": "Deep dives into full-stack challenges, lessons learned from leading teams, and explorations of AI integration in real products.",
     "posts": []
   },
   "cta": {
-    "title": "Looking for a Lead Frontend Developer?",
-    "description": "I'm always open to discussing new opportunities to build amazing web platforms and lead high-performing teams.",
+    "title": "Looking for a Senior Engineer or Tech Lead?",
+    "description": "Open to discussing new opportunities to build scalable platforms end-to-end and lead engineering teams.",
     "buttonText": "Get in Touch",
     "secondaryText": "View Profile"
   },
   "contact": {
     "title": "Let's Connect",
-    "description": "Feel free to reach out if you want to discuss frontend architecture, engineering leadership, or just say hello.",
+    "description": "Reach out if you want to discuss full-stack architecture, AI integration, or engineering leadership.",
     "getInTouch": {
       "title": "Contact",
       "email": {
@@ -109,22 +113,22 @@
       },
       "linkedin": {
         "text": "Connect on LinkedIn",
-        "href": "https://www.linkedin.com/in/adonayrodriguez91"
+        "href": "https://www.linkedin.com/in/adonay-rodriguez91/"
       }
     },
     "availableFor": {
       "title": "Available For",
       "services": [
-        "Frontend Architecture Consulting",
-        "Technical Leadership",
-        "Code Reviews & Mentoring",
-        "Full-Stack Development"
+        "Frontend Architecture & Senior Engineering Roles",
+        "Anti-Corruption Layer & API Integration Consulting",
+        "AI Integration (RAG · Voice Agents · Tooling)",
+        "Code Reviews & Technical Mentoring"
       ]
     }
   },
   "featuredProjects": {
     "title": "Featured Work",
-    "description": "A selection of projects showcasing my expertise in building scalable frontend applications and leading development teams.",
+    "description": "A selection of projects showcasing full-stack delivery, API design over legacy systems, and AI-integrated products.",
     "viewAllText": "View all projects",
     "items": []
   }

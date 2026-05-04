@@ -1,74 +1,109 @@
 {
   "hero": {
     "title": "Technical Expertise",
-    "subtitle": "Building Scalable, Modern Web Applications"
+    "subtitle": "Full-Stack delivery · API design · AI integration · Engineering leadership"
   },
   "areas": [
     {
       "title": "Frontend Architecture & Development",
-      "description": "I specialize in building robust, scalable frontend applications using modern frameworks and tools. My focus is on performance, maintainability, and user experience.",
+      "description": "Scalable, performant frontend systems with TypeScript end-to-end. Focused on maintainability, accessibility and real-world performance — not just clean code.",
       "capabilities": [
         {
-          "name": "React & Next.js Ecosystem",
-          "description": "Deep expertise in building complex applications with React and Next.js, leveraging server-side rendering, static site generation, and modern hooks patterns."
+          "name": "Next.js & React 19",
+          "description": "App Router, React Server Components, Server Actions, streaming and parallel data fetching. Comfortable with the full Next.js 15 + React 19 stack."
         },
         {
-          "name": "Vue.js Development",
-          "description": "Experience in developing highly interactive user interfaces with Vue.js, ensuring smooth and responsive experiences."
+          "name": "Component Systems",
+          "description": "Reusable design systems on Tailwind CSS v4, shadcn/ui and Radix UI. Animations with Framer Motion and GSAP when they add value."
         },
         {
-          "name": "Component Library Design",
-          "description": "Creating reusable, accessible, and tested component libraries (using tools like Storybook) to standardize UI across projects."
+          "name": "Forms & Data on the Client",
+          "description": "TanStack Query for client-side data, React Hook Form + Zod for type-safe forms with end-to-end validation."
         },
         {
-          "name": "State Management",
-          "description": "Proficient with various state management solutions (Redux, Context API, Zustand, etc.) to handle complex application states efficiently."
+          "name": "React Native (Expo)",
+          "description": "Mobile applications with Expo Router, native modules and shared logic with the web codebase."
         },
         {
           "name": "Performance Optimization",
-          "description": "Analyzing and optimizing web performance using metrics like Core Web Vitals to ensure fast load times and smooth interactions."
+          "description": "Eliminating async waterfalls, reducing bundle size, and tuning Core Web Vitals using the Vercel React performance playbook."
         }
       ],
       "metrics": []
     },
     {
-      "title": "Engineering Leadership & Management",
-      "description": "Beyond code, I lead teams to deliver high-quality software. I focus on mentorship, process improvement, and aligning technical goals with business objectives.",
+      "title": "Backend & API Design",
+      "description": "REST/JSON APIs designed as Anti-Corruption Layers over messy legacy systems. Full lifecycle: contract, adapters, state machine, security, deploy.",
+      "capabilities": [
+        {
+          "name": "Hono & Cloudflare Workers",
+          "description": "Edge-first APIs with Hono on Cloudflare Workers, Hyperdrive for pooled Postgres connections, and clean separation between transport and domain."
+        },
+        {
+          "name": "PostgreSQL & Drizzle ORM",
+          "description": "Schema design, migrations, RLS policies, indexing and query tuning. Drizzle for type-safe queries with first-class TypeScript inference."
+        },
+        {
+          "name": "Anti-Corruption Layer Pattern",
+          "description": "Wrapping heterogeneous legacy SOAP/XML providers behind a clean public REST/JSON contract. Provider adapters, booking state machines and post-sale flows."
+        },
+        {
+          "name": "OpenAPI & Contracts",
+          "description": "OpenAPI as the source of truth — contract-first design, generated clients and adversarial validation against real provider responses."
+        },
+        {
+          "name": "Security Hardening",
+          "description": "HMAC-signed identifiers with rotation, secret management, PII redaction, branch-protected deploy environments and audit punch lists."
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "title": "AI Integration & Personal AI Platform",
+      "description": "AI built into real products with judgement, and a self-built daily-driver platform on top of Claude Code and Codex CLI to ship faster.",
+      "capabilities": [
+        {
+          "name": "Production AI Features",
+          "description": "Voice-agent platform and enterprise RAG assistant on OpenAI and Vercel AI SDK. Streaming, tool calling, persistent memory and structured outputs."
+        },
+        {
+          "name": "Custom Claude Code Skills",
+          "description": "Personal skills for iterative loops (Lisa), shipping workflows, weekly reports, fix-issue automation, deep research and systematic debugging."
+        },
+        {
+          "name": "Specialized Subagents",
+          "description": "Code-reviewer, debugger, researcher and test-runner subagents for parallel, isolated-context work that protects the main session."
+        },
+        {
+          "name": "Dual-Agent Adversarial Review",
+          "description": "Claude Code as orchestrator, Codex CLI (GPT-5) as adversarial reviewer. Claude creates → Codex reviews → Claude fixes. Independent models catch each other's blind spots."
+        },
+        {
+          "name": "Persistent Memory & MCP",
+          "description": "Engram MCP for cross-session memory, plus integrations with Azure DevOps, Cloudflare, Postgres, Telegram and others to wire AI into real workflows."
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "title": "Engineering Leadership & Practices",
+      "description": "Beyond code: leading delivery, raising the floor of the team, and shaping engineering practices that make velocity sustainable.",
       "capabilities": [
         {
           "name": "Team Leadership",
-          "description": "Supervising and mentoring mid-level and junior developers, conducting code reviews, and fostering a collaborative team environment."
+          "description": "Lead frontend architect at Atlax360. Mentoring mid-level and junior developers, structured code reviews, and a high-quality bar without bottlenecks."
         },
         {
-          "name": "Agile & Scrum",
-          "description": "Utilizing Agile methodologies to manage project lifecycles, ensuring iterative delivery and adaptability to change."
+          "name": "Stakeholder Communication",
+          "description": "Defending technical decisions with non-technical and external stakeholders — including pushing back on bad ideas with reasoning instead of friction."
         },
         {
-          "name": "Project Management",
-          "description": "Overseeing project development from planning to implementation, ensuring deadlines are met without compromising quality."
+          "name": "Engineering Practices",
+          "description": "Bun monorepos, Biome + Vitest gates, branch-based deploy policies (develop → test, main → prod), guard scripts and audit punch lists."
         },
         {
-          "name": "Architectural Decision Making",
-          "description": "Making high-level technical decisions that impact the scalability and maintainability of the platform."
-        }
-      ],
-      "metrics": []
-    },
-    {
-      "title": "Full Stack & Backend Knowledge",
-      "description": "While my primary focus is frontend, I have a strong foundation in backend technologies, enabling me to collaborate effectively with backend teams and build full-stack solutions.",
-      "capabilities": [
-        {
-          "name": "Node.js & Express",
-          "description": "Experience building APIs and backend services using Node.js and Express."
-        },
-        {
-          "name": "Database Management",
-          "description": "Working knowledge of database systems and data modeling."
-        },
-        {
-          "name": "API Integration",
-          "description": "Seamlessly integrating frontend applications with RESTful and GraphQL APIs."
+          "name": "CI/CD & DevOps",
+          "description": "Pipelines on GitHub Actions and Azure DevOps. Vercel and Fly.io deployments, environment-protected secrets and rollback-friendly releases."
         }
       ],
       "metrics": []
